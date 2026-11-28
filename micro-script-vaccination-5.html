@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaccination | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+/* title bar */
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+/* nav */
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+/* chapters */
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.hl span{display:block;font-size:12px;color:#4f7f6a;direction:rtl;text-align:right;margin-bottom:2px}
+/* flash */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+/* quiz */
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+
+/* v4: top-student style */
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.rd{color:var(--red);font-weight:800}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.box ul.l li{padding-inline-start:14px}
+.bt{font-weight:800;color:#b3702e;margin-bottom:2px;text-align:start}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+
+/* v5: English left | Lebanese right */
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Vaccination</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Vaccination</h1>
+  <p>Microbiology · Dr. Abdul Rahman Dahham · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const CHAPS=[
+{ar:'المناعة والتاريخ',en:'Immunity Basics',
+body:`
+# Origin
+- Vaccine ⟶ Jenner 1796 | ++vacca++ = ^^cow^^ || كلمة vaccine جاية من vacca يعني بقرة. الدكتور Jenner سنة 1796 لاحظ إنو جدري البقر بيحمي الإنسان، فسمّوا اللقاح على اسم البقرة
+- ++cow pox++ ⟶ protects ⟶ ^^small pox^^ || يعني الإنسان لما ينعطى جدري البقر (مرض خفيف) بيتحمّى من الجدري الخطير
+# Immune System
+- Network ⟶ organs + cells || المناعة مش عضو واحد، هي فريق كامل من أعضاء وخلايا بيشتغلو سوا
+- Jobs ⟶ protects | removes dead cells | ^^surveillance^^ (malignant) || عندها 3 شغلات: تحميك من الميكروبات، تنضّف الخلايا الميتة والتالفة، وتراقب الخلايا السرطانية قبل ما تكبر
+- Composed ⟶ immune cells + ~~central~~ ~~peripheral~~ lymphoid structures || الفريق مكوّن من الخلايا المناعية وأماكن بتتصنّع وبتتجمّع فيها: مركزية (متل نخاع العظم) وطرفية (متل العقد اللمفاوية)
+- Immune cells ⟶ destroy foreign | avoid ^^self^^ || الخلايا بتدور بالجسم، بتقتل الغريب وما بتقرّب عخلايا جسمك. لو لخبطت بتصير تهاجم نفسها
+# Natural vs Acquired (Very Important)
+- ~~Natural~~ ⟶ at ^^birth^^ | ^^not^^ by immune response || المناعة الطبيعية بتتولد معك. ما اشتغلت عليها مناعتك ولا تعرّضت لشي، وموجودة عند كل أفراد النوع
+- ~~Acquired~~ ⟶ after birth | antigen exposure || المكتسبة بتجي بعد الولادة لما جسمك يتعرّف عـ antigen (يعني قطعة غريبة من ميكروب) وتتفعّل مناعتك
+- ^^Active^^ ⟶ response ⟶ host || Active: جسمك هو اللي اشتغل وصنع الأجسام المضادة بنفسو، فبتدوم أكتر
+- ^^Passive^^ ⟶ response ⟶ donor || Passive: حدا تاني صنع الأجسام المضادة وانت استلمتها جاهزة. بتحميك فوراً بس مؤقتاً
+## Table
+T Type|Acquired through
+T Passive|Maternal antibody, Immune globulin, Antitoxin
+T Active|Natural infection, Vaccines, Toxoid
+`,hl:''},
+
+{ar:'اللقاح وكيف بيشتغل',en:'Vaccine & How It Works',
+body:`
+# Definition (Very Important)
+- Vaccine ⟶ preparation ⟶ stimulates ^^antibodies^^ || اللقاح تحضير بيخلّي جسمك يصنع أجسام مضادة (antibodies) من دون ما تمرض فعلياً
+- Contains ⟶ killed | attenuated microbe | products || بيكون فيه ميكروب ميت أو مضعّف، أو بس قطع منو. كلها بتشبه الميكروب الحقيقي بس ما بتمرّض
+- Route ⟶ ^^injection^^ | mouth | nasal spray || أكتر شي بينعطى بالإبرة، وبعض اللقاحات بالفم أو برذاذ بالأنف
+# Mechanism
+- ^^Recognize^^ ⟶ ^^destroy^^ ⟶ ^^remember^^ || المناعة بتتعرّف عالشي الغريب، بتدمّرو، وبتحفظو بالذاكرة
+- Re-exposure ⟶ faster response || لما الميكروب الحقيقي يجي بعدين، مناعتك بتعرفو من قبل فبتردّ بسرعة قبل ما تمرض
+# Infant
+- Own antibody ⟶ ^^7 – 8 months^^ || الطفل بالبداية بيعتمد عأجسام أمو. جسمو بيبلّش يصنع أجسام خاصة فيه بعمر 7 – 8 شهور
+- Before ⟶ total low ⟶ ^^otitis media^^ | ^^pneumonia^^ || بهالفترة أجسام الأم بتخلص وأجسامو لسا قليلة، فبيصير الطفل عرضة لالتهاب الأذن الوسطى والرئة
+`,hl:''},
+
+{ar:'أنواع اللقاحات',en:'Types of Vaccines',
+body:`
+# Types (Very Important)
+## Live attenuated
+- Passed repeatedly ⟶ ^^tissue culture^^ | ^^chick embryo^^ || بياخدو الميكروب وبيزرعوه مرات كتيرة بمزرعة خلايا أو بجنين دجاجة، لحتى يضعف
+- Loses disease | keeps antibody induction || بيفقد قدرتو يمرّضك، بس بيضل قادر يخلّي جسمك يصنع أجسام مضادة
+- ++Sabin++ polio | measles | rubella | mumps | yellow fever | BCG | typhoid | plague || أمثلة: شلل Sabin، الحصبة، الألمانية، النكاف، الحمى الصفراء، السل BCG، التيفوئيد، الطاعون
+## Inactivated (killed)
+- Killed ⟶ ^^heat^^ | ^^chemicals^^ || الميكروب بيموّتوه بالحرارة أو بمواد كيماوية
+- Safe | ^^less efficacious^^ | ^^multiple doses^^ || أمان أكتر لأنو ميت، بس مناعتو أضعف من الحي، فبتحتاج جرعات كتيرة
+- ++Salk++ polio | influenza | rabies | Japanese encephalitis || أمثلة: شلل Salk، الإنفلونزا، السعار، التهاب الدماغ الياباني
+## Cellular fractions
+- ^^Polysaccharide^^ ⟶ cell wall || بياخدو بس جزء صغير من الميكروب، هو السكّريات اللي بجدار الخلية، مش الميكروب كلو
+- Pneumococcal | meningococcal || أمثلة: لقاح الالتهاب الرئوي المكوّري ولقاح التهاب السحايا
+## Recombinant
+- DNA inserted ⟶ engineering || بالهندسة الوراثية بيدخّلو قطعة DNA محددة من الميكروب بخلية بتصنع الجزء اللي بدنا ياه
+- Influenza (⟶ ++vaccinia virus++) | ++Hepatitis B++ || أمثلة: لقاح الإنفلونزا (بيلصقو الـ DNA بفيروس vaccinia) ولقاح التهاب الكبد B
+`,hl:''},
+
+{ar:'المناعة السلبية',en:'Passive Immunity',
+body:`
+# Passive (Very Important)
+## Toxoids / antisera
+- Modified toxin ⟶ ^^non-toxic^^ ⟶ anti-toxin || بياخدو السم وبيعدّلوه لحتى ما يسمّم، بس جسمك بيعمل ضدو anti-toxin
+- Tetanus | diphtheria | botulism | gas gangrene | snake | scorpion || أمثلة: الكزاز، الدفتيريا، التسمم الوشيقي، الغرغرينا، سم الأفعى وسم العقرب
+## Immune globulin
+- ^^Human^^ pooled plasma antibodies || أجسام مضادة جاهزة من بلازما ناس كتار اتجمّعت مع بعض
+- Immuno-compromised | smallpox response groups || بتنعطى للي مناعتو ضعيفة وما بيقدر يصنع حالو، وللفرق اللي بتتعامل مع الجدري
+## Antitoxin
+- ^^Animal^^ serum antibodies || أجسام مضادة من مصل حيوان بعد ما حفّزوه بـ antigen محدد. بتنعطى للإنسان فبتحميه فوراً
+`,hl:''},
+
+{ar:'ليش منلقّح',en:'Why Vaccinate',
+body:`
+# Why (Very Important)
+- Kids ⟶ stay healthy | keep learning || اللقاح بيخلّي الولاد يضلو يلعبو ويتعلّمو بدل ما يقعدو مرضى بالبيت
+- Benefits ⟶ hard to see || ما منشوف فايدتو لأنو لما بيشتغل ما بيصير شي. غياب المرض هو الفايدة
+- Stop vaccinating ⟶ diseases ^^come back^^ || الأمراض قلّت بس ما اختفت. إذا وقّفنا اللقاح بترجع
+# Community
+- None immunized ⟶ spreads ^^everywhere^^ || إذا ما حدا ملقّح المرض بينتشر عند الكل
+- Some ⟶ immunized healthy | not immunized healthy | not immunized ^^sick + contagious^^ || إذا البعض ملقّح: الملقّح سليم، وغير الملقّح ممكن يضل سليم، وغير الملقّح المريض بينقل العدوى
+- Most ⟶ spread ^^constrained^^ || إذا أغلب الناس ملقّحين المرض ما بيلاقي حدا ينتقل عليه، فبيتوقف. هيك اللقاح بيحمي المجتمع كلو
+- Barriers ⟶ ^^boosters^^ | ^^maternal antibody^^ interference || معيقات: لازم جرعات تعزيزية لتثبّت المناعة، وأجسام الأم عند الطفل ممكن تعيق اللقاح
+`,hl:''},
+
+{ar:'التسلسل الزمني',en:'Timeline',
+body:`
+# Timeline (Very Important)
+- 1796 ⟶ ^^smallpox^^ (first ever) | 1882 ⟶ ^^rabies^^ || أول لقاح بتاريخ الطب كان للجدري، وبعد 86 سنة لقاح السعار
+- 1932 ⟶ yellow fever | 1945 ⟶ influenza | 1952 ⟶ polio || الحمى الصفراء، الإنفلونزا، شلل الأطفال
+- 1954 ⟶ Japanese encephalitis | 1957 ⟶ adenovirus 4 + 7 || التهاب الدماغ الياباني وفيروس adenovirus نوع 4 و7
+- 1962 ⟶ ^^oral^^ polio | 1964 ⟶ measles | 1967 ⟶ mumps || شلل الأطفال بالفم (غير لقاح 1952)، الحصبة، النكاف
+- 1970 ⟶ rubella | 1974 ⟶ chicken pox || الحصبة الألمانية وجدري الماء
+- 1977 ⟶ pneumonia | 1978 ⟶ meningitis || الالتهاب الرئوي والتهاب السحايا
+- 1981 ⟶ hepatitis B | 1992 ⟶ hepatitis A | 1998 ⟶ rotavirus || التهاب الكبد B ثم A ثم فيروس الروتا
+`,hl:''},
+
+{ar:'لقاحات الكبار',en:'Adults & Vaccines',
+body:`
+# Why
+- Childhood protection ⟶ may ^^not last^^ || حماية لقاحات الطفولة ممكن تنتهي مع الوقت، فالكبير بيحتاج يجدّدها
+- Risk ⟶ age | job | lifestyle | health | travel || وفي أمراض خطرها بيتغيّر حسب العمر والشغل ونمط الحياة والصحة والسفر
+# All Adults (Very Important)
+- Influenza ⟶ ^^yearly^^ || الإنفلونزا كل سنة
+- Corona ⟶ ^^3 doses^^ || الكورونا 3 جرعات
+- Tdap ⟶ ^^once^^ | Td ⟶ ^^every 10 years^^ | women Tdap ⟶ ^^each pregnancy^^ || Tdap مرة وحدة بالعمر، وتعزيز Td كل 10 سنين، والحامل بتاخد Tdap بكل حمل
+- Zoster ⟶ age ^^60^^ | Pneumococcal ⟶ age ^^65^^ || الحزام الناري عمر 60، والمكوّرات الرئوية عمر 65 (لقاح أو اتنين)
+# Slide list
+- Flu | Corona | Td/Tdap | Zoster | Pneumococcal | Meningococcal || قايمة اللقاحات اللي عالسلايد، القسم الأول
+- MMR | HPV | Varicella | Hepatitis A | Hepatitis B || وهي القسم التاني
+`,hl:''}
+];
+
+const FLASH=[
+['Why "vaccine"?','Latin vacca = cow, Jenner 1796 cow pox'],
+['First vaccine ever','1796 smallpox (Jenner)'],
+['Natural immunity','Present at birth, not produced by immune response'],
+['Acquired immunity','After birth, antigen exposure'],
+['Active vs Passive','Active: response in host | Passive: response in donor'],
+['Passive examples','Maternal antibody, Immune globulin, Antitoxin'],
+['Active examples','Natural infection, Vaccines, Toxoid'],
+['Vaccine route','Injection (most), mouth, nasal spray'],
+['Vaccine 3 steps','Recognize, destroy, remember'],
+['Infant own antibody','Meaningful at 7 – 8 months'],
+['Live attenuated how?','Passed repeatedly in tissue culture or chick embryo'],
+['Live vaccines','Sabin polio, measles, rubella, mumps, yellow fever, BCG, typhoid, plague'],
+['Killed vaccine killed by','Heat or chemicals'],
+['Killed vs live','Safer but less efficacious, multiple doses'],
+['Killed vaccines','Salk polio, influenza, rabies, Japanese encephalitis'],
+['Cellular fractions','Polysaccharide of cell wall: pneumococcal, meningococcal'],
+['Recombinant','Inserted DNA sequence: Hep B, influenza'],
+['Toxoid','Modified toxin made non-toxic'],
+['Toxoid examples','Tetanus, diphtheria, botulism, gas gangrene, snake, scorpion'],
+['Immune globulin','Human pooled plasma antibodies'],
+['Antitoxin','Antibody from animal serum'],
+['Why vaccinate?','Diseases are not gone, stop = they come back'],
+['Most immunized','Disease spread constrained'],
+['Vaccinations barriers','Boosters + maternal antibody interference'],
+['Adults flu vaccine','Every year'],
+['Corona vaccine','3 doses'],
+['Td booster','Every 10 years'],
+['Tdap in women','Each pregnancy'],
+['Zoster vaccine','Age 60'],
+['Pneumococcal vaccine','1 or 2 doses at age 65'],
+['1882','Rabies vaccine'],
+['1962','First oral polio vaccine'],
+['1964 / 1967 / 1970','Measles / Mumps / Rubella'],
+['1981 / 1992 / 1998','Hep B / Hep A / Rotavirus']
+];
+
+const QZ=[
+['A 6-month-old infant develops otitis media. The most likely explanation based on the lecture is that:','Maternal + infant antibody total is low before own production becomes meaningful','The infant has natural immunity against all pathogens','Passive immunity is permanent after birth','The immune system avoids foreign antigens'],
+['Which of the following is NOT a function of the immune system?','Producing toxins against microbes','Surveillance against malignant cells','Removing damaged or dead cells','Protecting against foreign agents'],
+['Natural immunity differs from acquired immunity because natural immunity:','Is present at birth in all species members, not produced by immune response','Develops after antigen exposure','Needs a donor','Needs booster doses'],
+['A child receives antitoxin made in an animal. This is:','Acquired passive immunity','Acquired active immunity','Natural immunity','Cellular fraction vaccine'],
+['Which is an example of ACTIVE acquired immunity?','Natural infection','Natural maternal antibody','Immune globulin','Antitoxin'],
+['Which is an example of PASSIVE immunity according to the lecture table?','Immune globulin','Toxoid','Attenuated organisms','Cloned antigens'],
+['Active and passive acquired immunity are distinguished by:','Where the immune response took place (host vs donor)','The age of the patient','The route of administration','Whether the antigen is a protein'],
+['The word "vaccine" originates from:','Latin vacca (cow) via cow pox','Greek for poison','Latin for immune','French for needle'],
+['Jenner\'s 1796 work protected humans against:','Small pox','Rabies','Polio','Measles'],
+['Which route is NOT mentioned for vaccine administration?','Skin patch','Injection','Mouth','Nasal spray'],
+['Which statement about a vaccine is correct?','May contain killed or attenuated microorganisms or their products','Always contains live organisms','Always given by mouth','Contains pooled plasma'],
+['After vaccination, the immune system is expected to do all EXCEPT:','Produce toxins','Recognize the agent as foreign','Destroy the agent','Remember the agent'],
+['"HOW VACCINES WORK": the second step is:','Immune cells make antibodies to attack the pathogen','Body exposed to weakened pathogen','Body exposed to the pathogen again','Pathogen destroys immune cells'],
+['Organisms passed repeatedly in tissue culture or chick embryo describe:','Live attenuated vaccine','Inactivated vaccine','Toxoid','Recombinant vaccine'],
+['Which vaccine set is entirely LIVE attenuated?','Sabin polio, measles, BCG, yellow fever','Salk polio, rabies, influenza, BCG','Rubella, rabies, typhoid, Salk','Plague, influenza, mumps, JE'],
+['Which vaccine set is entirely INACTIVATED?','Salk polio, influenza, rabies, Japanese encephalitis','Sabin polio, influenza, rabies','Measles, mumps, rubella','BCG, typhoid, plague'],
+['Compared to live vaccines, inactivated vaccines are:','Generally safe but less efficacious, need multiple doses','More efficacious and single dose','Unsafe but efficacious','Made from toxins'],
+['Typhoid and plague vaccines in the lecture are classified as:','Live attenuated','Inactivated','Recombinant','Toxoid'],
+['Killing organisms for inactivated vaccines is done by:','Heat or chemicals','Chick embryo passage','DNA splicing','Pooled plasma'],
+['The polysaccharide fraction of the cell wall is used in vaccines against:','Pneumococcal pneumonia and meningococcal meningitis','Tetanus and diphtheria','Measles and mumps','Polio and rabies'],
+['A vaccine made by splicing a DNA sequence into vaccinia virus grown in cell culture is:','Recombinant (influenza)','Cellular fraction','Live attenuated BCG','Inactivated rabies'],
+['Hepatitis B vaccine is produced as:','Recombinant vaccine','Live attenuated vaccine','Antitoxin','Immune globulin'],
+['Toxoids are:','Modified toxins made non-toxic that stimulate anti-toxin formation','Antibody solutions from human plasma','Animal serum antibodies','Killed whole bacteria'],
+['Toxoids are listed in the lecture for protection against ALL EXCEPT:','Measles','Tetanus','Botulism','Scorpion venom'],
+['Immune globulin is derived from:','Pooled human plasma','Animal serum','Chick embryo','Cell culture'],
+['Immune globulin is used primarily for:','Passive immunization of immuno-compromised persons','Active immunization of infants','Booster doses','Recombinant vaccine production'],
+['Antitoxin is an antibody derived from:','Serum of animals after stimulation with specific antigens','Pooled human plasma','Chick embryo','Cloned antigens'],
+['Which pair is correct?','Immune globulin: human | Antitoxin: animal','Immune globulin: animal | Antitoxin: human','Both: animal','Both: human'],
+['"If we stop vaccinating" the lecture says that:','Diseases will come back','Diseases are gone forever','Herd protection increases','Adults need fewer vaccines'],
+['In a population where NO ONE is immunized:','Disease spreads through the population','Disease is constrained','Only some get sick','No one is contagious'],
+['In a population where MOST are immunized:','Spread of the disease is constrained','Disease spreads to all','All are sick and contagious','Boosters are not needed'],
+['Which group exists in the "some immunized" panel?','Not immunized but still healthy','Immunized and contagious','Not immunized, healthy and contagious','Immunized and sick'],
+['Which factors reduce vaccination success according to the lecture?','Need for boosters and interference of passive maternal antibodies','Heat and chemicals','Pooled plasma','Chick embryo'],
+['Why is it "hard to see the benefits of vaccines"?','When vaccines work, nothing dramatic is seen','They have many side effects','They are expensive','They are given only to adults'],
+['The first vaccine for any disease was against:','Smallpox (1796)','Rabies (1882)','Yellow fever (1932)','Polio (1952)'],
+['Which is the correct chronological order?','Rabies, yellow fever, influenza, polio','Polio, influenza, rabies, yellow fever','Yellow fever, rabies, polio, influenza','Influenza, polio, yellow fever, rabies'],
+['1962 saw the first:','Oral polio vaccine','Measles vaccine','Rubella vaccine','Mumps vaccine'],
+['Which order is correct?','Measles 1964, Mumps 1967, Rubella 1970','Rubella 1964, Measles 1967, Mumps 1970','Mumps 1964, Rubella 1967, Measles 1970','Measles 1970, Mumps 1967, Rubella 1964'],
+['Which vaccine was first developed in 1974?','Chicken pox','Pneumonia','Meningitis','Hepatitis B'],
+['Hepatitis B vaccine (1981) came before:','Hepatitis A (1992) and rotavirus (1998)','Meningitis (1978)','Pneumonia (1977)','Mumps (1967)'],
+['Which was the LAST in the timeline?','Rotavirus (1998)','Hepatitis A (1992)','Hepatitis B (1981)','Meningitis (1978)'],
+['Why do adults need vaccines?','Childhood protection may not last and risk changes with age, job, lifestyle, health, travel','Adults have no immune system','Children vaccines are weaker','Adults only need them when pregnant'],
+['Which vaccine must ALL adults get every year?','Influenza','Td','Zoster','Pneumococcal'],
+['The number of Corona vaccine doses listed for all adults is:','3','1','2','4'],
+['Td booster frequency for adults is:','Every 10 years','Every year','Every 5 years','Once only'],
+['Women should receive Tdap:','Each time they are pregnant','Only once in life','Every 10 years','Every year'],
+['Zoster vaccine is recommended at age:','60','50','65','70'],
+['One or two pneumococcal vaccines are recommended at age:','65','60','50','70'],
+['Which factor is NOT listed as determining other adult vaccines?','Blood group','Health conditions (diabetes, heart disease)','Job (healthcare worker)','International travel'],
+['Which is NOT in the adult vaccine list on the slide?','Rotavirus','Shingles (Zoster)','HPV','Chickenpox (Varicella)']
+];
+
+const EXP=[
+'Own antibody production becomes meaningful at 7 or 8 months, when maternal + infant antibody total is low, so infections like otitis media and pneumonia begin.',
+'The immune system protects, removes damaged/dead cells and does surveillance of malignant cells. It does not produce toxins against microbes.',
+'Natural immunity is present at birth in all members of a species and is not produced by an immune response. Acquired develops after antigen exposure.',
+'Antitoxin is an antibody derived from animal serum, so the response took place in a donor: passive.',
+'Natural infection and vaccines (and toxoid) give active immunity per the table. Maternal antibody, immune globulin, antitoxin are passive.',
+'Table: passive = natural maternal antibody, immune globulin, antitoxin. Toxoid, attenuated and cloned antigens are active.',
+'Active: the immune response took place in the host. Passive: it took place in a donor.',
+'Vaccine derives from vacca = cow, from Jenner\'s cow pox (variola vaccinae).',
+'Jenner used cow pox which gave protection against small pox in 1796.',
+'Vaccines are mostly injected, some by mouth or nasal spray. Skin patch is not mentioned.',
+'A vaccine includes suspension of killed or attenuated microorganisms, or products/derivatives of microorganisms.',
+'The agent is recognized, destroyed and remembered. Producing toxins is not a vaccine effect.',
+'Pathogen exposure, then immune cells make antibodies, then re-exposure finds the body prepared.',
+'Live attenuated: passed repeatedly in tissue culture or chick embryo, lost disease capacity but kept antibody induction.',
+'Live: polio (Sabin), measles, rubella, mumps, yellow fever, BCG, typhoid and plague. Salk polio, influenza, rabies, JE are killed.',
+'Inactivated: polio (Salk), influenza, rabies, Japanese encephalitis. Sabin polio is live.',
+'Inactivated vaccines are generally safe but less efficacious than live vaccines and require multiple doses.',
+'The lecture lists typhoid and plague among live attenuated vaccines.',
+'Inactivated vaccines use organisms killed by heat or chemicals.',
+'Cellular fractions are usually the polysaccharide fraction of the cell wall, e.g. pneumococcal and meningococcal.',
+'Recombinant: specific DNA sequence inserted by molecular engineering, e.g. spliced to vaccinia virus for influenza vaccine.',
+'Hepatitis B vaccine is produced by recombinant methods.',
+'Toxoids are modified toxins made non-toxic to stimulate an anti-toxin.',
+'Toxoids protect against tetanus, diphtheria, botulism, gas gangrene, snake and scorpion venom. Measles is not listed.',
+'Immune globulin is an antibody solution derived from human blood as pooled plasma.',
+'Immune globulin is used for passive immunization, e.g. immuno-compromised persons and smallpox response groups.',
+'Antitoxin is an antibody from the serum of animals stimulated with specific antigens, giving passive immunity in humans.',
+'Immune globulin comes from human pooled plasma; antitoxin from animal serum.',
+'If we stop vaccinating, the diseases will come back. Rarity does not mean they are gone.',
+'When no one is immunized the disease spreads through the population.',
+'When most of the population is immunized the spread is constrained.',
+'In the some-immunized panel: not immunized but still healthy, immunized and healthy, not immunized sick and contagious.',
+'Boosters (multiple inoculations) are required and passive maternal antibodies interfere.',
+'When vaccines work we do not see anything dramatic, so benefits are hard to see.',
+'1796 smallpox: first vaccine for any disease.',
+'Rabies 1882, yellow fever 1932, influenza 1945, polio 1952.',
+'1962 was the first oral polio vaccine (polio 1952 was the first polio vaccine).',
+'Measles 1964, mumps 1967, rubella 1970.',
+'Chicken pox 1974. Pneumonia is 1977, meningitis 1978, hepatitis B 1981.',
+'Hep B 1981 came before Hep A 1992 and rotavirus 1998.',
+'Rotavirus 1998 is the last entry in the timeline.',
+'Childhood protection may not last, and risk depends on age, occupation, lifestyle, health conditions, travel.',
+'All adults need influenza vaccine every year.',
+'All adults need Corona vaccine (3 doses).',
+'Td booster every 10 years; Tdap once.',
+'Women should get Tdap each time they are pregnant.',
+'Zoster vaccine at age 60.',
+'One or two pneumococcal vaccines at age 65.',
+'Factors listed: health conditions, job, international travel, vaccines received/missed as a child. Blood group is not listed.',
+'The adult list includes flu, Corona, Td/Tdap, Zoster, pneumococcal, meningococcal, MMR, HPV, varicella, hepatitis A and B. Rotavirus is not listed.'
+];
+
+
+/* ---------- RENDER ---------- */
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([\u0600-\u06FF]+(?:[ \u00A0]+[\u0600-\u06FF]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function dirOf(t){const m=t.replace(/[\^~+*!=]/g,'').match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('## ')){closeUl();closeTb();closeBx();out+='<div class="box"><div class="bt" dir="ltr">◆ '+titleHTML(l.slice(3))+'</div>';bx=true}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();const cells=l.slice(2).split('|');
+      if(!tb){out+='<div class="tw"><table><thead><tr>'+cells.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else out+='<tr>'+cells.map(c=>'<td>'+cellHTML(c)+'</td>').join('')+'</tr>';}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+esc(parts[1])+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.hl?`<div class="hl"><span>الخلاصة</span>${esc(c.hl)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex)+'</div>');
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>
