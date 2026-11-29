@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mycobacteria | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+/* title bar */
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+/* nav */
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+/* chapters */
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.hl span{display:block;font-size:12px;color:#4f7f6a;direction:rtl;text-align:right;margin-bottom:2px}
+/* flash */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+/* quiz */
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+
+/* v4: top-student style */
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.rd{color:var(--red);font-weight:800}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.box ul.l li{padding-inline-start:14px}
+.bt{font-weight:800;color:#b3702e;margin-bottom:2px;text-align:start}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+
+/* v5: English left | Lebanese right */
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+.tw{direction:ltr}.tw table{font-size:12.5px;min-width:560px}.tw td,.tw th{padding:6px 7px}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Mycobacteria</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Mycobacteria</h1>
+  <p>Microbiology · Dr. Saba Al-Sultan · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const CHAPS=[
+{ar:'مقدمة وتاريخ',en:'Mycobacteria: Intro & History',
+body:`
+# Intro
+- ++M. tuberculosis++ ⟶ ^^Tuberculosis (TB)^^ || هيدا بيجيب السل، وهو الأهم بالمحاضرة
+- ++M. leprae++ ⟶ ^^Leprosy^^ || وهيدا بيجيب الجذام
+- Waxy coat ⟶ ^^mycolic acid^^ || غلافها شمع من برّا بسبب mycolic acid
+# History (Very Important)
+- 1865 ⟶ ++Villemin++ ⟶ TB ^^contagious^^ || Villemin كان أول واحد أثبت إنو السل بيعدي
+- 1882 ⟶ ++Robert Koch++ ⟶ isolated + cultured M. tuberculosis || بعدين Koch طلّع البكتيريا وزرعها بالمختبر وعرفنا إنها هي السبب
+- 1890 ⟶ Koch ⟶ ^^tuberculin^^ || سنة 1890 أعلن عن tuberculin، ومنها طلع فحص الجلد
+- 1905 ⟶ Koch ⟶ ^^Nobel Prize^^ || وسنة 1905 أخد جايزة نوبل
+- ++Paul Ehrlich++ ⟶ ^^Ziehl-Neelsen^^ stain || وتلوين Ziehl-Neelsen اللي منكشف فيه البكتيريا، Paul Ehrlich هو اللي طوّرو
+# Pathogenic Species
+`,hl:''},
+
+{ar:'مقارنة الأنواع',en:'Species Comparison',
+body:`
+# Comparison (Very Important)
+T Feature|M. tuberculosis|M. leprae|M. africanum|M. bovis|M. ulcerans
+T Disease|TB|Leprosy|TB|Zoonotic TB|Buruli ulcer
+T Site|Lungs|Skin + peripheral nerves|Lungs|Lungs, LN, bones|Skin + subcutaneous
+T Transmission|Airborne droplets|Prolonged close contact|Airborne droplets|Unpasteurized milk, animal contact|Environment, unclear
+T Acid-fast|Positive|Weakly positive|Positive|Positive|Positive
+T Culture|Slow|Cannot grow|Slow|Slow|Slow, 30 – 33 °C
+T Reservoir|Humans|Humans|Humans|Cattle, animals|Environment
+T Important|Most common TB|Skin + nerves|West Africa|Zoonotic|Painless skin ulcers
+`,hl:''},
+
+{ar:'صفات M. tuberculosis',en:'M. tuberculosis: Properties & Morphology',
+body:`
+# Growth (Very Important)
+- Doubling time ⟶ ^^18 hours^^ || بتتضاعف كل 18 ساعة. بكتيريا تانية بتتضاعف بنص ساعة، يعني السل بطيء كتير
+- Culture ⟶ hold ^^6 – 8 weeks^^ before negative || لأنو بطيء، بتستني 6 لـ 8 أسابيع قبل ما تقولي الزرع سلبي
+- Colonies ⟶ 2 – 6 weeks | 37 °C | pH 6.4 – 7 || المستعمرات بتطلع بعد 2 لـ 6 أسابيع، وبتحب حرارة الجسم
+- ^^Obligate aerobe^^ ⟶ upper lung lobe | kidney || بدها أكسجين لتعيش. لهيك بتروح عالأماكن اللي فيها أكسجين كتير: قمة الرئة والكلية
+- Media ⟶ ++Löwenstein-Jensen++ ⟶ egg yolk + malachite green || وسط LJ فيه صفار بيض غذاء للبكتيريا،
+- ++M. leprae++ ⟶ cannot culture || عكس السل، جرثومة الجذام ما بتنزرع بالمختبر
+- ++PPD++ ⟶ skin test antigen || PPD بروتينات من البكتيريا، بيحقنوها بالجلد بفحص السل
+# Morphology
+- Straight | slightly curved rod || شكلها متل العود، مستقيمة أو منحنية شوي
+- ^^Non-motile^^ | ^^non-sporing^^ | ^^non-capsulated^^ || ما بتتحرّك، وما بتعمل spore، وما إلها كبسولة
+- ++Much's granules++ ⟶ non-acid-fast forms ⟶ young culture || أحياناً بالمزرعة الصغيرة بتبين حبيبات ما بتتلوّن acid-fast
+# Acid-Fast (Very Important)
+- Resists ⟶ diluted mineral acid decolorization || لما تتلوّن، حتى الحمض اللي بيشيل اللون من كل شي ما بيشيلو منها. هيدا معنى acid-fast
+## Ziehl-Neelsen steps
+- 1 ⟶ ++Carbolfuchsin++ (primary) || أول شي منحط صبغة حمرا اسمها carbolfuchsin
+- 2 ⟶ ^^Heat^^ (mordant) || منسخّن لتدخل الصبغة من الجدار الشمعي
+- 3 ⟶ ++Acid alcohol++ (decolorizer) || منحط حمض وكحول، بيشيل اللون من كل الخلايا إلا السل، لونو ما بيروح
+- 4 ⟶ ++Methylene blue++ (counterstain) || بالآخر منحط صبغة زرقا للخلفية
+- Result ⟶ AFB ^^red^^ | background ^^blue^^ || النتيجة: عصيّات حمرا على خلفية زرقا
+`,hl:''},
+
+{ar:'عوامل الفوعة',en:'Virulence Factors',
+body:`
+# Virulence (Very Important)
+## 1. Cell wall
+- ^^Mycolic acids^^ ⟶ resist desiccation + antibiotics || الشمع بيحميها من الجفاف ومن المضادات الحيوية
+- ^^LAM^^ (Lipoarabinomannan) ⟶ blocks phagosome-lysosome fusion || البلعم بيبلع البكتيريا بكيس وبعدين بيدمّرها
+- ^^TDM^^ (Cord factor) ⟶ toxic to cells | blocks neutrophil migration || سمّ للخلايا، وبيمنع الـ neutrophils توصل، فالمناعة بتتأخّر
+## 2. Proteins
+- ^^ESAT-6^^ ⟶ disrupts host membranes | spread || بيخرّب غشاء خلية المضيف، فبتطلع البكتيريا وبتنتشر
+- ^^CFP-10^^ ⟶ works with ESAT-6 || بيشتغل مع ESAT-6 وبيلعب بردّة فعل المناعة
+- ^^Antigen 85^^ complex (A, B, C) ⟶ cell wall synthesis || مجموعة بروتينات A وB وC، بتساعد ببناء الجدار
+## 3. Enzymes
+- ^^SOD^^ ⟶ protects oxidative stress || الجسم بيرمي مواد مؤكسدة ليقتل الميكروب، وSOD بيحميها منها
+- ^^KatG^^ (catalase-peroxidase) ⟶ detoxifies ROS || إنزيم بيحوّل الأكسجين التفاعلي لمواد ما بتضرّها
+- KatG mutations ⟶ ^^isoniazid resistance^^ || إذا صار طفرة بـ KatG،
+## 4. Gene regulation
+- ^^DosR^^ ⟶ survival ⟶ low oxygen || بيخلّيها تعيش وتنام بمكان فيه أكسجين قليل
+`,hl:''},
+
+{ar:'الانتقال والإمراضية',en:'Transmission & Pathogenesis',
+body:`
+# Transmission
+- ^^Droplets^^ ⟶ cough | speak | sing | laugh || المريض لما يسعل أو يحكي أو يغنّي أو يضحك بيطلّع رذاذ بالهوا، وغيرو بيتنفّسو
+- Skin abrasions ⟶ lab workers || وبالجروح كمان، وهيدا أكتر عند اللي بيشتغلو بالمختبر
+# Steps (Very Important)
+- 1 ⟶ Alveoli ⟶ replicates ⟶ ^^macrophages^^ || البكتيريا بتوصل لحويصلات الرئة،
+- 2 ⟶ ^^Dendritic cells^^ ⟶ local LN || الخلايا الشجرية بتلقطها وبتنقلها للعقد اللمفاوية القريبة
+- 3 ⟶ Bloodstream ⟶ organs ⟶ ^^secondary lesions^^ || من هنيك بتنتشر بالدم لأعضاء تانية وبتعمل آفات ثانوية
+- Primary ⟶ ^^lower lobe^^ upper part / upper lobe lower part || أول مكان بتصيبو بالرئة: أعلى الفص السفلي أو أسفل الفص العلوي
+- Secondary ⟶ ^^apex^^ upper lobes | LN | kidneys | brain | bone || الإصابات الثانوية: قمة الرئة والعقد والكلية والدماغ والعظم، كلها أماكن فيها أكسجين كتير
+## Slide flow
+- Inhalation ⟶ no infection ^^> 50%^^ || لما حدا يتنشّق البكتيريا، أكتر من نص الناس ما بينصابو
+- Granuloma ⟶ ^^caseous necrosis^^ || الجسم بيحاوط البكتيريا بـ granuloma، وبالنص بيصير نخر شكلو متل الجبنة
+- Calcifies ⟶ ^^95%^^ ⟶ bacteria cease || بـ 95% الآفة بتتكلّس والبكتيريا بتوقف. يعني الجسم غلب
+- Immune suppression ⟶ ^^reactivation^^ || بس إذا ضعفت المناعة بعدين، البكتيريا بتصحى والمرض بيرجع
+- Primary ⟶ lower lobes | reactivation ⟶ ^^apices^^ || الإصابة الأولى بالفصوص السفلى، والرجعة بالقمم
+# Risk
+- ^^HIV^^ co-infection ⟶ complicates management || أكبر مشكلة بالعلاج إنو المريض يكون معو HIV كمان، لأنو المناعة بتضعف
+- At risk ⟶ poor | homeless | IV drug users | alcoholics | elderly | no medical care || الأكتر عرضة: الفقير والمشرّد ومدمن الحقن ومدمن الكحول وكبير السن ومين ما عندو رعاية صحية
+# Lesions (Very Important)
+- ^^Exudative^^ ⟶ acute inflammation | lungs | initial site || النوع الأول: التهاب حاد بالرئة، بأول مكان بتصيبو البكتيريا
+- ^^Granulomatous^^ ⟶ central giant cells + epithelioid zone || النوع التاني: بالنص خلايا عملاقة فيها البكتيريا، وحواليها طبقة epithelioid
+- ++Langhans giant cells++ ⟶ fused epithelioid macrophages ⟶ ^^horseshoe^^ nuclei || خلايا كبيرة تكوّنت من التحام بلاعم، ونواها على الأطراف بشكل حدوة حصان
+- ++Tubercle++ ⟶ granuloma + fibrous tissue + central ^^caseation^^ || الـ tubercle هو granuloma حواليه نسيج ليفي، وبالنص نخر جبني
+# Spread
+- 1 ⟶ tubercle erodes ⟶ ^^bronchus^^ ⟶ lungs | GI (swallowed) | others (expectorated) || الـ tubercle بيتآكل وبيفرّغ بالقصبة،
+- 2 ⟶ ^^bloodstream^^ ⟶ organs || أو بتنتشر بالدم لأعضاء كتيرة
+`,hl:''},
+
+{ar:'الأعراض السريرية',en:'TB Clinical Features',
+body:`
+# Symptoms (Very Important)
+- Low grade fever | ^^night sweats^^ (drenching) || سخونة خفيفة وتعرّق بالليل بيبلّل الثياب
+- Cough ⟶ blood-stained sputum | ^^hemoptysis^^ || سعال وبلغم فيه دم، وhemoptysis يعني سعال دم
+# Forms
+- ++Miliary TB++ ⟶ disseminated lesions ⟶ ^^millet seeds^^ || آفات كتيرة منتشرة بالجسم، شكلها متل حبوب الدخن
+- ++GI TB++ ⟶ abdominal pain | diarrhea | fever | weight loss || سل الأمعاء: وجع بطن وإسهال وسخونة ونقص وزن
+- ++Renal TB++ ⟶ dysuria | hematuria | flank pain || سل الكلية: حرقة بالبول ودم ببول ووجع بالخاصرة
+- ++Erythema nodosum++ ⟶ ^^delayed hypersensitivity^^ (panniculitis) || هيدا مش بكتيريا بالجلد، هو ردّة فعل مناعية متأخرة ضدها
+- Erythema nodosum ⟶ painful red lumps ⟶ ^^shins^^ || كتل حمرا بتوجّع تحت الجلد، غالباً عالساقين
+`,hl:''},
+
+{ar:'تشخيص السل',en:'TB Laboratory Diagnosis',
+body:`
+# Methods (Very Important)
+- 1 ⟶ ^^Staining^^ ⟶ Ziehl-Neelsen || أول طريقة: تلوين Ziehl-Neelsen، بيبيّن العصيّات الحمرا
+- 2 ⟶ ^^Culture^^ ⟶ Löwenstein-Jensen (selective) || التانية: زرع عالوسط LJ
+- 3 ⟶ ^^Bact alert^^ | ^^PCR^^ || وبعدين Bact alert وPCR
+## Staining note
+- TB ⟶ heating ^^longer^^ than leprosy || بالسل التسخين بالتلوين أطول من الجذام
+## Specimen
+- Resists ⟶ ^^alkali^^ (NaOH) || السل بيتحمّل القلوي NaOH، وباقي البكتيريا لأ
+- ++NaOH++ ⟶ kills unwanted bacteria | cells | mucus ⟶ not TB || NaOH بيخلّص من الجراثيم والخلايا والمخاط الزايدين، وبيخلّي السل
+- ++NaClO++ (Na hypochlorite) ⟶ releases TB ⟶ cells || بعدين NaClO بيحرّر البكتيريا اللي ضلت جوّا الخلايا
+- Resists ⟶ ^^dehydration^^ ⟶ survives dried sputum ⟶ aerosol || بتتحمّل الجفاف، فبتضل عايشة بالبلغم الناشف، وهيدا بيساعدها تنتقل بالهوا
+## Other methods (slide)
+- Direct microscopy ⟶ ZN | ++Kinyoun++ (cold, no heating) | ++Auramine-Rhodamine++ (fluorescent, more sensitive) || بالمجهر: ZN، أو Kinyoun وهي باردة بلا تسخين، أو Auramine-Rhodamine الفلورية وهي أحسّ من ZN
+- Culture ⟶ LJ (gold standard, 3 – 8 weeks) | Middlebrook | MGIT / BACTEC (automated, faster) || بالزرع: LJ هو الأساس بس بياخد 3 لـ 8 أسابيع. Middlebrook وMGIT/BACTEC الآلي أسرع
+- Molecular ⟶ ++GeneXpert MTB/RIF++ (TB + rifampicin resistance, ~2 hours) | PCR | Line Probe Assay || جزيئي: GeneXpert بيكشف السل ومقاومة rifampicin بنفس الوقت بحوالي ساعتين. وPCR وLine Probe كمان
+- Immunological ⟶ ++Mantoux (TST)++ | ++IGRA++ (blood, latent TB) || مناعي: Mantoux فحص الجلد، وIGRA فحص دم للسل الكامن
+# Biochemical (Very Important)
+- Positive ⟶ ^^urease^^ | ^^nitrate reduction^^ | ^^niacin^^ | red test || هي الفحوصات اللي بتطلع إيجابية عند السل
+- Negative ⟶ oxidase | indole | MR | VP | citrate || وهي اللي بتطلع سلبية
+- Catalase ⟶ slides differ (positive vs negative) || الدكتورة كاتبتها موجبة بسلايد وسالبة بسلايد، اسأليها شو الصح
+`,hl:''},
+
+{ar:'فحص التوبركولين والعلاج',en:'TST, Treatment & Prevention',
+body:`
+# Tuberculin Skin Test (Very Important)
+- Antigen ⟶ ^^PPD^^ || بيحقنو PPD تحت الجلد وبيشوفو كيف بيردّ الجسم
+- Read ⟶ ^^induration^^ diameter || بيقيسو قطر التصلّب، يعني الانتفاخ القاسي، مش الاحمرار
+- ≥ ^^5 mm^^ ⟶ HIV | AIDS | deficient CMI | close contact | transplant | abnormal chest X-ray || 5 ملم وأكتر بيعتبرو إيجابي عند اللي مناعتو ضعيفة متل HIV، أو اللي خالط مريض
+- ≥ ^^10 mm^^ ⟶ homeless | IV drug users | nursing home | high-prevalence arrivals | lab personnel || 10 ملم وأكتر إيجابي عند المعرّضين: المشرّد ومدمن الحقن وساكن دار العجزة
+- ≥ ^^15 mm^^ ⟶ no risk factors || 15 ملم وأكتر إيجابي عند الشخص العادي اللي ما عندو أي عامل خطر
+# Treatment
+- Problem ⟶ ^^MDR^^ strains || المشكلة الكبيرة سلالات MDR، يعني بتقاوم أدوية كتيرة
+- Regimen ⟶ ++Isoniazid++ | ++Rifampin++ | ++Pyrazinamide++ || العلاج الأساسي تلات أدوية: Isoniazid وRifampin وPyrazinamide
+- ^^First line^^ ⟶ Isoniazid | Rifampicin | Ethambutol | Streptomycin (injection) | Pyrazinamide || هي أدوية الخط الأول، وStreptomycin بينعطى بالإبرة
+- ^^Second line^^ ⟶ when first line fails || أدوية الخط التاني بيستعملوها لما الأولى ما بتنفع
+- Second line ⟶ ciprofloxacin | cycloserine | ethionamide | kanamycin | ofloxacin | levofloxacin | capreomycin || هي أمثلة على الخط التاني
+# Prevention
+- ++BCG++ ⟶ children at birth || بيلقّحو الأطفال بلقاح BCG عالولادة
+- Vaccine ⟶ live attenuated ^^M. bovis^^ || اللقاح فيه M. bovis حيّة بس مضعّفة
+- Prevents ⟶ ^^skeletal^^ | ^^meningeal^^ | ^^miliary^^ TB || وبيحمي من الأشكال الخطيرة: سل العظم والسحايا والدخني
+`,hl:''},
+
+{ar:'صفات M. leprae',en:'M. leprae: Properties',
+body:`
+# Properties (Very Important)
+- ^^Not cultured^^ ⟶ media | cell culture || جرثومة الجذام ما بتكبر لا عالأوساط ولا بالمزارع الخلوية
+- Grown ⟶ experimental animals (mice) || بس بتكبر بحيوانات المختبر متل الفئران
+- Optimal ⟶ ^^30 °C^^ < body temp || حرارتها المناسبة 30 درجة، أقل من حرارة الجسم
+- So ⟶ grows ⟶ ^^skin^^ + ^^superficial nerves^^ || فبتفضّل الأماكن الأبرد بالجسم: الجلد والأعصاب السطحية. وهيدا سبب مكان المرض
+- Doubling time ⟶ ^^14 days^^ ⟶ slowest human pathogen || بتتضاعف كل 14 يوم، يعني أبطأ جرثومة بتمرّض الإنسان
+- Therapy ⟶ ^^several years^^ || فالعلاج بيطوّل سنين لأنها بطيئة
+# Disease
+- ++Leprosy++ = ^^Hansen's disease^^ || الجذام اسمو كمان مرض Hansen
+# Morphology
+- ^^Non-motile^^ | non-spore forming || ما بتتحرّك وما بتعمل spore
+- Acid-fast ⟶ ^^less^^ than TB ⟶ weaker acid (5% H₂SO₄) || acid-fast بس أضعف من السل، فبيستعملو حمض أخف ليشيلو اللون
+- Lipid-like glia ⟶ binds bacilli ⟶ ++globi++ ⟶ ^^cigar bundle^^ || مادة دهنية بتلزّق العصيّات ببعض وبتعمل كتلة اسمها globi،
+- Globi ⟶ ^^lepra cell^^ = foamy cell (histiocytes) || هالكتل بتكون جوّا خلايا كبيرة رغوية اسمها lepra cell
+`,hl:''},
+
+{ar:'الجذام: إمراضية وأعراض',en:'Leprosy: Spread & Clinical',
+body:`
+# Epidemiology + Transmission
+- Transmission ⟶ ^^prolonged contact^^ ⟶ lepromatous patients || بينتقل بتماس طويل مع مريض من نوع lepromatous
+- Discharge ⟶ nasal secretions | skin lesions ⟶ large numbers || لأنو هالمريض بيطلّع بكتيريا كتيرة من أنفو ومن آفات جلدو
+# Pathogenesis (slide)
+- Entry ⟶ ^^respiratory tract^^ || البكتيريا بتدخل غالباً من الجهاز التنفسي
+- ⟶ nerves ⟶ ^^Schwann cells^^ ⟶ invasion || بتروح عالأعصاب وبتدخل خلايا Schwann، الخلايا اللي بتغلّف العصب
+- ⟶ demyelination | nerve damage ⟶ ^^disability^^ || فبيتخرّب غلاف العصب وبيتضرّر، ومن هيك بتجي الإعاقة
+- Good CMI ⟶ localized | poor CMI ⟶ widespread || مناعة خلوية منيحة: مرض محدود. مناعة ضعيفة: مرض منتشر
+# Clinical (Very Important)
+- Incubation ⟶ months – ^^30 years^^ | average ^^2 – 5^^ years || بين العدوى وأول عرض ممكن تمرّ شهور، وحتى 30 سنة. المتوسط 2 لـ 5 سنين
+- Polar forms ⟶ ++tuberculoid++ | ++lepromatous++ || في شكلين متطرّفين: tuberculoid وlepromatous
+- Between ⟶ BT | BB | BL (borderline) || أغلب المرضى بالنص بين الشكلين: BT وBB وBL
+- Type ⟶ ^^host immune status^^ ⟶ not permanent || النوع بيعكس مناعة المريض، فمش ثابت وبيتغيّر مع العلاج
+- Tuberculoid ⟶ hypopigmented patches | thickened nerves || بشكل tuberculoid: بقع باهتة بالجلد وأعصاب سميكة
+## Signs
+- Skin ⟶ hypopigmented | reddish patches || بقع باهتة أو حمرا عالجلد
+- ^^Loss of sensation^^ ⟶ pain | temperature | touch || بيروح الإحساس بالوجع والحرارة واللمس
+- Thickened nerves | muscle weakness | numbness | tingling || أعصاب سميكة وضعف عضل وخدر ووخز
+- ^^Painless ulcers^^ ⟶ hands + feet || قرحات بالإيدين والرجلين ما بتوجّع لأنو الإحساس راح
+- Deformities ⟶ ^^claw hand^^ | ^^foot drop^^ | finger resorption || تشوّهات: إيد مخلبية، وسقوط القدم، وتآكل الأصابع
+- Eye ⟶ cannot close eyelids ⟶ blindness || بالعين: ما بيقدر يسكّر جفنو، وممكن يوصل للعمى
+`,hl:''},
+
+{ar:'تشخيص وعلاج الجذام',en:'Leprosy: Diagnosis, Treatment & Prevention',
+body:`
+# Diagnosis (Very Important)
+- 1 ⟶ ^^Clinical^^ exam ⟶ patches + sensory loss + thick nerves || أول شي الفحص: بقع وفقدان إحساس وأعصاب سميكة
+- 2 ⟶ ^^Slit-skin smear^^ ⟶ AFB | Fite-Faraco | ^^Bacterial Index^^ || مسحة من الجلد بتتلوّن بطريقة Fite-Faraco،
+- 3 ⟶ ^^Skin biopsy^^ ⟶ granuloma + M. leprae || خزعة من الجلد بتبيّن granuloma والبكتيريا
+- 4 ⟶ ^^PCR^^ ⟶ M. leprae DNA | difficult cases || PCR بيكشف DNA الجرثومة، وبيفيد بالحالات الصعبة
+- Negative smear ⟶ ^^doesn't exclude^^ (paucibacillary) || إذا المسحة طلعت سلبية هيدا ما بينفي المرض،
+# Treatment (Very Important)
+- ^^Lepromatous^^ ⟶ Dapsone + Rifampin + Clofazimine ⟶ ^^12 months^^ || شكل lepromatous: تلات أدوية Dapsone وRifampin وClofazimine لمدة 12 شهر
+- ^^Tuberculoid^^ ⟶ Dapsone + Rifampin ⟶ ^^6 months^^ || شكل tuberculoid: دوائين Dapsone وRifampin لمدة 6 شهور
+- MDT ⟶ stops transmission | prevents nerve damage || العلاج بعدة أدوية MDT بيوقف العدوى وبيمنع تلف الأعصاب
+# Prevention
+- Early diagnosis + ++MDT++ || تشخيص بكّير مع العلاج بعدة أدوية هو أهم وقاية
+- Contacts ⟶ screening | single-dose ++rifampicin++ (SDR-PEP) || بيفحصو المخالطين وبيعطوهن جرعة وحدة rifampicin بتخفّف خطر العدوى
+- ++BCG++ ⟶ cross-protection | + SDR-PEP boosts || لقاح BCG بيحمي جزئياً من الجذام كمان، وبيتقوّى مع جرعة rifampicin
+`,hl:''}
+];
+
+
+function storyHTML(s){return esc(s).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+const STORY={
+'Mycobacteria: Intro & History':'في جرثومتين مهمّين من عيلة Mycobacterium: M. tuberculosis بتجيب السل، وM. leprae بتجيب الجذام. قوّتن إنو غلافن شمع من mycolic acid. Villemin أثبت إنو السل بيعدي، وبعدين Koch عزل الجرثومة سنة 1882 وأخد نوبل 1905، وEhrlich طوّر تلوين Ziehl-Neelsen اللي منكشفها فيه.',
+'Species Comparison':'السل بينتقل بالهوا وبيصيب الرئة، والجذام بالتماس الطويل وبيصيب الجلد والأعصاب. الـ M. bovis بتجي من الحليب غير المبستر، والـ M. ulcerans بتعمل قرحة جلد بلا وجع.',
+'M. tuberculosis: Properties & Morphology':'جرثومة السل بطيئة، بتتضاعف كل 18 ساعة، فلازم تستني 6 لـ 8 أسابيع قبل ما تقولي الزرع سلبي. وبدها أكسجين، فبتروح لقمة الرئة والكلية. جدارها شمعي فما بتتلوّن عادي، لهيك منلوّنها بـ Ziehl-Neelsen: صبغة حمرا وتسخين وحمض وبعدين زرقا، فبتطلع حمرا على خلفية زرقا.',
+'Virulence Factors':'الجرثومة بتضل عايشة جوّا البلعم لأنو LAM بيمنع الـ lysosome يدمّرها. بعدين ESAT-6 بيخرّب الأغشية فبتنتشر، والـ cord factor بيسمّ الخلايا. وSOD وKatG بيحموها من الأكسجين التفاعلي، وطفرة KatG هي اللي بتعطي مقاومة isoniazid.',
+'Transmission & Pathogenesis':'بتنتقل بالرذاذ وبتوصل لحويصلات الرئة، والبلاعم بتبلعها بس ما بتموت، بتتكاثر جواتها. الخلايا الشجرية بتنقلها للعقد وبعدين بالدم. الجسم بيحاوطها بـ granuloma ونخر جبني، وبـ 95% بيتكلّس وبيوقف. إذا ضعفت المناعة بعدين، بتصحى الجرثومة (reactivation) بقمة الرئة.',
+'TB Clinical Features':'المريض بيجيه سخونة خفيفة وتعرّق ليلي وسعال دم. إذا انتشرت الجرثومة بالدم بيصير miliary، آفات متل حبوب الدخن. وإذا وصلت للأمعاء وجع بطن وإسهال، وللكلية دم ببول. وممكن ردّة فعل مناعية عالساقين اسمها erythema nodosum.',
+'TB Laboratory Diagnosis':'منبلّش بالبلغم: NaOH بيقتل الجراثيم التانية والسل بيتحمّل. بعدين منلوّن Ziehl-Neelsen ومنزرع على LJ ومنستنى 6 لـ 8 أسابيع. وإذا بدنا أسرع، GeneXpert بساعتين وبيكشف مقاومة rifampicin كمان. وكيميائياً السل موجب urease وnitrate وniacin.',
+'TST, Treatment & Prevention':'فحص الجلد بـ PPD: منقيس التصلّب. 5 ملم بيعتبر إيجابي عند اللي معو HIV أو مخالط، و10 عند المعرّض، و15 عند الشخص العادي. العلاج بأدوية الخط الأول، والمشكلة بسلالات MDR. واللقاح BCG، فيه M. bovis مضعّفة، وبيحمي من الأشكال الخطيرة.',
+'M. leprae: Properties':'جرثومة الجذام ما بتنزرع بالمختبر، وبتحب 30 درجة، لهيك بتروح للجلد والأعصاب السطحية. بتتضاعف كل 14 يوم، فالعلاج بيطوّل سنين. وبتلتزق ببعض بكتل شكلها حزمة سيجار اسمها globi.',
+'Leprosy: Spread & Clinical':'بينتقل بتماس طويل مع مريض lepromatous. الجرثومة بتدخل خلايا Schwann وبتخرّب غلاف العصب، فبيروح الإحساس، ومنها قرحات بلا وجع وتشوّه الإيد والقدم. وشكل المرض بيعتمد على مناعة المريض: tuberculoid أو lepromatous.',
+'Leprosy: Diagnosis, Treatment & Prevention':'منشخّص بالفحص ومسحة الجلد، والمسحة السلبية ما بتنفي المرض. العلاج: lepromatous تلات أدوية 12 شهر، وtuberculoid دوائين 6 شهور. والوقاية تشخيص بكّير وعلاج، وrifampicin للمخالطين، وBCG.'
+};
+CHAPS.forEach(c=>{c.st=STORY[c.en]||''});
+
+const TRAP={
+'Species Comparison':'M. leprae ما بتنزرع، وهي weakly acid-fast بس.',
+'M. tuberculosis: Properties & Morphology':'الزرع ما بيتسمّى سلبي قبل 6 – 8 أسابيع. وgranules تبعت Much مش acid-fast بس بتجيب السل.',
+'Virulence Factors':'طفرة KatG بتعطي مقاومة isoniazid، مش rifampin.',
+'Transmission & Pathogenesis':'الإصابة الأولى بالفصوص السفلى، والرجعة (reactivation) بالقمم. وأكتر من 50% ما بينصابو أصلاً.',
+'TB Clinical Features':'Erythema nodosum رد فعل مناعي (hypersensitivity)، مش جرثومة بالجلد.',
+'TB Laboratory Diagnosis':'NaOH بيقتل الجراثيم التانية بس مش السل. وCatalase مكتوبة بسلايدين بنتيجتين مختلفتين.',
+'TST, Treatment & Prevention':'بنقيس التصلّب (induration) مش الاحمرار. وBCG فيه M. bovis حية مضعّفة، مش M. tuberculosis.',
+'M. leprae: Properties':'الجذام بتحب 30 °C فبتروح للأماكن الباردة: الجلد والأعصاب السطحية.',
+'Leprosy: Diagnosis, Treatment & Prevention':'المسحة السلبية ما بتنفي الجذام. lepromatous = 12 شهر بـ 3 أدوية، tuberculoid = 6 شهور بدوائين.'
+};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||''});
+CHAPS.push({ar:'للمراجعة السريعة',en:'Quick Recall',body:`
+# MCQ's (Recall)
+- Koch ⟶ 1882 | Ehrlich ⟶ Ziehl-Neelsen
+- TB doubling ⟶ 18 h | culture ⟶ 6 – 8 weeks | medium ⟶ LJ
+- ZN ⟶ red rods | blue background
+- LAM ⟶ blocks phagosome-lysosome fusion
+- KatG mutation ⟶ isoniazid resistance
+- Primary ⟶ lower lobe | reactivation ⟶ apices
+- Granuloma ⟶ caseation | calcifies 95%
+- Erythema nodosum ⟶ hypersensitivity | shins
+- NaOH ⟶ kills others | not TB
+- GeneXpert ⟶ TB + rifampicin resistance | 2 hours
+- PPD ⟶ 5 mm HIV | 10 mm high risk | 15 mm none
+- BCG ⟶ live attenuated M. bovis
+- First line ⟶ Isoniazid | Rifampicin | Ethambutol | Streptomycin | Pyrazinamide
+- M. leprae ⟶ not cultured | 30 °C | 14 days
+- Globi ⟶ cigar bundle
+- Lepromatous ⟶ Dapsone + Rifampin + Clofazimine | 12 months
+- Tuberculoid ⟶ Dapsone + Rifampin | 6 months
+- Negative smear ⟶ does not exclude leprosy
+`,hl:'',st:'',tr:''});
+const FLASH=[
+['Waxy coat of mycobacteria','Mycolic acid'],
+['Discovered TB bacterium','Robert Koch 1882'],
+['1865','Villemin: TB is contagious'],
+['1890 / 1905 Koch','Tuberculin / Nobel Prize'],
+['Developed Ziehl-Neelsen','Paul Ehrlich'],
+['TB doubling time','18 hours'],
+['Hold TB culture before negative','6 – 8 weeks'],
+['LJ medium contains','Egg yolk + malachite green'],
+['Why upper lung lobe + kidney?','Obligate aerobe'],
+['Much\'s granules','Non-acid-fast forms from young culture'],
+['TB motility / spores / capsule','None of them'],
+['Optimum TB temp / pH','37 °C / 6.4 – 7'],
+['ZN steps','Carbolfuchsin, heat, acid alcohol, methylene blue'],
+['AFB color in ZN','Red on blue background'],
+['LAM','Blocks phagosome-lysosome fusion'],
+['Cord factor (TDM)','Toxic to cells, blocks neutrophil migration'],
+['ESAT-6','Disrupts host membranes, spread'],
+['KatG mutation','Isoniazid resistance'],
+['DosR','Survival in low oxygen'],
+['Primary TB site','Upper lower-lobe / lower upper-lobe'],
+['Reactivation site','Apices of upper lobes'],
+['Langhans giant cell','Fused epithelioid macrophages, horseshoe nuclei'],
+['Tubercle','Granuloma + fibrous tissue + central caseation'],
+['Tubercle heals by','Fibrosis + calcification'],
+['Infected who get no infection','> 50%'],
+['Lesion calcifies','95%'],
+['Miliary TB','Disseminated millet-like lesions'],
+['Erythema nodosum','Delayed hypersensitivity, painful shin lumps'],
+['NaOH use','Kills unwanted bacteria, cells, mucus, not TB'],
+['NaClO use','Releases TB from cells'],
+['Positive biochemical tests','Urease, nitrate reduction, niacin'],
+['Induration 5 mm +','HIV / AIDS / close contact'],
+['Induration 10 mm +','Homeless, IV drug users, nursing home'],
+['Induration 15 mm +','No risk factors'],
+['First line TB drugs','Isoniazid, Rifampicin, Ethambutol, Streptomycin, Pyrazinamide'],
+['BCG contains','Live attenuated M. bovis'],
+['M. leprae optimal temp','30 °C'],
+['M. leprae doubling time','14 days'],
+['Leprosy therapy duration','Several years (slowest growing)'],
+['Globi','Cigar bundle clumps, lepra / foamy cell'],
+['Leprosy polar forms','Tuberculoid + Lepromatous'],
+['Lepromatous treatment','Dapsone + Rifampin + Clofazimine, 12 months'],
+['Tuberculoid treatment','Dapsone + Rifampin, 6 months'],
+['Slit-skin smear stain','Modified Ziehl-Neelsen (Fite-Faraco)'],
+['Leprosy incubation','Months – 30 years, average 2 – 5 years']
+];
+
+const QZ=[
+['A farmer\'s sputum culture on Löwenstein-Jensen shows no growth at 4 weeks. The correct action is:','Hold the culture for 6 – 8 weeks before calling it negative','Report it negative because mycobacteria grow in 48 hours','Add more NaOH','Repeat Gram stain only'],
+['The dyes (e.g. malachite green) in Löwenstein-Jensen medium are added to:','Inhibit unwanted normal flora in sputum','Stain the mycolic acid','Make colonies grow faster','Neutralize NaOH'],
+['The predilection of M. tuberculosis for the lung apex and kidney is explained by:','Being an obligate aerobe','Being non-motile','Having a capsule','Growing best at 30 °C'],
+['Which of the following is a property of M. tuberculosis?','Non-motile, non-sporing, non-capsulated','Motile and sporing','Capsulated','Gram-negative spore former'],
+['Much\'s granules are:','Non-acid-fast rods and granules from young cultures that can produce tuberculosis','Spores of M. tuberculosis','Capsule fragments','Giant cells in granulomas'],
+['Which statement about M. leprae is correct?','It cannot be grown on artificial media but grows in mice','It grows on LJ in 2 weeks','It grows best at 37 °C','It is motile'],
+['Which species is zoonotic TB acquired by unpasteurized milk?','M. bovis','M. africanum','M. ulcerans','M. leprae'],
+['Buruli ulcer is caused by:','M. ulcerans','M. bovis','M. africanum','M. tuberculosis'],
+['Which species grows optimally around 30 – 33 °C and causes painless skin ulcers?','M. ulcerans','M. tuberculosis','M. bovis','M. africanum'],
+['M. africanum is mainly found in:','West Africa','Southeast Asia','South America','Eastern Europe'],
+['Which species is described as weakly acid-fast?','M. leprae','M. tuberculosis','M. bovis','M. ulcerans'],
+['Who developed the Ziehl-Neelsen staining?','Paul Ehrlich','Robert Koch','Villemin','Hansen'],
+['Which pair is correct?','Koch 1882: isolated M. tuberculosis | 1905: Nobel Prize','Villemin 1882: Nobel | Koch 1865: culture','Ehrlich 1890: tuberculin','Koch 1905: contagious proof'],
+['Villemin\'s contribution in 1865 was:','Confirming that TB is contagious','Discovering tuberculin','Isolating the bacillus','Developing Ziehl-Neelsen'],
+['In the Ziehl-Neelsen stain the decolorizer is:','Acid alcohol','Carbolfuchsin','Methylene blue','Heat'],
+['In Ziehl-Neelsen, heat is applied after carbolfuchsin to act as:','Mordant that helps the dye enter the waxy wall','Decolorizer','Counterstain','Fixative for spores'],
+['Which finding on ZN stain is correct?','Acid-fast bacilli red on blue background','Bacilli blue on red background','Bacilli purple like Gram positive','Bacilli green fluorescent'],
+['Which stain is cold, requires no heating?','Kinyoun','Ziehl-Neelsen','Gram','Fite-Faraco'],
+['Which stain is fluorescent with higher sensitivity than ZN?','Auramine-Rhodamine','Kinyoun','Methylene blue','Carbolfuchsin'],
+['Which virulence factor inhibits phagosome-lysosome fusion?','Lipoarabinomannan (LAM)','Cord factor','ESAT-6','Superoxide dismutase'],
+['Cord factor (TDM) is toxic to mammalian cells and:','Inhibits neutrophil migration','Synthesizes the cell wall','Detoxifies ROS','Regulates DosR'],
+['Which virulence factor works together with ESAT-6?','CFP-10','Antigen 85','KatG','PhoP'],
+['KatG mutations are clinically important because they cause:','Isoniazid resistance','Rifampin resistance','Ethambutol resistance','Pyrazinamide activation'],
+['Which regulatory system helps survival in low oxygen?','DosR','PhoPR','Antigen 85','SOD'],
+['Antigen 85 complex is important for:','Cell wall synthesis and immune modulation','Oxidative stress protection','Hypoxia survival','Dormancy only'],
+['Which statement about droplet transmission is correct?','Occurs when infected person coughs, speaks, sings or laughs','Needs direct blood contact','Only by contaminated food','Only by animals'],
+['Skin abrasion contamination with TB occurs mostly in:','Laboratory workers','Farmers','Children','Elderly'],
+['In pathogenesis, after replication in macrophages the bacilli are picked up by:','Dendritic cells','Neutrophils','Platelets','Mast cells'],
+['Primary TB infection site is typically:','Upper part of lower lobe or lower part of upper lobe','Lung apex','Kidney','Brain'],
+['Reactivation lesions typically occur in:','Apices of upper lobes','Lower lobes','Pleura only','Liver'],
+['Which of these are secondary TB sites?','Peripheral LN, kidneys, brain, bone','Spleen only','Hair, skin','Thyroid, adrenal'],
+['Exudative lesions of TB are:','Acute inflammatory response at initial site in lungs','Central giant cells with epithelioid zone','Calcified nodules','Fibrous scars'],
+['Langhans giant cells have nuclei arranged:','In peripheral horseshoe or circular pattern','Centrally','Scattered randomly','Absent nuclei'],
+['A tubercle is:','Granuloma surrounded by fibrous tissue with central caseation necrosis','Acute exudate','Giant cell only','Calcified lymph node'],
+['Approximately what proportion of infected persons develop no infection according to the pathogenesis chart?','More than 50%','5%','95%','Less than 10%'],
+['In the pathogenesis chart, the granulomatous lesion calcifies and bacteria cease to grow in:','95%','25%','50%','5%'],
+['Miliary TB lesions resemble:','Millet seeds','Honeycomb','Cotton wool','Cobblestones'],
+['Erythema nodosum in TB is:','Delayed hypersensitivity panniculitis on the shins','Painless skin ulcer','Giant cell tumor','Acute bacterial cellulitis'],
+['Which symptoms set is typical of pulmonary TB?','Low-grade fever, night sweats, weight loss, hemoptysis','High fever and rash','Diarrhea only','Deafness'],
+['NaOH is used on sputum because:','TB resists alkali while NaOH destroys other bacteria, cells and mucus','It stains TB red','It grows TB faster','It kills TB'],
+['Sodium hypochlorite in sputum processing:','Releases TB from cells','Kills TB','Stains TB','Concentrates mucus'],
+['Which biochemical set fits M. tuberculosis?','Urease +, nitrate reduction +, niacin +, indole −','Urease −, indole +','Citrate +, VP +','Oxidase +, MR +'],
+['Which test detects rifampicin resistance in about 2 hours?','GeneXpert MTB/RIF','Mantoux','ZN stain','LJ culture'],
+['In the tuberculin test a 5 mm induration is positive in:','HIV positive patient','Person with no risk factors','Healthy child','Everyone'],
+['A homeless IV drug user is positive on tuberculin test at induration of at least:','10 mm','5 mm','15 mm','20 mm'],
+['The tuberculin skin test result is read by measuring:','Diameter of induration','Erythema only','Pain intensity','Skin temperature'],
+['The BCG vaccine contains:','Live attenuated M. bovis','Killed M. tuberculosis','M. leprae','Purified polysaccharide'],
+['Which is a SECOND line anti-TB drug?','Kanamycin','Isoniazid','Ethambutol','Pyrazinamide'],
+['In leprosy, therapy must be continued for years because M. leprae:','Is the slowest-growing human bacterial pathogen','Is spore forming','Is motile','Is Gram negative'],
+['Treatment of lepromatous leprosy is:','Dapsone + Rifampin + Clofazimine for 12 months','Dapsone + Rifampin for 6 months','Isoniazid + Rifampin for 6 months','Rifampin alone for 1 month']
+];
+
+const EXP=[
+'TB grows very slowly, so cultures must be held 6 – 8 weeks before being recorded negative.',
+'The dyes inhibit unwanted normal flora present in sputum samples.',
+'M. tuberculosis is an obligate aerobe, favoring highly oxygenated tissues like upper lung lobe and kidney.',
+'TB is non-motile, non-sporing and non-capsulated.',
+'Non-acid-fast rods and granules from young cultures, called Much\'s granules, are also reported to produce TB.',
+'M. leprae cannot be grown on artificial media or cell culture but can be grown in experimental animals such as mice.',
+'M. bovis causes zoonotic TB via unpasteurized milk and animal contact.',
+'M. ulcerans causes Buruli ulcer.',
+'M. ulcerans: slow growth with optimum around 30 – 33 °C, painless skin ulcers.',
+'M. africanum is mainly found in West Africa.',
+'M. leprae is weakly positive on acid-fast staining.',
+'Paul Ehrlich developed Ziehl-Neelsen staining.',
+'Koch isolated and cultured M. tuberculosis in 1882 and received the Nobel Prize in 1905.',
+'Jean-Antoine Villemin confirmed TB is contagious in 1865.',
+'Acid alcohol is the decolorizer; AFB resist it.',
+'Heat acts as mordant so carbolfuchsin penetrates the waxy cell wall.',
+'AFB appear as long red rods on a blue background.',
+'Kinyoun is the cold method, no heating required.',
+'Auramine-Rhodamine is fluorescent and more sensitive than ZN.',
+'LAM inhibits phagosome-lysosome fusion and modulates the immune response.',
+'TDM (cord factor) is toxic to mammalian cells and inhibits neutrophil migration.',
+'CFP-10 works with ESAT-6 to modulate immune responses.',
+'KatG (catalase-peroxidase) mutations help survive isoniazid therapy.',
+'DosR regulates genes for survival in low oxygen (hypoxic) conditions.',
+'Antigen 85 complex (A, B, C) is important for cell wall synthesis and immune modulation.',
+'Droplet infection by aerosols when coughing, speaking, singing or laughing.',
+'Skin abrasion contamination occurs mostly in laboratory workers.',
+'Bacilli replicate in macrophages, are picked up by dendritic cells and transported to local lymph nodes.',
+'Primary site: upper part of lower lobe or lower part of upper lobe.',
+'Reactivation lesions usually occur in the apices.',
+'Secondary lesions: apex of upper lobes, peripheral lymph nodes, kidneys, brain, bone.',
+'Exudative lesions = acute inflammation chiefly in the lungs at the initial site.',
+'Langhans giant cells have nuclei in a peripheral horseshoe or circular pattern.',
+'A tubercle = granuloma surrounded by fibrous tissue with central caseation necrosis.',
+'The chart shows no infection in more than 50% after inhalation.',
+'In the chart, the lesion calcifies and bacteria cease growing in 95%.',
+'Miliary TB lesions resemble millet seeds.',
+'Erythema nodosum is a delayed hypersensitivity panniculitis, painful red lumps mostly on the shins.',
+'Low-grade fever, drenching night sweats, weight loss, hemoptysis are typical.',
+'TB resists alkali; NaOH destroys unwanted bacteria, cells and mucus but not the organism.',
+'NaClO (sodium hypochlorite) releases TB from the cells.',
+'TB is urease positive, nitrate reduction positive, niacin positive; indole, MR, VP, citrate, oxidase negative.',
+'GeneXpert MTB/RIF detects the TB complex and rifampicin resistance in about 2 hours.',
+'5 mm or more is positive in deficient cell-mediated immunity (e.g. AIDS) or close contact.',
+'10 mm or more is positive in high-risk persons: homeless, IV drug users, nursing home residents.',
+'The skin test is evaluated by measuring induration diameter.',
+'BCG contains live attenuated M. bovis.',
+'Second line drugs include ciprofloxacin, cycloserine, ethionamide, kanamycin, ofloxacin, levofloxacin, capreomycin.',
+'Slowest-growing human pathogen means antibiotic therapy continues for years.',
+'Lepromatous: Dapsone + Rifampin + Clofazimine for 12 months; tuberculoid: Dapsone + Rifampin 6 months.'
+];
+
+
+/* ---------- RENDER ---------- */
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([\u0600-\u06FF]+(?:[ \u00A0]+[\u0600-\u06FF]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function dirOf(t){const m=t.replace(/[\^~+*!=]/g,'').match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('## ')){closeUl();closeTb();closeBx();out+='<div class="box"><div class="bt" dir="ltr">◆ '+titleHTML(l.slice(3))+'</div>';bx=true}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();const cells=l.slice(2).split('|');
+      if(!tb){out+='<div class="tw"><table><thead><tr>'+cells.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else out+='<tr>'+cells.map(c=>'<td>'+cellHTML(c)+'</td>').join('')+'</tr>';}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+esc(parts[1].replace(/(\^\^|~~|\+\+|\*\*)/g,''))+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex)+'</div>');
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bacillus spp. | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+/* title bar */
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+/* nav */
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+/* chapters */
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.hl span{display:block;font-size:12px;color:#4f7f6a;direction:rtl;text-align:right;margin-bottom:2px}
+/* flash */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+/* quiz */
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+
+/* v4: top-student style */
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.rd{color:var(--red);font-weight:800}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.box ul.l li{padding-inline-start:14px}
+.bt{font-weight:800;color:#b3702e;margin-bottom:2px;text-align:start}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+
+/* v5: English left | Lebanese right */
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Bacillus</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Bacillus spp.</h1>
+  <p>Microbiology · Dr. Saba Al-Sultan · Ninevah University</p>
+</div>
+<div class="intro">سطور قصيرة متل ورقة الطالب الأول: الإنكليزي مباشر، والعربي كلمات ربط صغيرة جوّا السطر. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const CHAPS=[
+{ar:'التصنيف والصفات',en:'Bacillus spp.',
+body:`
+# Definition
+- ++Bacillus++ ⟶ Gram positive rod | ^^spore forming^^ | aerobic || عصيّات بتتلوّن بنفسجي، بتعمل spore وبدها هوا تعيش
+- Spore ⟶ resists heat | desiccation | radiation | chemicals || كبسولة نوم بتحمي البكتيريا من الحر والنشاف والإشعاع والمواد الكيماوية
+# Classification
+- ~~Spore formers~~: ++Bacillus++ (aerobic) | ++Clostridium++ (strict anaerobic) || الاتنين بيعملو spore، بس Bacillus بدو هوا و Clostridium بيموت بالهوا
+- ~~Non spore formers~~: ++Corynebacterium++ ⟶ club-shaped ("Chinese letters") || ما بيعملو spore، شكلها متل مضرب وبتترتب متل حروف صينية
+- ++Listeria++ | ++Erysipelothrix++ | ++Propionibacterium++ || كمان ما بيعملو spore
+- ++Mycobacterium++ ⟶ acid-fast || ما بتتلوّن Gram عادي، بتتلوّن بصبغة خاصة بتقاوم الحمض
+- ++Actinomyces++ | ++Nocardia++ ⟶ filamentous, branching || شكلها خيوط وبتتفرّع
+# Key Features
+- Large straight rods ⟶ long chains || عصيّات كبيرة ومستقيمة وبتتسلسل ورا بعض
+- Spore ⟶ central | subterminal | terminal || مكان الـ spore بيتغيّر بين الأنواع، بالنص أو قريب للطرف أو بالطرف
+- Motile ⟶ many species || أغلب الأنواع بتتحرّك
+- Non-fastidious ⟶ grows simple media || مش دلوعة، بتكبر على أي وسط بسيط
+# Species
+- ++B. anthracis++ ⟶ ^^Anthrax^^ (zoonotic) | pathogenic || بتجيب الجمرة الخبيثة وبتنتقل من الحيوان للإنسان
+- ++B. cereus++ ⟶ ^^Food poisoning^^ | pathogenic || بتجيب تسمم الأكل
+- ++B. subtilis++ ⟶ non-pathogenic (Anthracoid) | research | biotechnology || شبه anthracis بس ما بتمرّض، بتنستعمل بالأبحاث
+- ++B. thuringiensis++ ⟶ insect pathogen | rarely human || بتقتل الحشرات وأحياناً بتمرّض الإنسان
+- ++B. mycoides++ | ++B. thuringiensis++ ⟶ gastroenteritis | opportunistic || بتجيب التهاب معدة وأمعاء وبتمرّض بس لما المناعة تضعف
+`,hl:'Gram + rod | spore former | aerobic | Clostridium = strict anaerobic'},
+
+{ar:'الـ spore',en:'Endospore',
+body:`
+# Layers (outside ⟶ inside)
+- ~~Exosporium~~ ⟶ outermost || أبعد طبقة برّا
+- ~~Spore coat~~ ⟶ protein | chemical resistant || طبقة بروتين بتحميها من المواد الكيماوية
+- ~~Cortex~~ ⟶ thick peptidoglycan || طبقة تخينة من peptidoglycan تحت الـ coat
+- ~~Core~~ ⟶ DNA | ribosomes | DPA || جوّا بالنص، فيه الـ DNA والريبوسومات والـ DPA
+# DPA (Dipicolinic acid)
+- Binds Ca²⁺ || بيمسك الكالسيوم
+- ^^Dehydrates^^ core || بيجفّف قلب الـ spore
+- Stabilizes DNA ⟶ heat | radiation | chemicals || وبيحمي الـ DNA من الحر والإشعاع والكيماويات
+# Sporulation
+- Asymmetric division ⟶ Septum ⟶ Forespore || الخلية بتنقسم قسمة مش متساوية وبتتكوّن الـ forespore
+- Engulfment ⟶ Coat + Cortex || الخلية الأم بتبلع الـ forespore وبتتكوّن الطبقات
+- Mother cell lysis ⟶ ^^Germination^^ || الخلية الأم بتتحلّل وبتطلع الـ spore، وبالظروف المناسبة بتصير خلية عادية
+- Vegetative cycle ⟶ Binary fission || الخلية العادية بتتكاثر بالانقسام
+`,hl:'DPA + Ca²⁺ ⟶ dry core ⟶ heat resistant | Cortex = peptidoglycan | Mother cell lysis releases spore'},
+
+{ar:'الفرق بين النوعين',en:'B. anthracis vs B. cereus',
+body:`
+# Differentiating Features (Very Important)
+T Feature|B. anthracis|B. cereus
+T Motility|Non-motile|Motile
+T Capsule|Capsulated|Noncapsulated
+T Medusa head colony|Present|Absent
+T Hemolysis (sheep blood agar)|Absent|Present
+T Chloral hydrate agar|No growth|Growth
+T Gelatin liquefaction|Slow|Rapid
+T String-of-pearls|Positive|Negative
+T Gamma phage lysis|Positive|Negative
+T Mouse pathogenicity|Positive|Variable
+# Diseases
+- ++B. anthracis++ ⟶ Anthrax: cutaneous | GI | inhalation || الجمرة الخبيثة بتدخل من الجلد أو الأكل أو النفس
+- ++B. cereus++ ⟶ gastroenteritis (emetic | diarrheal) | ocular | catheter sepsis | opportunistic || تسمم أكل، وبالعين أو القسطرة لما المناعة تضعف
+`,hl:'anthracis: non-motile, capsule, Medusa head, no hemolysis, string-of-pearls + | cereus: the opposite'},
+
+{ar:'السموم وكيف بيمرّض',en:'B. anthracis: Virulence & Pathogenesis',
+body:`
+# Virulence (Very Important)
+- Capsule + 3 toxins || سلاحها كبسولة وتلات سموم
+- ~~Capsule~~ ⟶ poly-D-glutamic acid | ^^anti-phagocytic^^ || الكبسولة بتخبّيها فالخلايا البلعمية ما بتقدر تبلعها
+# Toxins (Very Important)
+## PA (Protective Antigen)
+- ^^Gatekeeper^^ ⟶ binds cell | delivers EF + LF || هو الباب، بيلصق عالخلية وبيدخّل EF وLF جواتها
+## EF (Edema Factor)
+- Adenylate cyclase ⟶ cAMP ^^↑^^ || بيرفع الـ cAMP جوّا الخلية
+- ^^Massive edema^^ || فالمي بتطلع من الخلايا وبيصير ورم كبير
+- Impairs neutrophils || وبيضعّف الـ neutrophils
+## LF (Lethal Factor)
+- Zinc-dependent protease || إنزيم بيقص بروتينات وبيحتاج zinc
+- Cleaves MAPKK ⟶ ^^cell death^^ || بيخرّب MAPKK فالخلية بتموت
+- Necrosis | shock || موت أنسجة وصدمة
+## Combos
+- PA + EF = ^^Edema toxin^^ || الباب مع EF بيعطو سم الورم
+- PA + LF = ^^Lethal toxin^^ || الباب مع LF بيعطو السم القاتل
+# Dose
+- LD50 (inhalation) 8,000 – 10,000 spores || الكمية اللي بتقتل نص الحالات عن طريق التنفس
+- Source ⟶ primate data || الأرقام مأخوذة من تجارب على القرود
+# Toxin effects ⟶ cells
+## Immune cells
+- Macrophage | Dendritic ⟶ cell death | cytokines ↓ || بتموت وإشارات المناعة بتقل
+- Neutrophil ⟶ mobility ↓ | phagocytosis ↓ || بتبطّل تتحرّك وتبلع
+- T cell ⟶ activation ↓ | proliferation ↓ || ما بتتفعّل وما بتتكاثر
+- B cell ⟶ proliferation ↓ | IgM + IgG ↓ || ما بتتكاثر وبتقل الأجسام المضادة
+## Others
+- Erythrocyte ⟶ cell death || كرايا الدم الحمرا بتموت
+- Endothelial ⟶ apoptosis | leaky vessels | hemorrhage || جدار الأوعية بيضعف وبيصير نزيف
+# Pathogenesis
+- Entry ⟶ skin | inhalation | ingestion | injection || بتدخل من الجلد أو النفس أو الأكل أو الحقن
+- Spores ⟶ germinate inside macrophages || الـ spores بتصحى جوّا الـ macrophages
+- Vegetative cells ⟶ lymph nodes || وبتروح عالعقد اللمفاوية
+- Toxins released + capsule blocks phagocytosis || بتطلّع السموم والكبسولة بتمنع البلع
+- Result ⟶ massive edema | necrosis | bacteremia | toxemia || ورم كبير وموت أنسجة وبكتيريا وسموم بالدم
+`,hl:'PA = door | EF = cAMP ↑ edema | LF = MAPKK cell death | PA+EF = Edema toxin | PA+LF = Lethal toxin'},
+
+{ar:'الأشكال السريرية',en:'Anthrax: Clinical Forms',
+body:`
+# Clinical Forms (Very Important)
+## Cutaneous (95%)
+- Painless papule ⟶ vesicle ⟶ ^^black eschar^^ || حبّة ما بتوجّع وبتصير فقاعة وبعدين قشرة سودا
+- Surrounding edema || ورم حواليها
+- Mortality ↓ with treatment || الوفيات قليلة إذا انعطى علاج
+## Inhalational
+- Spores ⟶ alveoli ⟶ mediastinal lymph nodes || الـ spores بتوصل للرئة وبتروح عالعقد اللمفاوية بالوسط
+- ^^Widened mediastinum^^ | hemorrhagic mediastinitis || المنتصف بالصدر بيتوسّع بالأشعة وفيه نزيف والتهاب
+- Early ⟶ flu-like: fever | cough | nausea | muscle pain | chest pain | vomiting || بالبداية شبه الإنفلونزا
+- Dyspnea | shock || وبعدين ضيق نفس وصدمة
+- Mortality ↑ || الوفيات عالية
+## Gastrointestinal
+- Contaminated | undercooked meat || من لحم مش مطبوخ منيح
+- Ulceration | ^^ascites^^ | severe abdominal pain || قرحات وسوائل ببطن ووجع قوي
+- Mortality ↑ || الوفيات عالية
+## Injection
+- Drug users (heroin) || بتصير عند مدمنين بالحقن
+- Severe soft-tissue infection | necrosis || التهاب قوي بالأنسجة الرخوة وموت أنسجة
+- Toxemia | sepsis || سموم بالدم وتسمّم دم
+## Meningitis
+- Rare | severe || نادر وخطير
+# Frequency
+- Cutaneous ~95% | Inhalational + GI ~5% || الجلدي هو الأكتر بكتير
+`,hl:'Cutaneous 95% black eschar | Inhalational widened mediastinum | GI ascites | Injection drug users'},
+
+{ar:'الانتشار والتشخيص',en:'Anthrax: Epidemiology & Diagnosis',
+body:`
+# Epidemiology
+- Zoonotic ⟶ herbivores (cattle | sheep | goats) || بتنتقل من الحيوانات العاشبة للإنسان
+- ^^Spore banks^^ ⟶ soil | decades || الـ spores بتضل بالتراب سنين طويلة
+- ^^No person-to-person^^ || ما بتنتقل من إنسان لإنسان
+- Risk ⟶ farmers | butchers | veterinarians | wool + hide workers (woolsorter's disease) || المعرّضين هم اللي بيتعاملو مع الحيوانات والصوف والجلود
+- Skin ⟶ cutaneous | inhalation ⟶ inhalational | meat ⟶ GI | injection ⟶ injection anthrax || طريقة الدخول بتحدد الشكل
+# Diagnosis
+## Samples
+- Pus ⟶ cutaneous || قيح للجلدي
+- Sputum ⟶ pulmonary || بلغم للرئوي
+- Stool | suspected food ⟶ intestinal || براز أو الأكل المشتبه فيه للمعوي
+- Blood ⟶ septicaemic || دم لتسمّم الدم
+## Gram stain
+- Gram positive bacilli ⟶ chains || عصيّات بنفسجية بتتسلسل
+- Capsule ⟶ sometimes visible in specimen || الكبسولة أحياناً بتبين بالعينة
+- Spore ⟶ central | oval | non-bulging || الـ spore بالنص وبيضوية وما بتنفخ الخلية
+- Sporulates ^^outside^^ host || بتعمل spore برّا الجسم مش جوّاته
+## Culture (Very Important)
+- Size ⟶ 1 – 1.5 × 3 – 5 µm || حجمها
+- Nutrient agar ⟶ round | 2 – 3 mm | raised | opaque | greyish white || مستعمرات مدوّرة ومرتفعة ورمادية بيضا
+- Edge ⟶ interlacing chains = ^^Medusa head^^ || الأطراف خيوط متشابكة متل شعر ميدوزا
+- Blood agar ⟶ non-haemolytic (sometimes narrow zone) || ما بتحلّل الدم، أحياناً حلقة ضيقة
+- Sheep blood agar (15 – 24 h, 35 °C) ⟶ flat | 2 – 5 mm | waxy border | ^^ground glass^^ || مستعمرات مسطّحة وشكلها متل الزجاج المطحون
+- Gelatin stab ⟶ ^^inverted fir tree^^ || النمو بيعمل شكل شجرة صنوبر مقلوبة
+## Other tests
+- PCR ⟶ anthrax DNA || بيكشف الـ DNA تبعها
+- Hemolysis none | Catalase + | Non-motile ⟶ reference lab || إذا طلعت هيك بيتبعتو لمختبر مرجعي
+- Otherwise ⟶ Bacillus species, not anthracis || غير هيك هي Bacillus تانية مش anthracis
+`,hl:'Zoonotic, no person-to-person | Medusa head | inverted fir tree | ground glass'},
+
+{ar:'العلاج والوقاية',en:'Anthrax: Treatment & Prevention',
+body:`
+# Treatment
+## First-line
+- ++Ciprofloxacin++ | ++Doxycycline++ || أول خيار للعلاج
+## Severe cases
+- + ++Clindamycin++ | ++Rifampin++ || بالحالات الشديدة بينضاف واحد منهم
+## Antitoxin
+- ++Raxibacumab++ | anthrax immune globulin || أجسام مضادة بتعادل السموم
+- Systemic | inhalational anthrax || للحالات الجهازية والاستنشاقية
+# Prevention
+- Vaccine ⟶ military | lab workers || اللقاح للعسكر وعمال المختبر
+- Avoid infected animals | animal products || تجنّب الحيوانات المصابة ومنتجاتها
+- Decontamination ⟶ formaldehyde | chlorine || تعقيم بالفورمالدهايد أو الكلور
+- Post-exposure ⟶ ++Ciprofloxacin++ | ++Doxycycline++ + Vaccine || بعد التعرّض بيعطو مضاد حيوي مع اللقاح
+`,hl:'First-line Cipro or Doxy | severe + Clindamycin or Rifampin | antitoxin for systemic / inhalational'},
+
+{ar:'تسمم الأكل',en:'B. cereus',
+body:`
+# Key Features
+- Soil inhabitant | grains + spices carrier || موجودة بالتراب وبالحبوب والتوابل
+- Spores ⟶ survive cooking | refrigeration | drying || الـ spores بتنجى من الطبخ والتبريد والتجفيف
+- After cooking ⟶ germination in food ⟶ exotoxins || بعد الطبخ بتصحى بالأكل وبتفرز سموم
+# Toxins (Very Important)
+## Emetic toxin (Cereulide)
+- Heat-stable | acid-stable || ما بيتخرّب بالحرارة ولا بالحمض
+- Acts ⟶ vagus nerve + stomach || بيأثّر على العصب الحائر والمعدة
+- ^^Rapid vomiting^^ || تقيّؤ سريع
+## Diarrheal toxins
+- HBL | NHE | Cytotoxin K || تلات سموم للإسهال
+- Cytotoxin K ⟶ pore-forming | damages epithelium || بيعمل ثقوب بخلايا الأمعاء
+- Fluid secretion ^^↑^^ ⟶ diarrhea | cramps | mild vomiting || سوائل كتير بتطلع فإسهال وتقلصات
+- Heat-labile || بيتخرّب بالحرارة
+# Emetic vs Diarrheal (Very Important)
+T Feature|Emetic|Diarrheal
+T Food|Rice (reheated)|Meat, vegetables, sauces, dairy
+T Incubation|< 6 h (1 – 5, mean 2)|> 6 h (8 – 16, mean 9)
+T Symptoms|Vomiting, nausea, cramps|Watery diarrhea, nausea, cramps
+T Duration|8 – 10 h|20 – 36 h
+T Toxin|Heat-stable|Heat-labile
+# Other Infections
+- Ocular ⟶ severe endophthalmitis | post-trauma | rapid eye destruction || بعد إصابة بالعين بتخرّبها بسرعة
+# Epidemiology
+- Soil | dust | water | raw foods (rice, milk, spices) || موجودة بالتراب والغبرة والمي والأكل النيء
+# Treatment
+- Self-limiting (< 24 h) || بتروح لحالها خلال يوم
+- Supportive ⟶ hydration | electrolytes || سوائل وأملاح
+- Severe (sepsis | endophthalmitis) ⟶ ++Vancomycin++ | ++Clindamycin++ | ++Carbapenems++ || بالحالات الشديدة بس مضادات حيوية
+# Prevention
+- Hot food > 60 °C | cold food < 4 °C || الأكل الساخن فوق 60 والبارد تحت 4
+- No cooked rice ⟶ room temperature || ما تخلّي الرز المطبوخ برّا الثلاجة
+`,hl:'Rice = emetic, < 6 h, heat-stable | Meat = diarrheal, > 6 h, heat-labile | spores survive cooking'},
+
+{ar:'للمراجعة السريعة',en:'Quick Recall',
+body:`
+# MCQ's (Recall)
+- ++Bacillus++ ⟶ aerobic | ++Clostridium++ ⟶ strict anaerobic || Bacillus بدو هوا و Clostridium لأ
+- ++Corynebacterium++ ⟶ club-shaped | ++Listeria++ ⟶ non-spore former || شكل المضرب، و Listeria ما بتعمل spore
+- DPA ⟶ Ca | dehydrates core | stabilizes DNA || بيمسك الكالسيوم وبيجفّف وبيحمي الـ DNA
+- Capsule ⟶ poly-D-glutamate | anti-phagocytic || تمنع البلع
+- PA ⟶ gatekeeper || الباب
+- EF ⟶ adenylate cyclase | cAMP ↑ | edema || يرفع cAMP وبيعمل ورم
+- LF ⟶ zinc protease | MAPKK | cell death || بيخرّب MAPKK وبتموت الخلية
+- PA + EF ⟶ Edema toxin | PA + LF ⟶ Lethal toxin || ركّبيهم صح
+- anthracis ⟶ non-motile | capsule | Medusa head | no hemolysis | string-of-pearls + || علامات anthracis
+- cereus ⟶ motile | no capsule | hemolysis || عكسها
+- Cutaneous ⟶ 95% | black eschar || قشرة سودا
+- Inhalational ⟶ widened mediastinum || توسّع المنتصف
+- GI ⟶ ascites || سوائل ببطن
+- Injection ⟶ drug users || المدمنين
+- Woolsorter's ⟶ wool | hides || مرض عمال الصوف والجلود
+- Gelatin stab ⟶ inverted fir tree || شجرة صنوبر مقلوبة
+- Rice ⟶ emetic | < 6 h | heat-stable | cereulide || الرز تقيّؤ سريع
+- Meat ⟶ diarrheal | > 6 h | heat-labile | HBL, NHE, Cytotoxin K || اللحم إسهال متأخر
+- Anthrax ⟶ Ciprofloxacin | Doxycycline || علاج الجمرة
+- cereus ⟶ supportive || علاج داعم بس
+`,hl:''}
+];
+
+function storyHTML(s){return esc(s).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+const TRAP={'Bacillus spp.':'Bacillus هوائي، وClostridium لاهوائي إجباري. وCorynebacterium مش spore former.','Endospore':'الـ cortex هو الـ peptidoglycan مش الـ spore coat. وDPA مع Ca بيجففو الـ core.','B. anthracis vs B. cereus':'anthracis ما بيتحرك وإلو capsule وما بيعمل hemolysis. cereus العكس بالتلاتة.','B. anthracis: Virulence & Pathogenesis':'الـ PA لحالو ما بيسمّ، هو بس الباب. وLF هو الـ protease مش EF.','Anthrax: Clinical Forms':'الشكل الجلدي 95% ووفياتو قليلة. والاستنشاقي هو يلي بيعمل widened mediastinum ووفياتو عالية.','Anthrax: Epidemiology & Diagnosis':'ما في انتقال من شخص لشخص. والـ spore بتتكوّن برّا الجسم، وبالعينة بتطلع central وما بتنفخ الجرثومة.','Anthrax: Treatment & Prevention':'الخط الأول Ciprofloxacin أو Doxycycline، والـ antitoxin للحالات الشديدة والاستنشاقية.','B. cereus':'الرز المسخّن = emetic وبأقل من 6 ساعات. اللحمة والخضار = diarrheal وبعد 6 ساعات. والـ spores بتعيش بعد الطبخ.'};
+const STORY={'Bacillus spp.':'Bacillus عصيّة موجبة الغرام وبتعمل spore، وبدها أكسجين. أخوها Clostridium بتعمل spore بس لاهوائية. والـ spore هي سر قوّتها، بتتحمّل الحرارة والجفاف والكيماويات. أهم نوعين: B. anthracis بتجيب Anthrax، وB. cereus بتجيب تسمم أكل.','Endospore':'الـ spore مبنية طبقات: برّا exosporium وبعدها coat وبعدها cortex وبقلبها الـ core. الـ DPA مع Ca بيجففو الـ core وبيحمو الـ DNA، فهيك بتقاوم الحرارة. وبعد ما الخلية الأم بتتحلّل بتتحرّر الـ spore وبتنبت من جديد.','B. anthracis vs B. cereus':'الاتنين شكلن قريب، بس anthracis ما بيتحرك وإلو capsule وبيعمل Medusa head وما بيعمل hemolysis. cereus بيتحرك وبلا capsule وبيعمل hemolysis. anthracis بيجيب Anthrax وcereus بيجيب gastroenteritis.','B. anthracis: Virulence & Pathogenesis':'anthracis سلاحو capsule مضادة للبلعمة وتلات سموم. الـ PA هو الباب يلي بيدخّل EF وLF. EF بيرفع cAMP فبيصير edema ضخم، وLF بيقطع MAPKK فالخلية بتموت. PA+EF اسمو Edema toxin، وPA+LF اسمو Lethal toxin. الـ spores بتنبت جوّا البلاعم وبتوصل للعقد، والنتيجة edema ونخر وتسمم دم.','Anthrax: Clinical Forms':'حسب طريق الدخول: عبر الجلد بيطلع papule ومنو vesicle ومنو black eschar، وهاد 95% من الحالات. بالاستنشاق الـ spores بتوصل للعقد بالمنصف فبيتوسّع، وبيبلّش المريض بأعراض زكام وبعدين shock. بالأكل في ascites ووجع بطن. وبالحقن عند مدمني الهيرويين.','Anthrax: Epidemiology & Diagnosis':'مرض حيواني، الحيوانات العاشبة بتنقلو، والـ spores بتضل بالتراب عقود. ما بينتقل من شخص لشخص، وأكتر المعرّضين المزارعين والجزارين وشغيلة الصوف. العينة حسب المكان: قيح، بلغم، براز، دم. تحت المجهر عصيّات موجبة بسلاسل. وبالزرع Medusa head وinverted fir tree بالـ gelatin.','Anthrax: Treatment & Prevention':'العلاج Ciprofloxacin أو Doxycycline، وإذا الحالة شديدة بنزيد Clindamycin أو Rifampin. وللحالات الشديدة antitoxin متل Raxibacumab. والوقاية لقاح للعسكر وشغيلة المخابر، وبعد التعرّض دوا مع لقاح.','B. cereus':'سببو spores بتعيش بعد الطبخ وبتنبت بالأكل وبتصنع سموم. الرز المسخّن بيعمل emetic toxin (cereulide) ثابت عالحرارة، وبيجي تقيؤ بسرعة. اللحمة والصلصات بتعمل diarrheal toxins، وبتجي بعد 6 ساعات وإسهال مائي. وبينحل لحالو بس بنعطي سوائل. والحالات الشديدة Vancomycin.'};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||'';c.st=STORY[c.en]||''});
+const FLASH=[
+['PA','Gatekeeper. Lets EF and LF enter.'],
+['EF','Adenylate cyclase, cAMP ↑, edema'],
+['LF','Zinc protease, MAPKK, cell death'],
+['PA + EF','Edema toxin'],
+['PA + LF','Lethal toxin'],
+['Capsule of anthracis','Poly-D-glutamic acid, anti-phagocytic'],
+['anthracis motility?','Non-motile'],
+['cereus motility?','Motile'],
+['Medusa head','B. anthracis'],
+['Hemolysis on blood agar','cereus +, anthracis −'],
+['String-of-pearls','anthracis +, cereus −'],
+['Gelatin stab','Inverted fir tree (anthracis)'],
+['Most common anthrax form','Cutaneous (95%), black eschar'],
+['Widened mediastinum','Inhalational anthrax'],
+['Ascites + ulceration','Gastrointestinal anthrax'],
+['Drug users','Injection anthrax'],
+['Woolsorter\'s disease','Inhalational anthrax, wool and hides'],
+['Spore banks','Soil keeps spores for decades'],
+['Person-to-person?','No. Anthrax is not spread this way'],
+['Rice','Emetic B. cereus, < 6 h, heat-stable, cereulide'],
+['Meat / vegetables','Diarrheal B. cereus, > 6 h, heat-labile, HBL NHE Cytotoxin K'],
+['Cytotoxin K','Pore-forming cytotoxin'],
+['Anthrax first-line','Ciprofloxacin or Doxycycline'],
+['Severe anthrax','+ Clindamycin or Rifampin'],
+['Anthrax antitoxin','Raxibacumab or anthrax immune globulin'],
+['Post-exposure prophylaxis','Cipro or Doxy + Vaccine'],
+['B. cereus treatment','Self-limiting. Supportive. Severe: Vancomycin, Clindamycin, Carbapenems'],
+['Hot / cold food rule','> 60 °C hot, < 4 °C cold'],
+['DPA','+ Ca²⁺, dries the core, stabilizes DNA'],
+['Cortex','Thick peptidoglycan'],
+['Bacillus vs Clostridium','Aerobic vs strict anaerobic']
+];
+
+/* answer index (0-based) is the first option; options are shuffled at runtime */
+const QZ=[
+['Which genus is NON spore forming?','Listeria','Bacillus','Clostridium','All form spores'],
+['Bacillus vs Clostridium and oxygen?','Bacillus aerobic, Clostridium strict anaerobic','Both strict anaerobic','Bacillus strict anaerobic, Clostridium aerobic','Both grow in any condition'],
+['Corynebacterium shape?','Club-shaped','Spiral','Coccoid','Filamentous branching'],
+['pH range Bacillus tolerates?','2 to 10','5 to 7','7 to 9','1 to 4'],
+['Which layer holds DNA, ribosomes and DPA?','Core','Exosporium','Cortex','Spore coat'],
+['Thick peptidoglycan layer of the spore?','Cortex','Exosporium','Core','Spore coat'],
+['Role of DPA with calcium?','Dehydrates the core and stabilizes DNA','Makes toxin','Makes the capsule','Helps motility'],
+['What follows forespore formation?','Engulfment','Germination','Mother cell lysis','Binary fission'],
+['What releases the spore at the end of sporulation?','Mother cell lysis','Germination','Septum formation','Binary fission'],
+['Non-pathogenic Bacillus used in research?','B. subtilis','B. anthracis','B. cereus','B. thuringiensis'],
+['Bacillus that kills insects but can infect humans?','B. thuringiensis','B. subtilis','B. anthracis','B. mycoides'],
+['True for B. anthracis compared to B. cereus?','Medusa head present','Motile','Noncapsulated','Hemolysis present'],
+['String-of-pearls test in B. anthracis?','Positive','Negative','Variable','Not done'],
+['Gelatin liquefaction?','anthracis slow, cereus rapid','anthracis rapid, cereus slow','Both rapid','Both absent'],
+['Mouse pathogenicity of B. cereus?','Variable','Positive','Negative','Absent'],
+['Virulence of B. anthracis depends on?','Capsule + 3 toxins','One toxin only','Flagella + capsule','Spores only'],
+['Capsule of B. anthracis is made of?','Poly-D-glutamic acid','Polysaccharide','Lipopolysaccharide','Teichoic acid'],
+['Role of Protective Antigen (PA)?','Binds cell and lets EF and LF enter','Adenylate cyclase','Zinc protease','Anti-phagocytic'],
+['PA + LF gives?','Lethal toxin','Edema toxin','Emetic toxin','Enterotoxin'],
+['Edema Factor works by?','Adenylate cyclase raising cAMP','Lowering cAMP','Destroying MAPKK','Phospholipase'],
+['Lethal Factor destroys?','MAPKK','cAMP','Peptidoglycan','Capsule'],
+['Effect of toxins on neutrophils?','Inhibits mobility and phagocytosis','Increases phagocytosis','Increases IgM','Melanin production'],
+['Effect of toxins on endothelial cells?','Apoptosis, leaky vessels, hemorrhage','Increased melanin','Coagulopathy','Lowers IgG'],
+['Effect of toxins on B cells?','Lowers proliferation, IgM and IgG','Inhibits mobility','Kills erythrocytes','Increases melanin'],
+['LD50 by inhalation for B. anthracis?','8,000 – 10,000 spores','100 – 500 spores','1,000 spores','One million spores'],
+['Infectious dose data come from?','Primates','Humans','Mice','Rabbits'],
+['Where do spores germinate after entry?','Inside macrophages','Inside neutrophils','Directly in blood','In the liver'],
+['Most common form of anthrax?','Cutaneous','Inhalational','Gastrointestinal','Injection'],
+['Sequence of the cutaneous lesion?','Papule, vesicle, black eschar','Vesicle, papule, eschar','Eschar, papule, vesicle','Pustule, ulcer, scar'],
+['Hallmark of inhalational anthrax?','Widened mediastinum','Ascites','Black eschar','Panophthalmitis'],
+['Ulceration and ascites suggest?','Gastrointestinal anthrax','Cutaneous','Inhalational','Meningitis'],
+['Injection anthrax is seen in?','Drug users','Farmers','Butchers','Lab workers'],
+['Meningitis anthrax is?','Rare and severe','Very common','Only with cutaneous','Treated without antibiotics'],
+['Cereulide is?','Heat-stable and acts on the vagus nerve','Heat-labile','A pore-forming cytotoxin','Causes diarrhea'],
+['Incubation of the emetic form?','Less than 6 hours (mean 2)','More than 6 hours','20 – 36 hours','3 days'],
+['Duration of the diarrheal form?','20 – 36 hours','8 – 10 hours','Under 1 hour','One week'],
+['Diarrheal toxins of B. cereus?','HBL, NHE, Cytotoxin K','Cereulide','PA, EF, LF','Phospholipase only'],
+['Cytotoxin K is?','A pore-forming cytotoxin','An emetic toxin','A zinc protease','A capsule'],
+['Which enterotoxin is heat-labile?','Diarrheal','Emetic','Both heat-stable','None'],
+['Panophthalmitis in B. cereus is caused by?','Tissue-damaging enzymes','Cereulide','PA','Capsule'],
+['Why is reheated rice a problem?','Spores survive cooking, germinate, release toxins in food','Toxin forms at high heat','Rice contains capsule','Spores die and leave endotoxin'],
+['What are spore banks?','Soil holding spores for decades','Laboratories','Vaccines','Contaminated food'],
+['Woolsorter\'s disease is?','Anthrax in wool and hide workers','Cutaneous anthrax from food','B. cereus poisoning','Meningitis'],
+['Transmission of B. anthracis?','Not person-to-person','Person-to-person','Airborne between people','Blood only'],
+['Colonies on nutrient agar for B. anthracis?','Round, 2–3 mm, raised, opaque, greyish white','Large and hemolytic','Pink and mucoid','Pinpoint and clear'],
+['Cause of the Medusa head?','Long interlacing chains at the colony edge','Capsule','Hemolysis','Flagella'],
+['Gelatin stab result in B. anthracis?','Inverted fir tree','Gas bubbles','No growth','Pink colonies'],
+['Bacillus: hemolysis none, catalase +, non-motile. Next step?','Send to reference lab to confirm B. anthracis','Report B. cereus','Report B. subtilis','Discard'],
+['First-line anthrax treatment and severe add-on?','Cipro or Doxy; add Clindamycin or Rifampin','Penicillin; add Gentamicin','Vancomycin; add Cipro','Clindamycin alone'],
+['B. cereus treatment and prevention?','Self-limiting, supportive; hot > 60 °C, cold < 4 °C','Antitoxin and vaccine','Ciprofloxacin always','No prevention']
+];
+
+
+
+
+
+
+
+/* ---------- RENDER ---------- */
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([\u0600-\u06FF]+(?:[ \u00A0]+[\u0600-\u06FF]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function dirOf(t){const m=t.replace(/[\^~+*!=]/g,'').match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('## ')){closeUl();closeTb();closeBx();out+='<div class="box"><div class="bt" dir="ltr">◆ '+titleHTML(l.slice(3))+'</div>';bx=true}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();const cells=l.slice(2).split('|');
+      if(!tb){out+='<div class="tw"><table><thead><tr>'+cells.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else out+='<tr>'+cells.map(c=>'<td>'+cellHTML(c)+'</td>').join('')+'</tr>';}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+esc(parts[1])+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.hl?`<div class="hl"><span>الخلاصة</span>${esc(c.hl)}</div>`:''}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>
