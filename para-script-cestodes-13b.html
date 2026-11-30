@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cestodes | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+/* title bar */
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+/* nav */
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+/* chapters */
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.hl span{display:block;font-size:12px;color:#4f7f6a;direction:rtl;text-align:right;margin-bottom:2px}
+/* flash */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+/* quiz */
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+
+/* v4: top-student style */
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.rd{color:var(--red);font-weight:800}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.box ul.l li{padding-inline-start:14px}
+.bt{font-weight:800;color:#b3702e;margin-bottom:2px;text-align:start}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+
+/* v5: English left | Lebanese right */
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+.tw{direction:ltr}.tw table{font-size:12.5px;min-width:560px}.tw td,.tw th{padding:6px 7px}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Cestodes</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Cestodes</h1>
+  <p>Medical Parasitology · Dr. Sinan K. Abood · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const CHAPS=[
+{ar:'شو هي الـ Cestode',en:'Cestodes: Intro & Classification',
+body:`
+# Cestode (Very Important)
+- Cestode = ^^flat segmented tapeworm^^ || دودة شريطية مفلطحة وجسمها مقسّم لقطع
+- ^^No gut^^ ⟶ absorbs via ^^tegument^^ || ما عندها هضم، فبتمتص أكلها من جلدها
+- No body cavity, no circulation || ما عندها تجويف جسم ولا دورة دم
+- ^^Hermaphrodite^^ || كل قطعة ناضجة فيها ذكر وأنثى
+- Exceptions = ++H. nana++ ^^autoinfection^^, ++Echinococcus++ ^^proliferating cysts^^ || H. nana بتعدّي حالها وأكياس Echinococcus بتتكاثر
+# Classification (Very Important)
+- ++Cyclophyllidea++ = ^^4 suckers^^ ± hooked rostellum || أربع ممصّات، وأحياناً rostellum عليه خطاطيف
+- Taenia, Echinococcus, Hymenolepis, Dipylidium = ^^Cyclophyllidea^^ || هدول الأربعة بهالمجموعة
+- ++Diphyllobothriidea++ = ^^2 bothria^^ || مجريين طوليين بدل الممصّات
+- ++D. latus++ = ^^fish tapeworm^^ || دودة السمك
+- ++Spirometra++ ⟶ ^^sparganosis^^ || بتجيب sparganosis بنسيج الإنسان
+`,hl:''},
+
+{ar:'الأنواع المهمة طبياً',en:'Medical Cestodes: Route Decides Stage',
+body:`
+# Table (Very Important)
+T Species|Human ingests|Stage in human
+T T. saginata|Cysticerci in beef|Adult ⟶ taeniasis
+T T. solium (1)|Cysticerci in pork|Adult ⟶ taeniasis
+T T. solium (2)|Eggs (human faeces)|Larva ⟶ cysticercosis
+T H. nana|Eggs (direct cycle)|Cysticercoid ⟶ adult
+T E. granulosus|Eggs (dog faeces)|Larva ⟶ cystic echinococcosis
+T D. latus|Plerocercoid in fish|Adult
+# Rule (Very Important)
+- Larva eaten ⟶ ^^adult^^ in gut || إذا أكلتي اليرقة بتصير دودة بالأمعاء
+- Egg swallowed ⟶ ^^larva^^ in tissue || إذا بلعتي البيضة بتصير يرقة بالنسيج
+- No pork ≠ safe from ^^T. solium eggs^^ || ما أكلتي خنزير ما يعني آمنة، البيض بيجي من برّا
+`,hl:''},
+
+{ar:'أجزاء الدودة',en:'Tapeworm Parts: Scolex, Neck, Proglottids',
+body:`
+# Parts (Very Important)
+- Scolex = ^^attachment^^ organ || الراس، فيو بتتعلّق بالأمعاء
+- Neck = ^^makes new proglottids^^ || الرقبة مصنع القطع الجديدة
+- Strobila = immature ⟶ mature ⟶ ^^gravid^^ || الجسم سلسلة قطع، من صغيرة لحاملة بيض
+# Scolex (Very Important)
+- ++T. saginata++ = ^^unarmed^^ (no hooks) || ما إلها خطاطيف
+- ++T. solium++ = ^^armed^^ (rostellum + hooks) || إلها rostellum عليه خطاطيف
+- ++Diphyllobothriid++ = ^^2 bothria^^ || مجريين طوليين
+# Proglottids (Very Important)
+- Gravid Taenia ⟶ ^^uterine branching^^ ⟶ species ID || شكل الرحم المتفرّع بيساعد نعرف النوع (بصبغة carmine)
+- Diphyllobothriid eggs exit ⟶ ^^uterine pore^^ || بيطلّعو البيض من فتحة الرحم
+`,hl:''},
+
+{ar:'البيض واليرقات',en:'Eggs & Larval Forms',
+body:`
+# Eggs (Very Important)
+- ++Taenia egg++ = ^^striated^^ embryophore + 6-hooked oncosphere || بيضة Taenia مخطّطة وجواتها جنين بـ 6 خطاطيف
+- Taenia egg ⟶ ^^species ID impossible^^ || ما منعرف النوع من البيضة، هيدا فخ
+- Hexacanth = ^^6 hooklets^^ || hexacanth يعني ست خطاطيف
+- ++Diphyllobothriid egg++ = ^^operculated^^, needs ^^water^^ || بيضتها عليها غطا وبدها مي لتكمّل نموها
+- ++Coracidium++ = ciliated, encloses oncosphere || يرقة مهدّبة بتحمل الجنين
+- ++H. nana egg++ = ^^polar filaments^^, directly infective || فيها خيوط قطبية وبتعدّي مباشرة
+# Larval Forms (Very Important)
+- ^^Cysticercus^^ = fluid cyst + 1 invaginated scolex || كيس مي وفيه راس واحد مقلوب لجوّا
+- ^^Cysticercoid^^ = compact + 1 scolex || يرقة مضغوطة وفيها راس واحد
+- ^^Coenurus^^ = cyst + many protoscolices || كيس فيه كتير رؤوس
+- ^^Hydatid cyst^^ = Echinococcus ⟶ fertile ⟶ protoscolices || كيس Echinococcus، وإذا خصب بيصنع protoscolices
+# Aquatic sequence (Very Important)
+- Coracidium ⟶ ^^water^^ || يرقة بالمي
+- Procercoid ⟶ ^^copepod^^ || بعدين بالـ copepod
+- Plerocercoid ⟶ ^^fish^^ || بعدين بالسمكة
+- Spirometra plerocercoid in human ⟶ ^^sparganosis^^ || إذا أصاب الإنسان بيصير sparganosis
+`,hl:''},
+
+{ar:'دورات الحياة',en:'Life Cycles & Host Roles',
+body:`
+# Taenia (Very Important)
+- Human = ^^definitive host^^ (adult in gut) || الإنسان بيحمل الدودة البالغة بأمعاءه
+- Animal muscle = ^^cysticerci^^ || بعضلات الحيوان بتتكوّن cysticerci
+- ++T. solium eggs++ ⟶ ^^cysticercosis^^ (human = intermediate host) || إذا بلع بيض T. solium بيصير intermediate host
+# H. nana (Very Important)
+- Eggs swallowed ⟶ ^^cysticercoid^^ in ^^villus^^ ⟶ adult || بتتكوّن اليرقة بالزغابة وبعدين دودة
+- Only cestode with ^^no obligatory intermediate host^^ || الوحيدة يلي ما بتحتاج مضيف وسيط إجباري
+- ^^Autoinfection^^ + arthropod cycle || بتعدّي حالها، وفي كمان دورة مع حشرة
+# D. latus (Very Important)
+- Egg ⟶ coracidium ⟶ ^^copepod^^ ⟶ ^^fish^^ ⟶ human eats fish ⟶ adult || بالمي ثم copepod ثم سمكة، والإنسان بياكل السمك فبتصير دودة
+- Human = ^^definitive host^^ || الإنسان definitive
+# Echinococcus (Very Important)
+- Eggs from dog faeces ⟶ human = ^^accidental intermediate host^^ || بيضها من براز الكلب، والإنسان وسيط بالصدفة وبيحمل كيس يرقي
+`,hl:''},
+
+{ar:'كيف بتمرّض',en:'Pathogenesis',
+body:`
+# Mechanisms (Very Important)
+- Fish tapeworm ⟶ ^^B12 deficiency^^ || دودة السمك بتاخد B12 فبيصير نقص
+- Obstruction, ^^cyst compression^^ || انسداد أمعاء، أو كيس بيضغط عالعضو
+- Degenerating cysticercus ⟶ ^^inflammation^^ || التهاب حوالين الـ cysticercus وهو عم يموت
+- Hydatid rupture ⟶ ^^allergy^^ + ^^secondary cysts^^ || إذا انفجر الكيس بيجي تحسّس وأكياس جديدة
+- Normal eosinophils ≠ excluded || الـ eosinophils الطبيعية ما بتنفي العدوى
+`,hl:''},
+
+{ar:'الأمراض والتشخيص',en:'Diseases Outline & Diagnosis',
+body:`
+# Diseases (Very Important)
+T Disease|Human stage|First approach
+T Taeniasis|Adult gut|Stool + proglottids
+T Cysticercosis / NCC|Larva tissue|CT / MRI + serology
+T Cystic echinococcosis|Larval cyst|Ultrasound + serology
+T Hymenolepiasis|Cysticercoid + adult|Stool egg
+T Fish tapeworm|Adult gut|Stool operculated eggs
+# Stool vs imaging (Very Important)
+- Intestinal carriage ⟶ ^^stool^^ + proglottids || منفحص البراز والقطع يلي طلعت
+- Repeated stool ⟶ ↑ detection, ≠ absence || تكرار العينة بيحسّن الكشف بس ما بيثبت الغياب
+- Tissue lesion ⟶ ^^imaging^^ + serology || بالأشعة وبالـ serology
+- Stool ≠ tissue cyst diagnosis || البراز ما بيشخّص كيس بالنسيج، بس ممكن يكشف حامل بنفس الوقت
+- Suspected hydatid ⟶ ^^no unplanned aspiration^^ || ممنوع ننقب كيس مشتبه hydatid بدون تخطيط
+`,hl:''},
+
+{ar:'العلاج والوقاية',en:'Treatment & Prevention',
+body:`
+# Treatment (Very Important)
+- Intestinal ⟶ ^^Praziquantel^^ preferred || Praziquantel الأكتر استعمالاً بالأمعاء
+- Tissue disease = species, lesion stage, site, complications || بالنسيج القرار حسب النوع ومرحلة الآفة ومكانها
+- ^^Calcified^^ NCC ⟶ ^^no antiparasitic^^ || الآفة المتكلّسة ما فيها دودة حية، فما في دوا للطفيلي
+- Calcified NCC ⟶ treat ^^seizures^^ only, ^^PAIR ✗^^ || منعالج النوبات بس، وPAIR مش لهالمرض
+# Prevention (Very Important)
+- Whole cuts + fish = ^^63 °C^^ + rest || اللحمة والسمك الكبير 63 درجة مع استراحة
+- Minced meat = ^^71 °C^^ || اللحمة المفرومة 71 درجة
+- Freezing = validated protocol only || التجميد بس ببروتوكول مثبّت
+- Eggs (faecal-oral) ⟶ sanitation, hand hygiene, treat carriers || نظافة، غسل إيدين، وعلاج الحاملين
+- Dog-livestock cycle ⟶ ^^deworm dogs^^, no raw offal, supervised slaughter || دوّدي الكلاب، ما تطعميهم أحشاء نيّة، وذبح تحت مراقبة
+`,hl:''},
+
+{ar:'الحالات السريرية',en:'Clinical Cases',
+body:`
+# Hassan, 9 (Very Important)
+- Motile segments + Taenia egg = ^^intestinal taeniasis^^ || بيطلّع قطع بتتحرّك وبيضة Taenia
+- Stage = ^^adult^^, host = ^^definitive^^ || دودة بالغة، والإنسان definitive
+- Egg ≠ species, ^^proglottid uterus^^ = species || البيضة ما بتعطي النوع، بس رحم القطعة بيعطي
+# Zahra, 16 (Very Important)
+- Liver cyst + daughter cysts + negative stool = ^^cystic echinococcosis^^ || كيس كبد وأكياس بنات والبراز سلبي
+- Stage = ^^larva^^, host = ^^accidental intermediate^^ || يرقة، والإنسان وسيط بالصدفة
+- Next = ^^imaging classification^^, referral, no puncture || منصنّف بالأشعة ومنحوّل، وما منوخز الكيس
+# Seizure, no pork (Very Important)
+- CT calcified + MRI no viable cysts = ^^calcified neurocysticercosis^^ || آفات متكلّسة وما فيو cysts حية
+- Source = ^^T. solium eggs^^ from household carrier || البيض من حامل بالبيت
+- Carrier stool ⟶ ^^egg source^^ || منفحص براز الحامل لنلاقي مصدر البيض
+- Treat = ^^seizures^^ only || منعالج النوبات بس
+# Specimens (Very Important)
+- Scolex 4 suckers + hooks = ^^T. solium^^ || scolex بأربع ممصّات وخطاطيف
+- Scolex 2 grooves / operculated eggs = ^^Diphyllobothriid^^ || مجريين أو بيض operculated
+- Striated eggs, no segments = ^^genus Taenia^^ only || بدون قطع منقدر نحدّد الجنس بس
+`,hl:''}
+];
+
+function storyHTML(s){return esc(s).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+const STORY={"Cestodes: Intro & Classification": "الـ cestodes ديدان شريطية مفلطحة، جسمها سلسلة قطع اسمها proglottids. ما عندها جهاز هضمي فبتمتص أكلها من جلدها (tegument)، وما عندها تجويف جسم ولا دورة دم ولا تنفّس. وكل قطعة ناضجة فيها أعضاء الذكر والأنثى، يعني hermaphrodite. الضرر بيعتمد عالنوع والمرحلة والمكان وعدد الديدان ورد فعل الجسم. واستثناءين مهمين: H. nana بتعدّي حالها (autoinfection)، وأكياس Echinococcus بتتكاثر. بالتصنيف في مجموعتين: Cyclophyllidea عندها 4 ممصّات وممكن rostellum بخطاطيف، وفيها Taenia وEchinococcus وHymenolepis وDipylidium. وDiphyllobothriidea عندها مجريين اسمن bothria، وفيها D. latus دودة السمك، وSpirometra يلي بتجيب sparganosis.", "Medical Cestodes: Route Decides Stage": "القاعدة الذهبية: الطريق يلي دخلت منو الدودة هو يلي بيحدّد المرحلة بجسمك. إذا أكلتي يرقة (cysticerci) بلحمة البقر T. saginata أو الخنزير T. solium، بتصير دودة بالغة بالأمعاء ومنسمّيها taeniasis. وإذا بلعتي بيض T. solium من براز إنسان، بتصير يرقة بالنسيج وهيدا cysticercosis. وH. nana بتبلعي بيضها فبتصير cysticercoid وبعدين دودة. وE. granulosus بتبلعي بيضها من براز الكلب فبتصير يرقة، وهيدا cystic echinococcosis. وD. latus بتاكلي plerocercoid بالسمك فبتصير دودة. فإذا ما بتاكلي خنزير هيدا ما بيعني إنو ما بتتعرّضي، لأنو البيض بيجي من برّا.", "Tapeworm Parts: Scolex, Neck, Proglottids": "الدودة تلات أجزاء: الـ scolex هو الراس يلي بيلصّقها بالأمعاء، والـ neck الرقبة يلي بتصنّع قطع جديدة، والـ strobila الجسم كلو قطع من صغيرة immature لناضجة mature لحاملة بيض gravid. الـ scolex بيفرّق الأنواع: Cyclophyllidea عندها 4 ممصّات، T. saginata بلا خطاطيف unarmed، وT. solium عندها rostellum بخطاطيف armed. والـ Diphyllobothriid عندها مجريين bothria. والقطعة الـ gravid من Taenia بنعرف نوعها من تفرّع الرحم بصبغة carmine. أما Diphyllobothriid فبتطلّع بيضها من uterine pore.", "Eggs & Larval Forms": "بيضة Taenia فيها embryophore مخطّط وجنين بست خطاطيف (hexacanth) وما بتعطينا النوع. بيضة Diphyllobothriid عليها غطا operculum وبتطلع مش ناضجة فبدها مي لتنمو، ومنها بتطلع coracidium مهدّبة. وبيضة H. nana فيها polar filaments وبتعدّي مباشرة. اليرقات أشكال: cysticercus كيس مي فيه راس واحد مقلوب، cysticercoid يرقة مضغوطة براس واحد، coenurus كيس فيه كتير protoscolices، وhydatid cyst من Echinococcus وإذا خصب بيصنع protoscolices. وبالدورة المائية: coracidium بالمي، procercoid بالـ copepod، plerocercoid بالسمكة. وإذا plerocercoid من Spirometra أصاب الإنسان بيصير sparganosis.", "Life Cycles & Host Roles": "بالـ Taenia: الإنسان بيحمل الدودة بأمعاءه فهو definitive host، وبيطلّع البيض ببرازو لبقر أو خنزير، وبعضلاتن بتتكوّن cysticerci، وإذا أكل الإنسان اللحمة بتصير دودة. بس إذا بلع بيض T. solium بيصير intermediate host وبيجيه cysticercosis. بالـ H. nana الإنسان بيبلع البيض فبتتكوّن cysticercoid بالزغابة villus وبعدين دودة بالتجويف، والبيض بيعدّي مباشرة وبتعدّي حالها autoinfection، وهي الوحيدة بدون intermediate host إجباري. بالـ D. latus البيضة بتصير coracidium بالمي، بعدين procercoid بـ copepod، بعدين plerocercoid بسمكة، والإنسان بياكل السمك فبتصير دودة وهو definitive. وبالـ Echinococcus الإنسان بيبلع بيض من براز الكلب فبيصير accidental intermediate host وبيحمل كيس يرقي.", "Pathogenesis": "الديدان بتأذي بأربع طرق: تغذية، دودة السمك بتاخد B12 فبيصير نقص. ميكانيكياً، انسداد أمعاء أو كيس بيضغط عالعضو. التهاب حوالين cysticercus وهو عم يتدهور. وانفجار، إذا انفجر hydatid بيجي تحسّس وأكياس ثانوية. الإصابة بالأمعاء غالباً خفيفة، أما بالنسيج فالضرر بيعتمد عالمكان وإذا الدودة حية والنمو والالتهاب. وإذا الـ eosinophils طبيعية ما بتنفي العدوى.", "Diseases Outline & Diagnosis": "خمس أمراض: taeniasis دودة بالغة منشخّصها بالبراز والقطع. cysticercosis وneurocysticercosis يرقة بالنسيج منشخّصها بـ CT وMRI مع serology. cystic echinococcosis كيس يرقي منشخّصو بالـ ultrasound وserology. hymenolepiasis منشوف البيضة المميّزة بالبراز. ودودة السمك بالبراز بيض operculated. فمنسأل سؤالين: في حامل بالأمعاء؟ منفحص البراز والقطع ومنكرّر العينة لأنو التكرار بيحسّن الكشف بس ما بيثبت الغياب. وفي آفة بالنسيج؟ منستعمل أشعة وserology، والبراز ما بيشخّصها بس ممكن يكشف حامل. واحتياطات: standard precautions لكل براز، ومنسأل المختبر قبل ما نحفظ العينة، وممنوع ننقب كيس hydatid مشتبه بدون تخطيط.", "Treatment & Prevention": "العلاج بالأمعاء حسب النوع وPraziquantel الأكتر استعمالاً. وبالنسيج القرار عند الاختصاصي حسب النوع ومرحلة الآفة ومكانها والمضاعفات. وإذا الآفة بالدماغ متكلّسة ما في دودة حية، فما منعطي دوا طفيلي، منعالج النوبات بس، وPAIR مش لهالمرض. الوقاية حسب الطريق: اللحمة والسمك الكبير 63 درجة مع استراحة، والمفرومة 71، والتجميد بس ببروتوكول مثبّت. البيض بطريق البراز: نظافة وغسل إيدين وعلاج الحاملين. ودورة الكلب والمواشي: ندوّد الكلاب، ما نطعمها أحشاء نيّة، وذبح تحت مراقبة.", "Clinical Cases": "Hassan ولد عمرو 9 بيطلّع قطع بتتحرّك، رحمها متفرّع وبيضة Taenia، فهو taeniasis بالأمعاء، دودة بالغة وhost definitive، والنوع منعرفو من رحم القطعة، وبنأكّد ونعالج ونتابع. Zahra عمرها 16 فيها كيس كبد 9 سم مع أكياس بنات، البراز سلبي والـ eosinophils شوي مرتفعة، فهي cystic echinococcosis، يرقة وaccidental intermediate host، ومنصنّف بالأشعة ومنحوّل وما منوخز الكيس. وحالة النوبة بلا خنزير: آفات متكلّسة بالـ CT وبلا cysts حية بالـ MRI، فهي neurocysticercosis متكلّس من بيض T. solium، ومنفحص براز الحامل بالبيت لنلاقي المصدر، وبنعالج النوبات بس. وبالعينات: scolex بـ 4 ممصّات وخطاطيف T. solium، مجريين أو بيض operculated Diphyllobothriid، وبيض مخطّط بلا قطع بنحدّد بس جنس Taenia."};
+CHAPS.forEach(c=>{c.st=STORY[c.en]||''});
+const TRAP={"Cestodes: Intro & Classification": "Cyclophyllidea عندها 4 ممصّات، وDibothriocephalus مش منهم (عندها bothria). والاستثناءان: H. nana بتعدّي حالها وأكياس Echinococcus بتتكاثر.", "Medical Cestodes: Route Decides Stage": "الطريق بيحدّد المرحلة. T. solium إذا أكلتي اللحمة = دودة، وإذا بلعتي البيض = cysticercosis. وما أكلتي خنزير ما يعني ما في خطر.", "Tapeworm Parts: Scolex, Neck, Proglottids": "T. saginata بلا خطاطيف، وT. solium مسلّحة. والنوع بيتحدّد من تفرّع رحم القطعة الحامل مش من البيضة.", "Eggs & Larval Forms": "بيضة Taenia ما بتحدّد النوع. وعبارة hexacanth يعني 6 خطاطيف، أما الأهداب فبتخصّ coracidium بس.", "Life Cycles & Host Roles": "H. nana الوحيدة بدون intermediate host إجباري. والإنسان definitive بالـ Taenia وD. latus، بس accidental intermediate بالـ Echinococcus وintermediate بـ cysticercosis.", "Pathogenesis": "B12 deficiency من دودة السمك. والـ eosinophils الطبيعية ما بتنفي العدوى.", "Diseases Outline & Diagnosis": "البراز ما بيشخّص كيس بالنسيج، والعينة السلبية ما بتنفي الإصابة. وممنوع ننقب hydatid مشتبه بدون تخطيط.", "Treatment & Prevention": "الآفة المتكلّسة بالدماغ ما بتتعالج بدوا طفيلي، بس النوبات. وPAIR مش لـ neurocysticercosis. واللحمة المفرومة 71 مش 63.", "Clinical Cases": "بيض Taenia ما بيعطي النوع. والنتيجة السلبية بالبراز عند Zahra ما بتنفي الكيس. والمريضة ما بتاكل خنزير بس أصابها البيض."};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||''});
+CHAPS.push({ar:'للمراجعة السريعة',en:'Quick Recall',body:`
+# MCQ's (Recall)
+- Cestode ⟶ no gut | tegument | hermaphrodite
+- Cyclophyllidea ⟶ 4 suckers | Diphyllobothriidea ⟶ 2 bothria
+- T. saginata ⟶ unarmed | T. solium ⟶ armed
+- Gravid uterus branching ⟶ Taenia species
+- Taenia egg ⟶ striated | 6 hooklets | no species ID
+- Diphyllobothriid egg ⟶ operculated | needs water
+- H. nana ⟶ polar filaments | direct | autoinfection
+- Cysticercus ⟶ 1 invaginated scolex | Coenurus ⟶ many protoscolices
+- Cysticercoid ⟶ H. nana | villus
+- Coracidium ⟶ procercoid ⟶ plerocercoid | water ⟶ copepod ⟶ fish
+- Beef + pork cysticerci ⟶ adult taeniasis
+- T. solium eggs ⟶ cysticercosis | not from pork
+- E. granulosus ⟶ dog eggs | accidental intermediate host
+- D. latus ⟶ fish | B12 deficiency
+- Hydatid rupture ⟶ allergy + secondary cysts
+- Intestinal ⟶ stool | tissue ⟶ imaging + serology
+- Negative stool ⟶ does not exclude tissue disease
+- Hydatid ⟶ no unplanned aspiration
+- Intestinal treatment ⟶ Praziquantel
+- Calcified NCC ⟶ seizure treatment only | no PAIR
+- Cook ⟶ 63 °C whole | 71 °C minced
+`,hl:'',st:'',tr:''});
+const FLASH=[["Cestode body plan", "Flat segmented ribbon, proglottid chain"], ["How cestodes feed", "Absorb through tegument, no gut"], ["Cestode sexuality", "Hermaphrodite, each mature proglottid"], ["Cestode body cavity / circulation", "None"], ["Cestode exceptions", "H. nana autoinfection, proliferating Echinococcus cysts"], ["Cyclophyllidea attachment", "4 suckers ± hooked rostellum"], ["Cyclophyllidea genera", "Taenia, Echinococcus, Hymenolepis, Dipylidium"], ["Diphyllobothriidea attachment", "2 bothria"], ["Fish tapeworm", "Dibothriocephalus latus"], ["Sparganosis", "Spirometra plerocercoids in human tissue"], ["Beef cysticerci eaten", "T. saginata adult, taeniasis"], ["Pork cysticerci eaten", "T. solium adult, taeniasis"], ["T. solium eggs swallowed", "Cysticercosis (larva in tissue)"], ["Eggs from dog faeces", "Cystic echinococcosis"], ["Fish plerocercoid eaten", "D. latus adult"], ["Does not eating pork exclude cysticercosis?", "No, eggs come from human faeces"], ["Scolex", "Attachment organ"], ["Neck", "Generates new proglottids"], ["Strobila order", "Immature, mature, gravid"], ["T. saginata scolex", "Unarmed, no hooks"], ["T. solium scolex", "Armed, rostellum with hooks"], ["Gravid Taenia proglottid ID clue", "Branched uterus (carmine stain)"], ["Diphyllobothriid eggs leave via", "Uterine pore"], ["Taenia egg", "Striated embryophore, 6-hooked oncosphere, no species ID"], ["Hexacanth", "Six-hooked embryo"], ["Diphyllobothriid egg", "Operculated, unembryonated, develops in water"], ["Coracidium", "Ciliated stage enclosing oncosphere"], ["H. nana egg", "Polar filaments, directly infective"], ["Cysticercus", "Fluid cyst, one invaginated scolex"], ["Cysticercoid", "Compact larva, one scolex"], ["Coenurus", "Cyst with multiple protoscolices"], ["Hydatid cyst", "Echinococcus, fertile = protoscolices"], ["Fish tapeworm aquatic sequence", "Coracidium, procercoid in copepod, plerocercoid in fish"], ["Only cestode without obligatory intermediate host", "H. nana"], ["H. nana larva develops in", "Intestinal villus (cysticercoid)"], ["Human role in Taenia adult", "Definitive host"], ["Human role in Echinococcus", "Accidental intermediate host"], ["Fish tapeworm deficiency", "Vitamin B12"], ["Hydatid rupture causes", "Allergic reactions + secondary cysts"], ["Normal eosinophils", "Do not exclude infection"], ["First test for taeniasis", "Stool + passed proglottids"], ["First test for neurocysticercosis", "CT / MRI + serology"], ["First test for cystic echinococcosis", "Ultrasound classification + serology"], ["Can stool diagnose a tissue cyst?", "No, but may reveal concurrent carriage"], ["Repeated stool samples", "Improve detection, do not prove absence"], ["Suspected hydatid cyst", "No unplanned aspiration"], ["Intestinal treatment", "Praziquantel commonly preferred"], ["Calcified NCC treatment", "Seizure control only, no antiparasitic, no PAIR"], ["Safe temp whole cuts / fish", "63 °C with rest"], ["Safe temp minced meat", "71 °C"], ["Freezing", "Only validated parasite- and product-specific protocol"], ["Dog-livestock cycle prevention", "Deworm dogs, no raw offal, supervised slaughter"], ["Egg faecal-oral prevention", "Sanitation, hand hygiene, treat carriers"]];
+const QZ=[["A 9-year-old passes flat, white, motile segments. The family often eats undercooked beef kebab. His host role is:", "Definitive host harbouring the adult worm", "Intermediate host harbouring larvae", "Accidental intermediate host", "Paratenic host"], ["A 16-year-old has a 9 cm liver cyst with daughter cysts; the family feeds raw offal to dogs. Her host role is:", "Accidental intermediate host", "Definitive host", "Obligate intermediate host", "Reservoir host"], ["A woman who never eats pork has neurocysticercosis. Which exposure most directly explains it?", "T. solium eggs from human faecal contamination", "T. solium cysticerci in pork", "Fish-borne plerocercoids", "Echinococcus protoscolices in offal"], ["A stable patient has several small calcified parenchymal brain lesions; MRI shows no viable cysts, oedema or hydrocephalus. Best management is:", "Treat the seizure disorder only", "Albendazole to eradicate viable cysts", "Praziquantel alone", "PAIR of the brain lesions"], ["Cestodes absorb nutrients mainly through the:", "Tegument", "Pharynx", "Caeca", "Buccal capsule"], ["The hexacanth embryo (oncosphere) is characterised by:", "Six hooklets", "An external ciliated covering", "An operculum", "Four suckers"], ["Which cestode CAN complete its life cycle without an obligatory intermediate host?", "Hymenolepis nana", "Taenia saginata", "Dibothriocephalus latus", "Echinococcus granulosus"], ["Which scolex lacks rostellar hooks?", "T. saginata", "T. solium", "H. nana", "Diphyllobothriid"], ["A scolex with four suckers and a hooked rostellum most likely belongs to:", "T. solium", "T. saginata", "D. latus", "Spirometra"], ["A scolex with two longitudinal grooves belongs to:", "A diphyllobothriid", "Taenia", "Echinococcus", "Hymenolepis"], ["Which genus is NOT in the order Cyclophyllidea?", "Dibothriocephalus", "Taenia", "Hymenolepis", "Dipylidium"], ["Stool shows operculated, unembryonated eggs. Which statement is correct?", "They must develop in water before becoming infective stages", "They are directly infective", "They contain a six-hooked embryo inside a striated shell", "They are typical of Echinococcus"], ["Stool eggs with polar filaments that are directly infective suggest:", "H. nana", "D. latus", "T. saginata", "E. granulosus"], ["A diphyllobothriid infection can cause which nutritional problem?", "Vitamin B12 deficiency", "Iron overload", "Vitamin C deficiency", "Protein excess"], ["Rupture of a hydatid cyst may cause:", "Allergic reactions and secondary cysts", "Vitamin B12 deficiency", "Intestinal obstruction by adult worms", "Ciliated larval release"], ["A girl has a hydatid-type liver cyst but negative stool. Why?", "Stool cannot diagnose a tissue cyst", "The stool sample was too small only", "Echinococcus never produces eggs in humans", "Eosinophilia excludes the diagnosis"], ["A normal absolute eosinophil count in a tissue cestode infection means:", "It does not exclude infection", "Infection is excluded", "The cyst is calcified", "Only an intestinal worm is present"], ["What should be avoided in a suspected hydatid cyst?", "Unplanned aspiration", "Ultrasound", "Serology", "Specialist referral"], ["The first diagnostic approach for neurocysticercosis is:", "CT / MRI supported by serology", "Stool microscopy alone", "Slit-skin smear", "Blood film"], ["The first diagnostic approach for cystic echinococcosis is:", "Ultrasound classification supported by serology", "Stool egg count", "Proglottid examination", "Bone marrow smear"], ["Hymenolepiasis is first diagnosed by:", "Stool, identifying the characteristic egg", "CT brain", "Ultrasound of the liver", "Serology alone"], ["A fluid-filled cyst containing one invaginated scolex is a:", "Cysticercus", "Cysticercoid", "Coenurus", "Hydatid cyst"], ["A compact larva with one scolex, developing in a villus, is a:", "Cysticercoid", "Cysticercus", "Coenurus", "Plerocercoid"], ["A cyst with multiple protoscolices is a:", "Coenurus", "Cysticercus", "Cysticercoid", "Procercoid"], ["Fertile Echinococcus cysts produce:", "Protoscolices", "Coracidia", "Procercoids", "Operculated eggs"], ["The correct aquatic sequence of the fish tapeworm is:", "Coracidium in water, procercoid in copepod, plerocercoid in fish", "Procercoid in fish, coracidium in copepod, plerocercoid in water", "Plerocercoid in water, coracidium in fish, procercoid in copepod", "Cysticercus in copepod, coracidium in fish"], ["Sparganosis is:", "Human tissue infection with Spirometra plerocercoids", "Intestinal infection with T. solium", "A hydatid cyst of the lung", "Infection with H. nana villus larvae"], ["The coracidium is:", "A ciliated stage enclosing the oncosphere", "A hooked rostellar larva", "A fluid cyst with daughter cysts", "A mature gravid proglottid"], ["Which temperature applies to cooking minced meat?", "71 °C", "63 °C", "55 °C", "45 °C"], ["Freezing meat to prevent cestode infection is acceptable only:", "With a validated parasite- and product-specific protocol", "At any home freezer setting", "For 1 hour", "For fish only"], ["Which measures interrupt the dog-livestock cycle?", "Deworm dogs, no raw offal, supervised slaughter", "Cook fish to 63 °C", "Treat human carriers only", "Use mosquito nets"], ["Which measures interrupt faecal-oral egg transmission?", "Sanitation, hand hygiene, treating human carriers", "Deworming dogs only", "Cooking pork to 71 °C only", "Avoiding raw fish"], ["Praziquantel is commonly preferred for:", "Intestinal cestode infection", "Calcified neurocysticercosis", "Unplanned hydatid puncture", "Fish vitamin deficiency"], ["Treatment of tissue cestode disease depends on:", "Species, lesion stage, site and complications", "Egg colour only", "Patient age only", "Stool consistency"], ["Which statement about cestodes is TRUE?", "Each mature proglottid contains male and female organs", "They have a simple gut with an anus", "They possess a circulatory system", "They have a body cavity"], ["The strobila is:", "Immature, mature and gravid proglottids", "The attachment organ", "The region generating new proglottids", "The ciliated embryo"], ["The region that generates new proglottids is the:", "Neck", "Scolex", "Strobila", "Uterine pore"], ["Gravid Taenia proglottids stained with carmine help identify the species by:", "Uterine branching", "Number of suckers", "Egg striations", "Cilia"], ["Diphyllobothriid eggs are released through the:", "Uterine pore", "Sucker", "Rostellum", "Tegument"], ["Eating cysticerci in beef causes:", "Adult T. saginata taeniasis", "Cysticercosis", "Cystic echinococcosis", "Sparganosis"], ["Swallowing T. solium eggs causes:", "Cysticercosis", "Taeniasis", "Hymenolepiasis", "Fish tapeworm infection"], ["Swallowing eggs from dog faecal contamination causes:", "Cystic echinococcosis", "Taeniasis", "D. latus infection", "Hymenolepiasis"], ["Eating plerocercoids in fish causes:", "Adult D. latus intestinal infection", "Cysticercosis", "Cystic echinococcosis", "Sparganosis"], ["Stool shows spherical, radially striated eggs and there are no segments. What level of identification is justified?", "Genus Taenia only", "T. solium", "T. saginata", "H. nana"], ["Specimen C: stool with operculated eggs. Which scolex pattern is compatible?", "Two longitudinal bothria", "Four suckers with hooks", "Four suckers without hooks", "Rostellum with polar filaments"], ["A household member passes tapeworm segments. What does stool testing of this person investigate?", "The intestinal source of eggs", "Brain calcification", "Hydatid cyst viability", "Serology of the patient"], ["Repeated stool specimens:", "Improve detection but do not prove absence", "Prove absence if three are negative", "Replace imaging for tissue cysts", "Are not useful"], ["H. nana infection is acquired mainly by swallowing:", "Eggs", "Plerocercoids in fish", "Cysticerci in beef", "Protoscolices in offal"], ["Which pairing is correct?", "Cysticercus - T. solium larva; Hydatid - Echinococcus", "Coenurus - H. nana; Cysticercoid - Taenia", "Plerocercoid - Echinococcus; Coracidium - Taenia", "Procercoid - H. nana; Hydatid - D. latus"], ["Hassan passes proglottids and stool shows spherical radially striated eggs with a six-hooked embryo. Which finding alone CANNOT establish the species?", "The Taenia-type egg", "A carmine-stained gravid proglottid with branched uterus", "A scolex with hooks", "A scolex without hooks"]];
+const EXP=["He ate cysticerci in beef, so the adult lives in his gut. Definitive host is correct. Intermediate hosts carry larvae, which is not his case.", "Dogs are definitive and sheep are intermediate. A human who swallows dog-faecal eggs is an accidental intermediate host.", "Eggs produce tissue larvae. Pork cysticerci would give intestinal taeniasis instead.", "Calcified lesions have no viable target, so no antiparasitic is needed. PAIR is not a neurocysticercosis treatment.", "Cestodes have no alimentary canal, so nutrients cross the tegument.", "Hexacanth means six-hooked. Cilia belong to the coracidium, and the operculum to diphyllobothriid eggs.", "H. nana eggs are directly infective, and an arthropod cycle can also occur.", "T. saginata is unarmed. T. solium has a hooked rostellum, and diphyllobothriids use bothria.", "Four suckers means Cyclophyllidea, and hooks make it armed T. solium.", "Bothria are the attachment grooves of Diphyllobothriidea. Cyclophyllideans have suckers.", "Dibothriocephalus is Diphyllobothriidea, with two bothria.", "Operculated eggs belong to diphyllobothriids and develop in water first.", "Polar filaments and direct infectivity are the H. nana pattern.", "The fish tapeworm competes for B12 and can cause deficiency.", "Hydatid rupture releases material causing allergy and seeding of secondary cysts.", "Tissue cysts need imaging and serology. Stool is for intestinal carriage.", "Eosinophil count can be normal despite infection.", "Unplanned puncture risks leakage, allergic reactions and secondary cysts.", "Tissue larvae need imaging, supported by serology.", "Larval cysts are classified by ultrasound and supported by serology.", "The adult lives in the gut and sheds characteristic eggs.", "Cysticercus is a fluid cyst with a single invaginated scolex.", "Cysticercoid is the compact larva of H. nana.", "Coenurus carries many protoscolices, unlike a cysticercus.", "Fertile hydatid cysts produce protoscolices.", "Egg hatches to coracidium, which infects a copepod, then fish.", "Sparganosis is caused by plerocercoids of Spirometra in human tissue.", "Coracidium is ciliated and encloses the oncosphere.", "Whole cuts and fish need 63 °C with rest, while minced meat needs 71 °C.", "Only a validated protocol makes freezing a reliable control.", "The cycle is dog, sheep and offal. Cooking fish targets another route.", "Egg-based infection needs control of faecal contamination and carriers.", "Intestinal infection is species-specific, and praziquantel is commonly chosen.", "Tissue disease needs a specialist decision based on those factors.", "Cestodes are hermaphrodite, with no gut, circulation or cavity.", "The scolex attaches and the neck generates, while the strobila is the proglottid chain.", "The neck produces new proglottids behind the scolex.", "Uterine shape in selected species helps identification, eggs do not.", "Diphyllobothriids release eggs through a uterine pore.", "Cysticerci eaten become an adult worm in the gut.", "Eggs give tissue larvae, which is cysticercosis.", "E. granulosus eggs produce larval cysts in humans.", "Plerocercoids in fish give the adult in the gut.", "Taenia eggs cannot distinguish the species.", "Operculated eggs belong to diphyllobothriids, which have bothria.", "It looks for the intestinal carrier who is the egg source.", "Repeated specimens raise sensitivity without proving absence.", "H. nana eggs are directly infective, and the cysticercoid forms in a villus.", "Hydatid belongs to Echinococcus and cysticercus to Taenia.", "Taenia eggs look alike. Proglottid uterus or scolex structure helps species identification."];
+
+
+/* ---------- RENDER ---------- */
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([\u0600-\u06FF]+(?:[ \u00A0]+[\u0600-\u06FF]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function dirOf(t){const m=t.replace(/[\^~+*!=]/g,'').match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('## ')){closeUl();closeTb();closeBx();out+='<div class="box"><div class="bt" dir="ltr">◆ '+titleHTML(l.slice(3))+'</div>';bx=true}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();const cells=l.slice(2).split('|');
+      if(!tb){out+='<div class="tw"><table><thead><tr>'+cells.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else out+='<tr>'+cells.map(c=>'<td>'+cellHTML(c)+'</td>').join('')+'</tr>';}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+esc(parts[1].replace(/(\^\^|~~|\+\+|\*\*)/g,''))+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex)+'</div>');
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>

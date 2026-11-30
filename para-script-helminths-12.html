@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helminths | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+/* title bar */
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+/* nav */
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+/* chapters */
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.hl span{display:block;font-size:12px;color:#4f7f6a;direction:rtl;text-align:right;margin-bottom:2px}
+/* flash */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+/* quiz */
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+
+/* v4: top-student style */
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.rd{color:var(--red);font-weight:800}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.box ul.l li{padding-inline-start:14px}
+.bt{font-weight:800;color:#b3702e;margin-bottom:2px;text-align:start}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+
+/* v5: English left | Lebanese right */
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+.tw{direction:ltr}.tw table{font-size:12.5px;min-width:560px}.tw td,.tw th{padding:6px 7px}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Helminths</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Helminths</h1>
+  <p>Medical Parasitology · Dr. Sinan K. Abood · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const CHAPS=[
+{ar:'الدودة مقابل الأوالي',en:'Helminths vs Protozoa',
+body:`
+# Helminth (Very Important)
+- ++Helminth++ = ^^multicellular^^ parasitic animal || دودة طفيلية بجسم متعدد الخلايا، مش خلية وحدة متل الأوالي
+# Helminth vs Protozoa (Very Important)
+T Feature|Protozoa|Helminths
+T Structure|Unicellular, microscopic|Multicellular, organ systems
+T Multiplication in host|Divide inside patient|Do NOT multiply, offspring develop outside
+T Stages in stool|Cysts, oocysts, trophozoites|Eggs, larvae, sometimes worms
+- Adults lay eggs, offspring mature ^^outside host^^ || الدودة البالغة بتبيّض، بس الأولاد بيكبرو برّا الجسم، فالعدد بجسمك ما بيزيد
+- Exception = ++Strongyloides++ + ++H. nana++ ⟶ ^^autoinfection^^ || استثناء: بتعدّي حالها فبيزيد عددها بدون تعرّض جديد
+# Severity (Very Important)
+- ^^1 larva^^ at critical site > many gut worms || يرقة وحدة بمكان حساس أخطر من ديدان كتير بالأمعاء
+`,hl:''},
+
+{ar:'التصنيف وأشكال الجسم',en:'Classification & Body Plans',
+body:`
+# Groups (Very Important)
+- ~~Cestodes~~ = flat, ^^segmented^^ (tapeworms) || ديدان شريطية مفلطحة ومقسّمة
+- ~~Trematodes~~ = flat, ^^unsegmented^^ (flukes) || مفلطحة بس مش مقسّمة
+- ~~Nematodes~~ = ^^cylindrical^^ (roundworms) || أسطوانية، الديدان المدوّرة
+# Core Comparison (Very Important)
+T Feature|Cestodes|Trematodes|Nematodes
+T Body|Flat, segmented|Flat, unsegmented, leaf-shaped|Cylindrical, unsegmented
+T Gut|Absent|Incomplete, no anus|Complete, mouth to anus
+T Body cavity|Absent|Absent|Pseudocoelom
+T Sexes|Hermaphrodite|Hermaphrodite except schistosomes|Mostly separate
+`,hl:''},
+
+{ar:'تفاصيل كل مجموعة',en:'Cestode, Trematode, Nematode Details',
+body:`
+# Cestode
+- ~~Neck~~ = makes new proglottids || الرقبة بتصنّع قطع جديدة
+- Scolex + neck survive ⟶ ^^regrowth^^ || إذا ضلّ الراس والرقبة بترجع الدودة تكبر
+# Trematode (Very Important)
+- ^^Incomplete gut^^ (no anus) || أمعاء ناقصة بلا فتحة شرج
+- ++Schistosomes++ = elongated, ^^separate sexes^^ || الاستثناء، بيجو ذكر وأنثى منفصلين
+- Fluke eggs = mostly ^^operculated^^ || بيض معظم الـ flukes عليه غطا
+- Schistosome egg = ^^no operculum^^ + ^^spine^^ || بيض Schistosoma بلا غطا وعليه شوكة
+- Schistosomes lack ^^redia^^ + ^^metacercaria^^ || Schistosoma ما فيها redia ولا metacercaria
+# Nematode (Very Important)
+- ^^Complete gut^^ (male ⟶ cloaca) || أمعاء كاملة، وعند الذكر cloaca
+- ^^Pseudocoelom^^ = fluid-filled, mesoderm lining partial || تجويف مي مش مبطّن كلو بالـ mesoderm
+- Movement = longitudinal muscles + fluid ⟶ ^^hydrostatic skeleton^^ || بتتحرك بعضلات طولية عالمي، بلا أطراف
+- Ascaris female = ^^larger^^ || الأنثى أكبر
+- Ascaris male = ^^curved tail^^ || الذكر ذيلو معقوف
+`,hl:''},
+
+{ar:'وين بتعيش وكيف بتتكاثر',en:'Site, Stage & Reproduction',
+body:`
+# Adult or Larva? (Very Important)
+- Disease = ^^adult^^ at usual site or ^^larva^^ in tissue || المرض يا من دودة بالغة بمكانها، يا من يرقة بالنسيج
+- Perianal itching = ++Enterobius++ ⟶ adhesive tape || حكّة شرجية، الفحص شريط لاصق
+- Haematuria = ++S. haematobium++ ⟶ urine || دم ببول، الدودة بضفيرة المثانة، الفحص بول
+- Liver mass = ++Echinococcus++ larval cyst ⟶ imaging + serology || كتلة كبد، كيس يرقي، أشعة وserology
+- ++T. solium++ adult in gut = ^^definitive^^ || نفس النوع بدورين، البالغة بالأمعاء definitive
+- ++T. solium++ eggs swallowed = ^^cysticercosis^^ (intermediate) || وإذا بلعتي بيضها cysticercosis intermediate
+- Tissue larva ⟶ ^^no eggs^^ in stool || يرقة النسيج ما بتطلّع بيض ببراز
+# Reproduction (Very Important)
+- ~~Parthenogenesis~~ = ^^Strongyloides^^ females, no males || أنثى Strongyloides بتتكاثر بدون ذكر
+# What lab finds (Very Important)
+- ++S. stercoralis++ eggs hatch in gut ⟶ ^^rhabditiform larvae^^ in stool || البيض بيفقس بالأمعاء، فبنشوف يرقات مش بيض
+- Larva-releasing = filariae, Dracunculus, Trichinella ⟶ ^^microfilariae^^ || بتطلّع يرقات
+- Suspected Strongyloides ⟶ ^^larval methods^^, not egg search || بنطلب طرق يرقات مش بيض
+`,hl:''},
+
+{ar:'البيض والمراحل',en:'Eggs, Infective vs Diagnostic Stage',
+body:`
+# Eggs (Very Important)
+- ++Ascaris++ = ^^mamillated^^ coat || بيضة Ascaris غلافها نتوءات
+- ++Trichuris++ = ^^barrel^^ + 2 ^^polar plugs^^ || برميلية وبقطبين سدّادات
+- ++Hookworm++ = ^^thin shell^^ + early cleavage || قشرة رقيقة وانقسام مبكّر
+- ++Taenia++ = ^^striated^^ embryophore + hooklets || مخطّطة وفيها خطاطيف
+# Egg tells vs cannot tell (Very Important)
+- Egg ⟶ ^^species^^ ✗ (Taenia, hookworm) || ما بتعرّفنا النوع بالـ Taenia ولا بالـ hookworm
+- Negative stool ≠ excluded || البراز السلبي ما بينفي العدوى
+# Infective vs Diagnostic (Very Important)
+- Hookworm + Strongyloides infective = ^^filariform (L3)^^ ⟶ skin penetration || اليرقة العدوانية بتخترق الجلد
+- Detected = ^^rhabditiform^^ (Strongyloides), eggs (hookworm) || منكشف rhabditiform أو بيض
+- Filariae infective = L3 ⟶ vector || الـ filariae بتعدّي بـ L3 من الناقل
+- Filariae detected = ^^microfilariae^^ in blood or skin || منكشف microfilariae
+- ^^Rhabditiform^^ = feeding, not infective || تتغذّى وما بتعدّي
+- ^^Filariform^^ = non-feeding, infective || ما بتتغذّى وبتعدّي وبتخترق الجلد
+`,hl:''},
+
+{ar:'دورات الحياة',en:'Life Cycles & Host Roles',
+body:`
+# Direct vs Indirect (Very Important)
+- ++Ascaris++ = ^^direct^^ || دورة مباشرة
+- Eggs embryonate in soil ⟶ swallowed, no intermediate host || البيض بينضج بالتراب وبينبلع
+- ++Taenia++ = ^^indirect^^ || دورة غير مباشرة
+- Adult in human gut, larva in animal, human eats larva in meat || يرقة بالحيوان والإنسان بياكلها باللحمة
+- ++Fasciola hepatica++ = ^^indirect^^, ^^snail^^ intermediate host || الحلزون وسيط
+- Metacercariae on water plants, plant = ^^substrate^^ not host || النبتة بتحمل بس، مش host
+# Host definitions (Very Important)
+- ~~Definitive~~ = adult, sexual stage || المضيف يلي فيه الدودة البالغة
+- ~~Intermediate~~ = essential larval development || المضيف الوسيط يلي بتكبر فيه اليرقة
+- ~~Paratenic~~ = carries only, ^^no development^^ || بيحمل بس وما بيصير تطوّر
+# Examples
+- ++H. nana++ ⟶ cycle without ^^intermediate host^^ || بتكمّل بدون مضيف وسيط
+`,hl:''},
+
+{ar:'طرق الانتقال والوقاية',en:'Transmission Routes & Prevention',
+body:`
+# Route ⟶ Stage ⟶ Prevention (Very Important)
+T Route|Infective stage|Prevention
+T Swallowing eggs|Ascaris, Trichuris, Enterobius, T. solium, Echinococcus|Sanitation, safe water, hand-washing
+T Through skin|L3 hookworm, Strongyloides; cercariae Schistosoma|Footwear, avoid infested water
+T Eating meat / fish|Larvae Taenia, Trichinella, fish tapeworm|Cook well, meat inspection
+T Eating water plants|Metacercariae Fasciola|Avoid raw aquatic plants
+T Insect bite|L3 filarial worms|Vector control
+T Autoinfection|L3 S. stercoralis, eggs H. nana|Treat infected person
+- Taeniasis = ^^cysticerci^^ in meat eaten || أكل لحمة فيها cysticerci
+- Cysticercosis = ^^T. solium eggs^^ swallowed from human carrier || ببلع بيض من حامل إنسان
+`,hl:''},
+
+{ar:'كيف بتمرّض',en:'Pathogenesis',
+body:`
+# Mechanisms (Very Important)
+- ~~Inflammation~~ = schistosome eggs ⟶ ^^granuloma + fibrosis^^ || التهاب
+- Lung passage = ^^Ascaris^^ + ^^hookworm^^ larvae || مرور اليرقات بالرئة
+- ~~Long-term injury~~ = cancer: ++Clonorchis++, ++Opisthorchis viverrini++, ++S. haematobium++ || سرطان
+# Eosinophilia (Very Important)
+- ^^Eosinophilia + IgE^^ = clue, ≠ diagnosis || دليل مش تشخيص
+- Normal ≠ excluded || الطبيعي ما بينفي
+- ^^Strongyloides^^ + immunosuppression ⟶ little eosinophilia || Strongyloides مع كبت المناعة ممكن eosinophils قليلة
+`,hl:''},
+
+{ar:'التشخيص والعلاج',en:'Diagnosis & Treatment',
+body:`
+# Specimen (Very Important)
+T Presentation|Specimen / test
+T Perianal itching|Early-morning perianal adhesive-tape
+T Haematuria + fresh water|Urine filtration / sedimentation
+T Gut symptoms, remote exposure|Stool + larval methods + serology (Strongyloides)
+T Mass / organ lesion|Imaging first + serology
+- Repeated stool ⟶ ↑ detection, ≠ excluded || تكرار البراز بيحسّن الكشف بس ما بينفي كل شي
+# Treatment (Very Important)
+T Infection|First-line
+T Strongyloidiasis uncomplicated|Ivermectin (albendazole alternative)
+T Trichuriasis confirmed|Albendazole or mebendazole 3 days
+T Fascioliasis|Triclabendazole
+T Schistosomiasis, most flukes, gut tapeworms|Praziquantel
+T Cystic echinococcosis, neurocysticercosis|Individualised
+- ^^Individual^^ = species, stage, site, patient factors || علاج فردي
+- ^^Preventive chemotherapy^^ = programme, eligible groups, endemic areas || علاج وقائي جماعي
+`,hl:''},
+
+{ar:'الحالات والإطار',en:'Framework & Cases',
+body:`
+# Hassan, 7 (Very Important)
+- 25 cm, cylindrical, unsegmented, pointed end = ^^nematode^^ (Ascaris) || دودة أسطوانية، nematode
+- Mamillated egg = ^^Ascaris^^ || تلات أنواع بيض، هيدا Ascaris
+- Barrel egg + polar plugs = ^^Trichuris^^ || برميلي بسدّادتين Trichuris
+- Thin shell + segmented ovum = ^^hookworm^^ || قشرة رقيقة وovum مقسّم hookworm
+- Lung phase = ^^Ascaris + hookworm^^ || بيمرّو بالرئة
+- Trichuris = ^^no lung phase^^ || Trichuris ما بتمرّ بالرئة
+- Trichuris Rx = Albendazole or Mebendazole ^^3 days^^ || 3 أيام
+# Steroid man (Very Important)
+- 20 years barefoot ⟶ ^^Strongyloides^^ || 20 سنة وهو حافي
+- Persists = rhabditiform ⟶ filariform ⟶ reinvasion (^^autoinfection^^) || بيتحوّل ويعيد العدوى
+- Routine stool negative, ^^larval method^^ positive || البراز العادي سلبي
+- Steroids ⟶ ^^hyperinfection^^ risk, urgent || الستيرويد بيخلّي المرض شديد
+- Rx = ^^Ivermectin^^ || الدوا الأول Ivermectin
+`,hl:''}
+];
+
+function storyHTML(s){return esc(s).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+const STORY={"Helminths vs Protozoa": "الـ helminth دودة طفيلية متعدّدة الخلايا، عكس الأوالي يلي خلية وحدة. بالأوالي العدد بيزيد جوّا جسمك، أما الدودة البالغة بتبيّض والأولاد بيكبرو برّا، يعني ما بتتضاعف عندك. الاستثناء بس Strongyloides stercoralis وH. nana لأنن بيعدّو حالن (autoinfection). وبالبراز بنشوف بيض ويرقات وأحياناً ديدان، مش cysts. شدة المرض بتعتمد عالعدد والنوع والمرحلة والمكان ورد فعل الجسم، ويرقة وحدة بمكان حساس ممكن تأذي أكتر من ديدان كتيرة بالأمعاء.", "Classification & Body Plans": "التلات مجموعات: cestodes شريطية مفلطحة ومقسّمة، trematodes مفلطحة بس غير مقسّمة، nematodes أسطوانية. بالمقارنة: الشريطية بلا أمعاء، الـ trematodes أمعاء ناقصة بلا anus، والـ nematodes أمعاء كاملة. تجويف الجسم غايب بالأولين وpseudocoelom بالنيماتودا. والجنس: الشريطية hermaphrodite، والـ trematodes hermaphrodite إلا Schistosoma، والـ nematodes غالباً جنسين منفصلين.", "Cestode, Trematode, Nematode Details": "الشريطية: الـ neck بتصنّع قطع جديدة، فإذا ضلّ الراس والرقبة بترجع الدودة تكبر. الـ trematodes عادةً hermaphrodite بممصّين، فمّي وبطني، وأمعاء ناقصة. الاستثناء Schistosoma دودة طويلة بجنسين منفصلين، والأنثى بقناة gynaecophoric عند الذكر. بيض معظم الـ flukes operculated، وبيض Schistosoma بلا غطا وعليه شوكة. ودورتها بحلزون، وSchistosoma ما فيها redia ولا metacercaria. الـ nematodes عندها pseudocoelom، وبتتحرك بعضلات طولية عالمي (hydrostatic skeleton). وAscaris الأنثى أكبر والذكر ذيلو معقوف.", "Site, Stage & Reproduction": "المرض يا من دودة بالغة بمكانها، يا من يرقة بالنسيج. Enterobius حكّة شرجية والفحص شريط لاصق. S. haematobium دم ببول والدودة بضفيرة المثانة والفحص بول. Echinococcus كتلة بالكبد، كيس يرقي والفحص أشعة وserology. ووT. solium بدورين: بالغة بالأمعاء definitive، وإذا بلعتي بيضها cysticercosis intermediate. اليرقة بالنسيج ما بتطلّع بيض بالبراز. بالتكاثر: parthenogenesis بإناث Strongyloides بدون ذكر. المختبر بيلاقي بيض بمعظمها، يرقات rhabditiform عند Strongyloides لأنو البيض بيفقس بالأمعاء، وmicrofilariae عند الـ filariae. فإذا شكّينا بـ Strongyloides منطلب طرق يرقات.", "Eggs, Infective vs Diagnostic Stage": "منعرف البيض هيك: Ascaris غلافو بنتوءات، Trichuris برميلية بسدّادتين، hookworm قشرة رقيقة وانقسام مبكّر، Taenia مخطّطة بخطاطيف. البيضة بتعرّفنا الجنس أو المجموعة وتقدير كمية البيض، بس ما بتعرّفنا نوع Taenia أو hookworm، والبراز السلبي ما بينفي العدوى. والمهم نفرّق بين المرحلة العدوانية والتشخيصية: hookworm وStrongyloides بيعدّو بـ filariform L3 بتخترق الجلد، ومنكشفهم بـ rhabditiform عند Strongyloides أو بيض عند hookworm. والـ filariae بتعدّي بـ L3 من الناقل ومنكشفها بـ microfilariae بالدم أو الجلد. والـ rhabditiform بتتغذّى وما بتعدّي، والـ filariform ما بتتغذّى وبتعدّي.", "Life Cycles & Host Roles": "Ascaris دورتها مباشرة: البيض بينضج بالتراب وبينبلع، بلا مضيف وسيط. Taenia غير مباشرة: البالغة بأمعاء الإنسان، واليرقة بحيوان، والإنسان بياكلها باللحمة. وFasciola hepatica غير مباشرة: الحلزون مضيف وسيط، والـ metacercariae بتتعلّق عالنباتات المائية، والنبتة بس substrate مش host. التعريفات: definitive هو يلي فيه البالغة، intermediate هو يلي فيه تطوّر يرقي أساسي، وparatenic بيحمل بدون تطوّر. وH. nana بتكمّل دورتها بدون مضيف وسيط.", "Transmission Routes & Prevention": "بلع البيض: Ascaris وTrichuris وEnterobius وT. solium وEchinococcus، والوقاية صرف صحي ومي نضيفة وغسل إيدين. عبر الجلد: L3 للـ hookworm وStrongyloides، وcercariae للـ Schistosoma، والوقاية أحذية وتجنّب المي الملوّثة. أكل لحمة أو سمك: يرقات Taenia وTrichinella ودودة السمك، والوقاية طبخ كويس وفحص اللحوم. أكل نباتات مائية: metacercariae الـ Fasciola. لدغة حشرة: L3 للـ filariae والوقاية مكافحة الناقل. وautoinfection: Strongyloides وH. nana بنعالج المصاب. وTaeniasis من أكل cysticerci باللحمة، أما cysticercosis فمن بلع بيض T. solium من حامل إنسان، يعني ممكن بدون خنزير.", "Pathogenesis": "الديدان بتأذي بأكتر من طريقة: نزف وسوء تغذية مثل hookworm وTrichuris الثقيل. انسداد وضغط مثل Ascaris بالأمعاء أو المرارة، وكيس hydatid. التهاب: بيض Schistosoma بيعمل granuloma وتليّف، ومرور يرقات Ascaris وhookworm بالرئة. وإصابة طويلة الأمد بتنتهي بسرطان مع Clonorchis وOpisthorchis viverrini وS. haematobium. والـ eosinophilia وIgE دليل بيدعم شك بدودة غازية للنسيج، بس مش تشخيص، والقيمة الطبيعية ما بتنفي، وStrongyloides مع كبت المناعة ممكن تكون eosinophils قليلة.", "Diagnosis & Treatment": "منختار الفحص حسب الأعراض: حكّة شرجية شريط لاصق صباحي، دم ببول مع تعرّض لمي عذبة بول بترشيح أو ترسيب، أعراض هضمية وتعرّض قديم براز مع طرق يرقات وserology لـ Strongyloides، وكتلة بعضو أشعة أول شي مع serology. وتكرار البراز بيحسّن الكشف بس ما بينفي كل شي. العلاج الأول: Strongyloides غير المعقّد Ivermectin والـ albendazole بديل، Trichuris Albendazole أو Mebendazole 3 أيام، Fasciola Triclabendazole، وSchistosoma ومعظم flukes والشريطية Praziquantel، وcystic echinococcosis وneurocysticercosis بشكل فردي. العلاج الفردي حسب النوع والمرحلة والمكان، والوقائي الجماعي لفئات مؤهّلة بمناطق موبوءة، ولازم يترافق مع ضبط التعرّض.", "Framework & Cases": "Hassan عمرو 7 تقيّأ دودة أسطوانية 25 سم، فهي nematode (Ascaris). بالبراز تلات بيوض: mamillated لـ Ascaris، برميلي بسدّادتين لـ Trichuris، قشرة رقيقة بـ ovum مقسّم لـ hookworm. Ascaris وhookworm بيمرّو بالرئة وTrichuris لا. فقر الدم ما منلوم عليه سبب واحد، وTrichuris المثبت Albendazole أو Mebendazole 3 أيام، وبنفحص الإخوة والأهلية للبرنامج قرار منفصل. والرجل المعالج بالستيرويد، 20 سنة وهو حافي، Strongyloides بتستمر بـ autoinfection (rhabditiform لـ filariform وتعيد الغزو). البراز العادي سلبي وطرق اليرقات إيجابية، والستيرويد بيخلّي الوضع مستعجل لخطر hyperinfection، والعلاج Ivermectin."};
+CHAPS.forEach(c=>{c.st=STORY[c.en]||''});
+const TRAP={"Helminths vs Protozoa": "الدودة ما بتتضاعف جوّا جسمك، الاستثناء Strongyloides وH. nana بالـ autoinfection. وشدة المرض مش بس عدد الديدان، المكان الحساس بيفرق.", "Classification & Body Plans": "الـ trematodes كلها hermaphrodite إلا Schistosoma. والـ nematodes أمعاءها كاملة، والـ trematodes أمعاءها ناقصة بلا anus، والـ cestodes بلا أمعاء.", "Cestode, Trematode, Nematode Details": "بيض Schistosoma بلا غطا وعليه شوكة، وباقي الـ flukes بيضها عليه operculum. وSchistosoma ما فيها redia ولا metacercaria.", "Site, Stage & Reproduction": "يرقة النسيج ما بتطلّع بيض بالبراز. وStrongyloides بنشوف فيها يرقات rhabditiform بالبراز مش بيض، فبنطلب طرق يرقات.", "Eggs, Infective vs Diagnostic Stage": "Rhabditiform بتتغذّى وما بتعدّي، وfilariform بتعدّي وبتخترق الجلد. وبيضة Taenia أو hookworm ما بتعطي النوع، والبراز السلبي ما بينفي.", "Life Cycles & Host Roles": "النبتة المائية بتحمل metacercariae بس، يعني substrate مش host. والحلزون هو الـ intermediate host بـ Fasciola. وH. nana بتكمّل بدون مضيف وسيط.", "Transmission Routes & Prevention": "Cysticercosis بتجي من بيض T. solium وممكن بدون أكل خنزير. أما taeniasis فمن أكل cysticerci باللحمة.", "Pathogenesis": "الـ eosinophils الطبيعية ما بتنفي العدوى، خصوصاً Strongyloides مع كبت المناعة. وEosinophilia دليل مش تشخيص.", "Diagnosis & Treatment": "Strongyloides العلاج الأول Ivermectin والـ albendazole بديل بس. Praziquantel لـ Schistosoma ومعظم flukes والشريطية، مش لـ Fasciola (هيدي Triclabendazole).", "Framework & Cases": "الرجل المعالج بالستيرويد سلبي براز عادي وإيجابي بطرق اليرقات، والستيرويد بيخلّي الوضع مستعجل. وHassan: لا نلوم سبب واحد لفقر الدم."};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||''});
+CHAPS.push({ar:'للمراجعة السريعة',en:'Quick Recall',body:`
+# MCQ's (Recall)
+- Helminth ⟶ multicellular | no multiplication in host
+- Autoinfection ⟶ Strongyloides | H. nana
+- Cestode ⟶ flat segmented | no gut | hermaphrodite
+- Trematode ⟶ flat unsegmented | incomplete gut | hermaphrodite except Schistosoma
+- Nematode ⟶ cylindrical | complete gut | pseudocoelom | separate sexes
+- Schistosoma ⟶ separate sexes | non-operculated spined egg | no redia no metacercaria
+- Ascaris ⟶ female larger | male curved tail
+- Perianal itch ⟶ Enterobius | adhesive tape
+- Haematuria ⟶ S. haematobium | urine
+- Liver mass ⟶ Echinococcus larval cyst | imaging + serology
+- Strongyloides ⟶ parthenogenesis | rhabditiform in stool | larval methods
+- Ascaris egg ⟶ mamillated | Trichuris ⟶ barrel + plugs | hookworm ⟶ thin shell
+- Rhabditiform ⟶ feeding | not infective | Filariform ⟶ infective | skin
+- Egg ⟶ genus not species | negative stool ≠ excluded
+- Ascaris ⟶ direct | Taenia ⟶ indirect | Fasciola ⟶ snail
+- Water plant ⟶ substrate not host
+- Paratenic ⟶ carries only
+- Lung phase ⟶ Ascaris + hookworm | Trichuris none
+- Cancer ⟶ Clonorchis | Opisthorchis | S. haematobium
+- Eosinophilia ⟶ clue not diagnosis
+- Strongyloides ⟶ Ivermectin | Trichuris ⟶ Albendazole 3 d | Fasciola ⟶ Triclabendazole
+- Schistosoma + flukes + tapeworms ⟶ Praziquantel
+- Steroids + Strongyloides ⟶ hyperinfection risk
+`,hl:'',st:'',tr:''});
+const FLASH=[["Helminth definition", "Multicellular, bilaterally symmetrical parasitic animal"], ["Three medical helminth groups", "Cestodes, trematodes, nematodes"], ["Do helminths multiply inside the host?", "No, offspring develop outside (except autoinfection)"], ["Autoinfecting helminths", "Strongyloides stercoralis, Hymenolepis nana"], ["What decides severity", "Burden, species, stage, site, host response"], ["Cestode body", "Flat, segmented, no gut, hermaphrodite"], ["Trematode body", "Flat, unsegmented, leaf-shaped, incomplete gut (no anus)"], ["Nematode body", "Cylindrical, unsegmented, complete gut, pseudocoelom"], ["Only hermaphrodite-exception trematode", "Schistosoma (separate sexes)"], ["Schistosome egg", "Non-operculated, spined"], ["Most fluke eggs", "Operculated"], ["Schistosoma missing stages", "Redia and metacercaria"], ["Fluke intermediate host", "Snail"], ["Nematode skeleton", "Hydrostatic (longitudinal muscle + fluid cavity)"], ["Ascaris sexes", "Female larger, male with curved tail"], ["Nematode body cavity", "Pseudocoelom"], ["Scolex role", "Anchor via suckers or bothria"], ["Neck role", "Produces new proglottids, allows regrowth"], ["Perianal itching", "Enterobius, adhesive tape sample"], ["Haematuria + freshwater", "S. haematobium, urine filtration/sedimentation"], ["Liver mass", "Echinococcus larval cyst, imaging + serology"], ["T. solium adult", "Gut, definitive host"], ["T. solium eggs swallowed", "Cysticercosis, intermediate host"], ["Tissue larva in stool?", "No eggs in stool"], ["Parthenogenesis", "Strongyloides females reproduce without males"], ["Strongyloides specimen", "Rhabditiform larvae, use larval methods"], ["Larva-releasing helminths", "Filariae, Dracunculus, Trichinella"], ["Ascaris egg", "Mamillated coat"], ["Trichuris egg", "Barrel shape, two polar plugs"], ["Hookworm egg", "Thin shell, early cleavage"], ["Taenia egg", "Striated embryophore, hooklets"], ["Egg cannot tell", "Species of Taenia / hookworm, worm number"], ["Negative stool", "Does not exclude infection"], ["Infective larva hookworm/Strongyloides", "Filariform L3 through skin"], ["Rhabditiform", "Feeding, not infective"], ["Filarial diagnostic stage", "Microfilariae in blood or skin"], ["Ascaris cycle", "Direct, eggs embryonate in soil"], ["Taenia cycle", "Indirect, larva in animal, human eats meat"], ["Fasciola cycle", "Indirect, snail host, metacercariae on water plants"], ["Water plant role", "Substrate, not host"], ["Definitive host", "Adult / sexual stage"], ["Intermediate host", "Essential larval development"], ["Paratenic host", "Carries, no development"], ["Cycle without intermediate host", "H. nana"], ["Filarial vectors", "Mosquitoes, blackflies, Chrysops"], ["Eggs swallowed prevention", "Sanitation, safe water, hand-washing"], ["Skin penetration prevention", "Footwear, avoid infested water"], ["Meat/fish larvae prevention", "Thorough cooking, meat inspection"], ["Fasciola prevention", "Avoid raw aquatic plants"], ["Cancer-linked helminths", "Clonorchis, Opisthorchis viverrini, S. haematobium"], ["Eosinophilia", "Clue, not diagnosis, normal does not exclude"], ["Strongyloides first-line", "Ivermectin (albendazole alternative)"], ["Trichuris treatment", "Albendazole or mebendazole 3 days"], ["Fascioliasis treatment", "Triclabendazole"], ["Praziquantel for", "Schistosomiasis, most flukes, gut tapeworms"], ["Preventive chemotherapy", "Programme regimen for eligible groups in endemic areas"], ["Steroids + Strongyloides", "Urgent, hyperinfection risk"]];
+const QZ=[["Hassan, 7, vomits a pale cylindrical unsegmented worm about 25 cm long. Which group is it?", "Nematode", "Cestode", "Trematode", "Protozoan"], ["Which feature best separates a nematode from a trematode?", "Complete gut with an anus", "Flat leaf shape", "Two suckers", "Hermaphroditism"], ["Which group has NO alimentary canal?", "Cestodes", "Trematodes", "Nematodes", "All three have a gut"], ["Which trematode exception has separate sexes?", "Schistosoma", "Fasciola", "Clonorchis", "All flukes"], ["Which statement about schistosome eggs is correct?", "Non-operculated with a spine", "Operculated with polar plugs", "Striated embryophore", "Mamillated coat"], ["Which life-cycle stages are lacking in schistosomes?", "Redia and metacercaria", "Cercaria and miracidium", "Miracidium only", "Sporocyst only"], ["The body cavity of a nematode is a:", "Pseudocoelom", "True coelom", "Absent cavity", "Haemocoel with vessels"], ["How do nematodes move without appendages?", "Longitudinal muscles against a fluid-filled cavity", "Cilia", "Suckers", "Proglottid contraction"], ["Which distinguishes male from female Ascaris?", "Male has a curved posterior end", "Male is larger", "Female has a cloaca", "Female is hermaphrodite"], ["After treatment, a tapeworm patient still has a scolex and neck remaining. What can happen?", "Regrowth of the worm", "Immediate death", "Autoinfection with eggs", "Conversion to a fluke"], ["A child has early-morning perianal itching. The best specimen is:", "Perianal adhesive-tape sample", "Urine filtration", "Imaging", "Blood film"], ["A man with haematuria after freshwater exposure needs:", "Urine filtration or sedimentation", "Stool larval methods", "Adhesive tape sample", "Chest X-ray"], ["A liver mass in a patient exposed to dogs is best evaluated first by:", "Imaging supported by serology", "Stool egg count", "Adhesive tape", "Urine sedimentation"], ["Which statement about T. solium is correct?", "Adult in the gut is a definitive host; swallowed eggs cause cysticercosis", "Eggs only cause intestinal taeniasis", "Cysticerci always require pork consumption", "It has no intermediate host"], ["A tissue larval stage of a tapeworm in a patient will:", "Not put eggs in the stool", "Release eggs in the stool", "Release rhabditiform larvae", "Cause haematuria"], ["Which helminth reproduces by parthenogenesis?", "Strongyloides stercoralis", "Ascaris lumbricoides", "Schistosoma mansoni", "Taenia solium"], ["In which infection do eggs hatch in the gut wall so larvae appear in stool?", "Strongyloides stercoralis", "Ascaris", "Trichuris", "Enterobius"], ["Which helminths release microfilariae?", "Filariae", "Ascaris", "Taenia", "Fasciola"], ["A suspected S. stercoralis case should have:", "Larval detection methods", "Egg search only", "Adhesive tape", "Urine filtration"], ["Eggs with a thick mamillated coat belong to:", "Ascaris", "Trichuris", "Hookworm", "Taenia"], ["Barrel-shaped eggs with two polar plugs belong to:", "Trichuris", "Ascaris", "Hookworm", "Enterobius"], ["Thin-shelled eggs with an early cleaving segmented ovum belong to:", "Hookworm", "Ascaris", "Trichuris", "Taenia"], ["An egg usually CANNOT tell you:", "The species of Taenia or hookworm", "The genus or group", "An estimate of egg output", "That the infection is helminthic"], ["A single negative stool in a patient with helminth symptoms means:", "Infection is not excluded", "Infection is excluded", "Strongyloides is excluded", "Only a protozoan infection is present"], ["The infective stage of hookworm and Strongyloides is the:", "Filariform (L3) larva", "Rhabditiform larva", "Microfilaria", "Metacercaria"], ["Which stage is feeding but NOT infective?", "Rhabditiform larva", "Filariform larva", "L3 of filariae", "Cercaria"], ["Which stage do you look for to diagnose filariasis?", "Microfilariae in blood or skin", "Rhabditiform larvae", "Eggs in stool", "Metacercariae"], ["Which cycle is direct?", "Ascaris lumbricoides", "Taenia", "Fasciola hepatica", "Filariae"], ["In Fasciola hepatica, a water plant is:", "A substrate carrying metacercariae", "An intermediate host", "A definitive host", "A paratenic host"], ["Which host carries the parasite without development?", "Paratenic host", "Definitive host", "Intermediate host", "Reservoir only"], ["The host that harbours the adult or sexual stage is:", "Definitive host", "Intermediate host", "Paratenic host", "Vector only"], ["Which tapeworm can complete its life cycle without an intermediate host?", "Hymenolepis nana", "Taenia saginata", "Dibothriocephalus latus", "Echinococcus granulosus"], ["Which routes of infection match their infective stage?", "Through skin: filariform L3", "Eating water plants: eggs", "Insect bite: metacercariae", "Swallowing eggs: cercariae"], ["Eating water plants carries which infective stage?", "Metacercariae of Fasciola", "Eggs of Ascaris", "L3 of hookworm", "Cysticerci"], ["Which prevention fits infection by swallowing eggs?", "Sanitation, safe water, hand-washing", "Footwear", "Thorough cooking", "Vector control"], ["Which prevention fits hookworm infection through the skin?", "Footwear", "Thorough cooking", "Avoid raw aquatic plants", "Vector control"], ["Cysticercosis can occur:", "Without eating pork", "Only after eating pork", "Only in cattle farmers", "Only in children"], ["Which helminths are linked with cancer?", "Clonorchis, Opisthorchis viverrini, S. haematobium", "Ascaris, Trichuris, hookworm", "H. nana, Taenia, Enterobius", "Fasciola, Strongyloides, filariae"], ["Which causes granuloma and fibrosis?", "Schistosome eggs", "Ascaris larvae", "Hookworm adults", "Taenia eggs"], ["Eosinophilia in a patient is best viewed as:", "A clue, not a diagnosis", "A definitive diagnosis", "Proof of protozoal infection", "Always present in helminth infection"], ["In which patient may eosinophilia be minimal despite severe infection?", "Strongyloides under immunosuppression", "Enterobius child", "Schistosome patient with granuloma", "Taenia carrier"], ["First-line treatment for confirmed uncomplicated strongyloidiasis is:", "Ivermectin", "Praziquantel", "Triclabendazole", "Mebendazole"], ["Treatment of confirmed trichuriasis is:", "Albendazole or mebendazole for 3 days", "Ivermectin single dose", "Praziquantel", "Triclabendazole"], ["Fascioliasis is treated with:", "Triclabendazole", "Praziquantel", "Ivermectin", "Albendazole 3 days"], ["Praziquantel is preferred for:", "Schistosomiasis, most flukes, gut tapeworms", "Strongyloidiasis", "Fascioliasis", "Trichuriasis"], ["Preventive chemotherapy differs from individual treatment because it is:", "A programme regimen for eligible groups in endemic areas", "Chosen by species and site", "Used only in hospitalised patients", "Used for tissue cysts"], ["A man 20 years after barefoot farm work has Strongyloides. Persistence is best explained by:", "Rhabditiform larvae becoming filariform and reinvading", "Cercariae encysting on vegetation", "Oncospheres forming cysticerci", "Procercoids becoming plerocercoids"], ["Why does the same man need urgent assessment before corticosteroids?", "Immunosuppression can cause hyperinfection", "Steroids kill the larvae", "Steroids lower eosinophils to cure the infection", "Steroids block autoinfection"], ["Hassan has microcytic anaemia and three egg types. Which has NO lung phase?", "Trichuris", "Ascaris", "Hookworm", "All have lung phases"], ["Which prevention fits Fasciola hepatica?", "Avoid raw aquatic plants", "Footwear", "Vector control", "Thorough cooking of meat"]];
+const EXP=["Cylindrical, unsegmented worm with a complete gut is a nematode. Flat segmented is cestode and flat unsegmented is trematode.", "Nematodes have a complete gut, but trematodes have an incomplete gut with no anus.", "Cestodes absorb nutrients through the tegument and have no gut.", "Schistosomes are the dioecious flukes, with the female in the male gynaecophoric canal.", "Most fluke eggs are operculated, but schistosome eggs are not and carry a spine.", "Schistosomes lack redia and metacercaria, unlike many other flukes.", "Nematodes have a fluid-filled pseudocoelom not fully lined by mesoderm.", "Longitudinal muscles act on the fluid cavity as a hydrostatic skeleton.", "The female is larger, and the male has a curved posterior end.", "The neck produces new proglottids, so surviving scolex and neck allow regrowth.", "Enterobius eggs are collected from perianal skin with tape.", "S. haematobium adults live in vesical venous plexus and eggs are in urine.", "Echinococcus larval cyst is a tissue disease, so stool is not the first test.", "The same species has two roles depending on the stage swallowed.", "Larval stage in tissue does not shed eggs.", "Parasitic Strongyloides females reproduce without males.", "Strongyloides shows rhabditiform larvae, not eggs, in stool.", "Filariae are larva-releasing and detected as microfilariae.", "Egg-search routines miss larvae.", "Mamillated coat is the Ascaris fertilised egg.", "Trichuris eggs are barrel shaped.", "Hookworm eggs are thin shelled with early cleavage.", "Species-level identification is not usually possible from eggs.", "Timing, burden and specimen type can give a negative stool.", "Filariform larvae are non-feeding, infective and penetrate skin.", "Rhabditiform is feeding and a diagnostic stage.", "Filariae infect via L3 from the vector and are detected as microfilariae.", "Ascaris eggs embryonate in soil and are swallowed with no intermediate host.", "The snail is the intermediate host; the plant only carries the infective stage.", "Paratenic hosts carry the parasite without development.", "Definitive host has the adult stage.", "H. nana can use a direct cycle.", "Skin route uses L3 or cercariae.", "Metacercariae encyst on aquatic plants.", "Egg-borne infections are controlled by sanitation and hygiene.", "Skin-penetrating larvae are avoided with footwear.", "It follows swallowing T. solium eggs from a human carrier.", "These three have long-term cancer associations.", "Schistosome eggs trigger granuloma and fibrosis.", "It supports suspicion but is not specific.", "Severe Strongyloides with immunosuppression may show little eosinophilia.", "Albendazole is an alternative; praziquantel and triclabendazole treat other helminths.", "Albendazole or mebendazole 3 days is the regimen.", "Triclabendazole is the Fasciola drug.", "Praziquantel covers schistosomes, most flukes and gut tapeworms.", "Programme regimens are population-based.", "Autoinfection sustains S. stercoralis without new exposure.", "Corticosteroids change the urgency because of hyperinfection risk.", "Ascaris and hookworm larvae pass through the lungs, Trichuris does not.", "Metacercariae sit on water plants, so raw aquatic plants are the route to avoid."];
+
+
+/* ---------- RENDER ---------- */
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([\u0600-\u06FF]+(?:[ \u00A0]+[\u0600-\u06FF]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function dirOf(t){const m=t.replace(/[\^~+*!=]/g,'').match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('## ')){closeUl();closeTb();closeBx();out+='<div class="box"><div class="bt" dir="ltr">◆ '+titleHTML(l.slice(3))+'</div>';bx=true}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();const cells=l.slice(2).split('|');
+      if(!tb){out+='<div class="tw"><table><thead><tr>'+cells.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else out+='<tr>'+cells.map(c=>'<td>'+cellHTML(c)+'</td>').join('')+'</tr>';}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+esc(parts[1].replace(/(\^\^|~~|\+\+|\*\*)/g,''))+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex)+'</div>');
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>
