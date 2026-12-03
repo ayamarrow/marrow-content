@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transplantation Immunology | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(28px,7.5vw,42px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:rtl;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+.tw{direction:ltr}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+.tw table{width:100%;font-size:12.5px;min-width:0}
+.tw td,.tw th{word-break:normal;overflow-wrap:normal;padding:5px 6px}
+.tw table{table-layout:fixed}.tw td,.tw th{overflow-wrap:anywhere;word-break:break-word}.tw td:first-child{min-width:0;color:#0f6b73;font-weight:700}
+.tw td:nth-child(2){font-weight:600}
+.tw th.arh{direction:rtl;text-align:right}
+.tw td.arc{display:table-cell;direction:rtl;text-align:right;font-size:14px;line-height:1.9;color:#333;background:#f7fbfb;border-top:none;padding:7px 10px 10px;font-weight:500}
+.tw td.arc b{color:#0f6b73}
+.tw tr.exr td.arc bdi{font-weight:700;color:#0f6b73}
+.st .sl{margin:0 0 6px;padding-inline-start:8px;border-inline-start:3px solid #ecd9bd}
+.fig{margin:8px 0 10px;padding:8px;background:#fbfdfc;border:1px solid var(--line);border-radius:14px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Transplantation</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Transplantation Immunology</h1>
+  <p>Immunology · Eman Muhammad Majeed · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const SV=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;height:auto;display:block;margin:auto" font-family="Tajawal,sans-serif" font-size="12" direction="ltr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a9fa6"/></marker></defs>${inner}</svg>`;
+const BX=(x,y,w,h,t,c,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="#cfe0dc"/>`+(s?`<text x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" fill="#1c1c24" font-weight="700">${t}</text><text x="${x+w/2}" y="${y+h/2+13}" text-anchor="middle" fill="#5e6470" font-size="10.5">${s}</text>`:`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" fill="#1c1c24" font-weight="700">${t}</text>`);
+const AR=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6a9fa6" stroke-width="2" marker-end="url(#ah)"/>`;
+const CAP=(x,y,t)=>`<text x="${x}" y="${y}" fill="#a2692f" font-weight="800">${t}</text>`;
+const IMGS={
+graft:SV(360,190,
+ [['Autograft','Person A, site 1','Person A, site 2','#e3eee8'],['Isograft','Twin A','Twin B','#e6ecf5'],['Allograft','Person A','Person B','#eceaf6'],['Xenograft','Pig','Human','#f3e6ea']].map((r,i)=>{const y=6+i*46;return BX(0,y,80,36,r[0],r[3])+BX(92,y,108,36,r[1],'#fff')+AR(202,y+18,236,y+18)+BX(240,y,120,36,r[2],'#fff')}).join('')),
+path:SV(360,200,
+ CAP(4,16,'DIRECT')+BX(10,24,110,50,'Donor APC','#eceaf6','intact donor HLA')+AR(122,49,236,49)+BX(240,24,110,50,'Recipient T cell','#e3eee8')+
+ CAP(4,106,'INDIRECT')+BX(10,114,110,60,'Recipient APC','#e6ecf5','donor peptide + HLA')+AR(122,144,236,144)+BX(240,114,110,60,'Recipient T cell','#e3eee8')),
+hyper:SV(360,236,
+ ['Pre-existing antibodies','Bind graft endothelium','Complement activation','Thrombosis','Ischemic necrosis'].map((t,i)=>{const y=4+i*47;return BX(70,y,220,32,t,i==4?'#f3e6ea':'#e6ecf5')+(i<4?AR(180,y+32,180,y+47):'')}).join('')),
+time:SV(360,84,
+ BX(4,16,108,50,'Hyperacute','#f3e6ea','minutes–hours')+AR(114,41,126,41)+BX(128,16,108,50,'Acute','#e6ecf5','days–weeks')+AR(238,41,250,41)+BX(252,16,104,50,'Chronic','#e3eee8','months–years')),
+gvhd:SV(360,170,
+ CAP(4,16,'REJECTION')+BX(10,24,150,40,'Recipient immune cells','#e6ecf5')+AR(162,44,200,44)+BX(204,24,146,40,'Graft','#e3eee8')+
+ CAP(4,106,'GvHD')+BX(10,114,150,40,'Donor T cells','#f3e6ea')+AR(162,134,200,134)+BX(204,114,146,40,'Recipient tissues','#eceaf6'))
+};
+const CHAPS=[
+{ar:'نظرة عامة وأنواع الطعم',en:'Overview & Graft Types',
+body:`
+# Definition (Very Important)
+- ^^Transplantation^^ = ^^graft^^ transfer : cells / tissue / organ || الزرع يعني ننقل قطعة من جسم لمكان تاني. القطعة (graft) ممكن تكون خلايا أو نسيج أو عضو كامل
+- ^^Graft^^ : donor ⟶ recipient / same person || القطعة (graft) بتجي من شخص اسمو المتبرع (donor)، وبتروح لشخص تاني اسمو المستلم (recipient). أو منحطها بمكان تاني بنفس الشخص
+- ^^Examples^^ : kidney, skin graft, HSCT || مثل زرع الكلية، وترقيع الجلد، وزرع الخلايا الجذعية (stem cells)
+- ^^Barrier^^ : recipient immunity ⟶ donor antigens || المشكلة إنو مناعة المستلم (recipient) بتشوف القطعة (graft) غريبة، فبتهجم عليها
+# Graft Types (Very Important)
+IMG graft
+T Type|Transfer|Example|الشرح
+T Autograft|Same person, another site|Skin graft, saphenous vein bypass|القطعة (graft) من جسمك ومحطوطة بجسمك. يعني هي إلك، والمناعة ما بتهجم عليها
+T Isograft (syngeneic)|Identical twins|Genetically identical|التوأم المتطابق جيناتو نفس جيناتك. فجسمك ما بيفرّق بينو وبينك
+T Allograft|Same species, different genes|Kidney|من شخص لشخص تاني. جيناتن مختلفة، فالمناعة بتشوف القطعة (graft) غريبة
+T Xenograft|Different species|Porcine heart valve ⟶ human|من حيوان لإنسان. مثلاً صمام قلب خنزير منحطو بقلب إنسان
+# Outcome (Very Important)
+- ^^Autograft^^ + ^^isograft^^ ⟶ ^^accepted^^ || جيناتن نفسها، فالجسم بيقبلن
+- ^^Allograft^^ ⟶ ^^rejection^^ || الجينات مختلفة، فالمناعة بتهجم. وهيدا اسمو رفض (rejection)
+- ^^Solid organ allograft^^ ⟶ ^^long-term immunosuppression^^ || عشان هيك مريض زرع الكلية بياخد أدوية بتخفّف شغل مناعتو لوقت طويل، لحتى تضل الكلية شغّالة
+`,hl:''},
+
+{ar:'الفحوصات قبل الزرع',en:'Pretransplant Evaluation',
+body:`
+# Compatibility Tests (Very Important)
+T Test|Purpose|الشرح
+T ABO|Blood group match|أول شي منشوف إذا فصيلة دم المتبرع (donor) بتناسب المستلم (recipient). إذا لأ، المناعة بتهجم على العضو
+T HLA typing|HLA match : HSCT key|HLA علامات على الخلية، المناعة بتعرف منها إذا الخلية منّك ولا غريبة. منقارن علامات المتبرع (donor) مع علامات المستلم (recipient). كل ما تشابهو أكتر، أحسن. وهيدا مهم كتير لما منزرع الخلايا الجذعية (stem cells)
+T Crossmatch|Recipient antibodies ⟶ donor cells|منحط خلايا المتبرع (donor) مع دم المستلم (recipient) بالمخبر، ونشوف إذا فيو antibodies جاهزة بتهجم عليها. يعني منجرّب قبل ما نزرع
+T Anti-HLA screening|Anti-donor HLA antibodies|منفحص إذا المستلم (recipient) عندو antibodies ضد علامات المتبرع (donor) بالذات
+# Immunosuppression (Very Important)
+- ^^Immunosuppression^^ : pre / post transplant || أدوية بتخفّف شغل المناعة. منبلّش فيها قبل الزرع، ومنكمّل بعدو، عشان المناعة ما تهجم على العضو
+`,hl:''},
+
+{ar:'آلية رفض الطعم',en:'Graft Rejection Mechanism',
+body:`
+# Definition (Very Important)
+- ^^Rejection^^ : recipient immunity ⟶ donor HLA (MHC) + minor antigens || الرفض (rejection) بيصير لما مناعة المستلم (recipient) بتشوف علامات HLA عند المتبرع (donor)، أو علامات صغيرة تانية، وبتعرف إنها مش إلو
+- ^^Severity^^ : donor ≠ recipient + graft type || كل ما الفرق بين المتبرع (donor) والمستلم أكبر، الهجوم أقوى. وبيتغيّر كمان حسب نوع القطعة (graft)
+# Two Phases (Very Important)
+T Phase|Event|الشرح
+T Sensitization|T cells ⟶ donor alloantigens|أول مرحلة هي التعرّف. خلايا T عند المستلم (recipient) بتشوف العلامات الغريبة وبتعرف إنها مش إلو
+T Effector|Activated cells + antibodies ⟶ graft injury|المرحلة التانية هي الهجوم. الخلايا اللي صحيت و antibodies بيخرّبو العضو
+# Sensitization Pathways (Very Important)
+IMG path
+T Pathway|Presenter|Donor HLA|Role|الشرح
+T Direct|Donor APC|Intact|Early rejection|خلايا T بتشوف علامات المتبرع (donor) كاملة على خلية المتبرع نفسها. فبتهجم بسرعة. وهيدا رفض (rejection) بدري
+T Indirect|Recipient APC|Peptides + recipient HLA|Chronic inflammation, antibodies|خلية من المستلم (recipient) بتاخد خلية المتبرع (donor) وبتفكّكها، وبتعرض قطعة منها لخلايا T. يعني خلايا T بتعرف الغريب من قطعة منو، مش منو كامل. وهيدا بيعمل التهاب (inflammation) بطيء و antibodies
+# Effector Phase (Very Important)
+T Effector|Action|الشرح
+T T cell|Cytotoxic killing, inflammation|خلايا T بتقتل خلايا العضو مباشرة، وبتنادي خلايا التهابية تانية، فالضرر بيزيد
+T Antibodies|Complement activation ⟶ vessel injury|antibodies بتشغّل نظام دفاع بالدم اسمو complement، وهو بيخرّب أوعية العضو
+`,hl:''},
+
+{ar:'أنواع الرفض',en:'Rejection Classes',
+body:`
+# Three Classes (Very Important)
+IMG time
+T Feature|Hyperacute|Acute|Chronic|الشرح
+T Timing|Minutes–hours|Days–weeks|Months–years|الفرق بالوقت. السريع جداً بدقايق، والحاد بأيام، والمزمن بسنين
+T Cause|Pre-existing antibodies|Donor alloantigens, HLA|Persistent T cells + antibodies|السريع جداً: المناعة كانت جاهزة من قبل. الحاد: المناعة احتاجت وقت لتتعرّف. المزمن: هجوم صغير ما بيوقف
+T Mechanism|Antibody + complement|T cell / antibody / both|Inflammation + antibody injury|الحاد ممكن يجي من خلايا T، أو من antibodies، أو من الاتنين
+T Key event|Thrombosis|Graft injury|Vasculopathy, fibrosis|السريع جداً: جلطة (thrombosis). المزمن: أوعية مريضة وتليّف (fibrosis)
+T Control|Screening + crossmatch|Immunosuppression|Hard reverse|السريع جداً منمنعو بالفحص قبل الزرع. والمزمن صعب نرجّعو
+# Hyperacute (Very Important)
+IMG hyper
+- ^^Timing^^ : minutes–hours post anastomosis || بيصير بسرعة كتير، بدقايق لساعات، من أول ما منوصل أوعية العضو بأوعية المستلم (recipient)
+- ^^Anastomosis^^ = vessel join || يعني منوصل أوعية العضو المزروع بأوعية المستلم (recipient)
+- ^^Cause^^ : pre-existing antibodies ⟶ donor ABO / HLA || المستلم (recipient) عندو من قبل antibodies بتهجم على فصيلة دم المتبرع (donor) أو على علاماتو. عشان هيك بتهجم على طول
+- ^^Antibody source^^ : transfusion / pregnancy / previous transplant || antibodies بتطلع بعد نقل دم، أو حمل، أو زرع سابق
+- ^^Antibodies^^ ⟶ ^^endothelial injury^^ + ^^complement^^ || antibodies بتلزق ببطانة الأوعية وبتخرّبها، وبتشغّل complement
+- ^^Thrombosis^^ ⟶ ^^blood flow stops^^ ⟶ ^^ischemic necrosis^^ || بتصير جلطة (thrombosis)، فالدم بيوقف، والعضو ما بيجيه أكسجين، فبيموت
+- ^^Now rare^^ : screening + crossmatch || هلق نادر، لأنو منفحص ومنجرّب قبل الزرع
+# Acute (Very Important)
+- ^^Timing^^ : days–weeks || بيبلّش بعد أيام لأسابيع، لأنو المناعة بدها وقت لتتعرّف
+- ^^Late acute^^ : inadequate immunosuppression || وممكن يجي متأخر إذا الأدوية مش كافية
+- ^^Trigger^^ : donor alloantigens, HLA || اللي بيحرّكو علامات المتبرع (donor)، وأهمها HLA
+- ^^Mechanism^^ : T cell / antibody / both || ممكن من خلايا T، أو antibodies، أو الاتنين مع بعض
+- ^^Immunosuppression^^ ⟶ ↓ ^^risk^^ || الأدوية بتقلّل الخطر
+- ^^Treatment^^ = mechanism-based || والعلاج بيتغيّر حسب مين عم يهجم: خلايا T ولا antibodies
+# Chronic (Very Important)
+- ^^Timing^^ : months–years || بيتطوّر ببطء، من شهور لسنين
+- ^^Reversal^^ : difficult || لما يبلّش، صعب نرجّعو
+- ^^Course^^ : function ok ⟶ progressive loss || بالأول العضو بيشتغل منيح، وبعدين بيتعب شوي شوي
+- ^^Mechanism^^ : T-cell inflammation + antibody injury || هجوم صغير ما بيوقف، من خلايا T ومن antibodies ضد المتبرع (donor)
+- ^^Repeated endothelial injury^^ ⟶ ^^vascular narrowing^^ + ^^fibrosis^^ || كل يوم بيصير خدش صغير ببطانة الوعاء، والجسم بيصلّحو بتليّف (fibrosis). فالوعاء بيضيق شوي شوي
+- ^^Findings^^ : graft vasculopathy, intimal thickening, fibrosis || أوعية العضو بتمرض، وجدارها من جوا بيسمك، وبيصير فيها تليّف (fibrosis)
+`,hl:''},
+
+{ar:'زرع الخلايا الجذعية',en:'HSCT',
+body:`
+# Definition (Very Important)
+- ^^HSCT^^ = donor stem cells ⟶ new blood system || منزرع خلايا جذعية (stem cells) سليمة من متبرع (donor)، وهي بتبني من جديد النظام اللي بيعمل الدم عند المستلم (recipient). يعني منغيّر مصنع الدم كلو
+- ^^Engraft^^ : bone marrow ⟶ blood + immune cells || الخلايا بتستقر بنخاع العظم، وبتعمل من جديد خلايا الدم وخلايا المناعة
+# Indications (Very Important)
+T Indication|Group|الشرح
+T Hematologic malignancies|Cancer|سرطانات الدم
+T Aplastic anemia|Marrow failure|النخاع ما عاد يعمل دم، فمنحط نخاع سليم مكانو
+T Inherited immune disorders|Genetic|بعض أمراض المناعة الوراثية. منعطي المريض مصنع مناعة جديد
+# Main Risk (Very Important)
+- ^^Donor T cells^^ ⟶ ^^recipient tissues^^ = ^^GvHD^^ || المصنع الجديد جاي من المتبرع (donor)، وفيو خلايا T جديدة. ممكن تهجم على جسم المستلم (recipient)، وهيدا اسمو GvHD
+`,hl:''},
+
+{ar:'مرض الطعم ضد المضيف',en:'GvHD',
+body:`
+# Definition (Very Important)
+IMG gvhd
+- ^^GvHD^^ = donor T cells (CD4 + CD8) ⟶ recipient tissues || خلايا T اللي جاية من المتبرع (donor)، من نوع CD4 وCD8، بتشوف جسم المستلم (recipient) كلو غريب فبتهجم عليه. يعني هيدا عكس الرفض (rejection)
+T Feature|Rejection|GvHD|الشرح
+T Attacker|Recipient immune cells|Donor T cells|بالرفض (rejection) المستلم (recipient) بيهجم على العضو. وبمرض GvHD العضو بيهجم على المستلم
+T Target|Graft|Recipient tissues|بالرفض (rejection) الضحية هي العضو المزروع. وبمرض GvHD الضحية هي جسم المستلم (recipient)
+# Three Conditions (Very Important)
+T Condition|Detail|الشرح
+T Graft|Viable donor T cells|الشرط الأول: القطعة (graft) المزروعة فيها خلايا T حيّة وبتشتغل
+T Recipient|Donor T cells not eliminated|التاني: جسم المستلم (recipient) ضعيف، ما بيقدر يتخلّص منها
+T Antigens|Recipient antigens = foreign|التالت: بجسم المستلم (recipient) علامات بتخلّي خلايا T تشوفو غريب
+- ^^HLA matched^^ ⟶ GvHD possible : minor antigens || حتى لو علامات HLA متطابقة، ممكن يصير المرض. لأنو في علامات صغيرة تانية بتخلّي خلايا T تشوفها غريبة
+# Clinical Presentation (Very Important)
+T Type|Organs|Features|الشرح
+T Acute|Skin, gut, liver|Rash, diarrhea, cholestasis|بيضرب الجلد فيطلع طفح، والأمعاء فيصير إسهال، والكبد فبتصير مشكلة بالصفرا
+T Chronic|Multiple organs|Skin fibrosis, dry mouth, dry eyes|بيضرب أعضاء كتير. الجلد بيتليّف، والفم بيجف، والعيون بتجف
+# Classification (Very Important)
+T Classification|Basis|الشرح
+T Traditional|100 days cutoff|قبل، كانو يفرقو بين الحاد والمزمن حسب الوقت: قبل 100 يوم ولا بعدو
+T Current|Clinical features|هلق الاعتماد الأكبر على الأعراض، يعني أي أعضاء انصابت. مش على الوقت لحالو
+`,hl:''},
+
+{ar:'سؤال سريري: القرنية',en:'Cornea',
+body:`
+# Clinical Question (Very Important)
+- ^^Cornea^^ = no HLA match, no systemic immunosuppression || القرنية هي النسيج اللي بينزرع من غير ما نطابق HLA، ومن غير أدوية مناعة طويلة
+# Why (Very Important)
+T Cornea feature|Detail|Result|الشرح
+T Blood supply|Avascular|↓ immune access|القرنية ما فيها أوعية دم، يعني ما في طريق بتوصل منو خلايا المناعة
+T Lymphatic access|Limited|↓ antigen exposure|والقنوات اللمفاوية فيها قليلة، فخبر الغريب ما بيوصل للمناعة بسهولة
+T Immune regulation|Local|↓ rejection risk|وفي تنظيم مناعي محلي بيهدّي الوضع، فخطر الرفض (rejection) أقل
+T High-risk graft|Rejects|Stronger treatment|بس في حالات خطرة ممكن ترفض، وبتحتاج علاج أقوى
+`,hl:''},
+
+{ar:'للمراجعة السريعة',en:'Quick Recall',
+body:`
+# Final Lines (Very Important)
+- Same person ⟶ ^^autograft^^ || من جسمك لجسمك
+- Identical twins ⟶ ^^isograft^^ || توأم متطابق
+- Same species, different genes ⟶ ^^allograft^^ || من شخص لشخص تاني
+- Different species ⟶ ^^xenograft^^ || من حيوان لإنسان
+- Autograft + isograft ⟶ ^^accepted^^ || جيناتن نفسها، فالجسم بيقبلن
+- Pre-existing antibodies ⟶ ^^hyperacute^^ || antibodies جاهزة، فالرفض بدقايق
+- Days–weeks ⟶ ^^acute^^ || رفض (rejection) بأيام لأسابيع
+- Months–years, fibrosis ⟶ ^^chronic^^ || رفض (rejection) بطيء وبيخلّف تليّف (fibrosis)
+- Direct pathway ⟶ ^^early rejection^^ || خلايا T شافت العلامات مباشرة، فرفض بدري
+- Indirect pathway ⟶ ^^chronic inflammation^^ || تعرّفت من قطعة، فالتهاب بطيء
+- Crossmatch ⟶ ^^pre-existing antibodies^^ || بيكشف antibodies الجاهزة قبل الزرع
+- Donor T cells attack recipient ⟶ ^^GvHD^^ || خلايا المتبرع (donor) بتهجم على المستلم (recipient)
+- Skin, gut, liver ⟶ ^^acute GvHD^^ || جلد وأمعاء وكبد
+- Skin fibrosis, dry eyes ⟶ ^^chronic GvHD^^ || تليّف (fibrosis) وجفاف
+- HLA matched GvHD ⟶ ^^minor antigens^^ || علامات صغيرة بتبيّن إنها غريبة
+- Avascular ⟶ ^^cornea^^ || ما فيها أوعية، فغالباً ما بتحتاج مطابقة HLA
+`,hl:''}
+];
+const STORY={
+"Overview & Graft Types":`الزرع يعني ننقل قطعة من جسم لمكان تاني. القطعة (graft) ممكن تكون خلايا أو نسيج أو عضو كامل.
+بتجي من شخص اسمو المتبرع (donor)، وبتروح لشخص تاني اسمو المستلم (recipient). أو منحطها بمكان تاني بنفس الشخص.
+المشكلة إنو مناعة المستلم (recipient) بتشوف القطعة (graft) غريبة، فبتهجم عليها.
+عشان هيك في أربع أنواع، حسب مين المتبرع (donor).
+إذا خدنا جلد من جسمك وحطيناه بمكان تاني بجسمك، هي إلك، فما في مشكلة.
+وإذا خدنا من توأم متطابق، جيناتو نفس جيناتك، فجسمك بيقبلو.
+أما إذا خدنا من شخص تاني، الجينات مختلفة، فالمناعة بتهجم. وهيدا اسمو رفض (rejection).
+وإذا خدنا من حيوان، مثل صمام قلب خنزير، فهيدا النوع الرابع.
+وعشان هيك مريض زرع الكلية بياخد أدوية بتخفّف شغل مناعتو لوقت طويل.`,
+"Pretransplant Evaluation":`قبل ما نزرع، لازم نتأكد إنو المناعة ما رح تهجم على العضو.
+أول شي منشوف إذا فصيلة دم المتبرع (donor) بتناسب المستلم (recipient).
+بعدين منقارن علامات HLA بين المتبرع (donor) والمستلم. وهيدا مهم كتير لما منزرع الخلايا الجذعية (stem cells).
+بعدين منحط خلايا المتبرع (donor) مع دم المستلم (recipient) بالمخبر، ونشوف إذا فيو antibodies جاهزة بتهجم عليها. يعني منجرّب قبل ما نزرع.
+ومنفحص كمان إذا المستلم (recipient) عندو antibodies ضد علامات المتبرع (donor) بالذات.
+وبالآخر، منبلّش أدوية تخفّف شغل المناعة قبل الزرع، ومنكمّل بعدو، عشان العضو يضل سليم.`,
+"Graft Rejection Mechanism":`الرفض (rejection) بيصير لما مناعة المستلم (recipient) بتشوف علامات HLA عند المتبرع (donor)، وبتعرف إنها مش إلو.
+وكل ما كان الفرق بين الاتنين أكبر، الهجوم أقوى.
+الرفض (rejection) إلو مرحلتين.
+أول مرحلة هي التعرّف. خلايا T عند المستلم (recipient) بتعرف إنو في شي غريب، وفي طريقتين.
+الطريقة المباشرة: خلايا T بتشوف علامات المتبرع (donor) كاملة على خلية المتبرع نفسها، فبتهجم بسرعة. وهيدا رفض (rejection) بدري.
+والطريقة غير المباشرة: خلية من المستلم (recipient) بتاخد خلية المتبرع (donor) وبتفكّكها، وبتعرض قطعة منها لخلايا T. فهيك بتعرف الغريب من قطعة منو، وبيصير التهاب (inflammation) بطيء و antibodies.
+المرحلة التانية هي الهجوم. خلايا T بتقتل خلايا العضو، وبتنادي خلايا التهابية تانية.
+و antibodies بتشغّل نظام دفاع بالدم اسمو complement، فبتتخرّب أوعية العضو.`,
+"Rejection Classes":`في تلات أنواع رفض، والفرق الأساسي بينن هو الوقت.
+الأول سريع كتير، بيصير بدقايق لساعات، من أول ما منوصل أوعية العضو بأوعية المستلم (recipient).
+ليش سريع؟ لأنو المستلم (recipient) عندو من قبل antibodies بتهجم على فصيلة دم المتبرع (donor) أو على علاماتو.
+و antibodies بتطلع بعد نقل دم، أو حمل، أو زرع سابق.
+فأول ما الدم بيوصل للعضو، antibodies بتلزق ببطانة الأوعية وبتخرّبها.
+فبتصير جلطة (thrombosis)، فالدم بيوقف، والعضو ما بيجيه أكسجين، فبيموت.
+هلق صار نادر لأنو منفحص ومنجرّب قبل الزرع.
+التاني هو الحاد، بيبلّش بعد أيام لأسابيع، لأنو المناعة بدها وقت لتتعرّف.
+وممكن يجي من خلايا T، أو antibodies، أو الاتنين.
+والأدوية بتقلّل خطرو، وممكن يجي متأخر إذا الأدوية مش كافية.
+والتالت هو المزمن، بيتطوّر من شهور لسنين.
+بالأول العضو بيشتغل منيح، وبعدين بيتعب.
+ليش؟ لأنو كل يوم بيصير خدش صغير ببطانة الأوعية، والجسم بيصلّحو بتليّف، فالأوعية بتضيق شوي شوي.
+وهيدا النوع صعب نرجّعو.`,
+"HSCT":`زرع الخلايا الجذعية (stem cells) يعني منغيّر مصنع الدم كلو.
+منزرع خلايا جذعية (stem cells) سليمة من متبرع (donor)، بتستقر بنخاع العظم، وبتعمل من جديد خلايا الدم وخلايا المناعة.
+منستعملو لسرطانات الدم، ولمرض النخاع اللي ما عاد يعمل دم، ولبعض أمراض المناعة الوراثية.
+بس في خطر: المصنع الجديد جاي من المتبرع (donor)، وفيو خلايا T جديدة.
+هالخلايا ممكن تهجم على جسم المستلم (recipient)، وهيدا اسمو GvHD.`,
+"GvHD":`بمرض GvHD الاتجاه معكوس عن الرفض (rejection).
+خلايا T اللي جاية من المتبرع (donor) بتشوف جسم المستلم (recipient) كلو غريب، فبتهجم عليه.
+والنوعين، CD4 وCD8، بيشاركو.
+عشان يصير لازم تلات شروط.
+الأول، القطعة (graft) المزروعة فيها خلايا T حيّة وبتشتغل.
+التاني، جسم المستلم (recipient) ضعيف، ما بيقدر يتخلّص منها.
+والتالت، بجسم المستلم (recipient) علامات بتخلّي خلايا T تشوفو غريب.
+وممكن يصير حتى لو HLA متطابق، لأنو في علامات صغيرة تانية.
+قبل، كانو يفرقو بين الحاد والمزمن حسب 100 يوم، بس هلق الاعتماد الأكبر على الأعراض.
+الحاد بيضرب الجلد فيطلع طفح، والأمعاء فيصير إسهال، والكبد فبتصير مشكلة بالصفرا.
+والمزمن بيضرب أعضاء كتير، فالجلد بيتليّف، والفم والعيون بيجفو.`,
+"Cornea":`السؤال: أي نسيج بينزرع من غير ما نطابق HLA، ومن غير أدوية مناعة طويلة؟
+الجواب القرنية.
+ليش؟ لأنو القرنية ما فيها أوعية دم، يعني ما في طريق بتوصل منو خلايا المناعة.
+والقنوات اللمفاوية فيها قليلة، فخبر الغريب ما بيوصل للمناعة بسهولة.
+وفي تنظيم مناعي محلي بيهدّي الوضع، فخطر الرفض (rejection) أقل.
+بس في حالات خطرة ممكن ترفض، وبتحتاج علاج أقوى.`
+};
+CHAPS.forEach(c=>{c.st=STORY[c.en]||''});
+const TRAP={
+"Overview & Graft Types":"⚠️ التوأم المتطابق جيناتو نفسها فبيتقبّل، أما الشخص التاني فجيناتو مختلفة فبيترفض. ما تخلطي بينن.",
+"Pretransplant Evaluation":"⚠️ الفحص بالمخبر بخلط الدم مع خلايا المتبرع (donor) بيكشف antibodies جاهزة. مش نفسو مقارنة علامات HLA.",
+"Graft Rejection Mechanism":"⚠️ المباشر: علامات المتبرع (donor) كاملة على خلية المتبرع. غير المباشر: قطعة منها على خلية المستلم (recipient).",
+"Rejection Classes":"⚠️ الرفض (rejection) السريع جداً سببو antibodies جاهزة، مش خلايا T. والمزمن بطيء وتدريجي.",
+"HSCT":"⚠️ بزرع الخلايا الجذعية (stem cells) الخطر إنو خلايا المتبرع (donor) بتهجم على المستلم (recipient)، مش العكس.",
+"GvHD":"⚠️ ممكن يصير GvHD حتى لو HLA متطابق، بسبب العلامات الصغيرة.",
+"Cornea":"⚠️ القرنية غالباً ما بتحتاج مطابقة HLA، بس الحالات الخطرة ممكن ترفض."
+};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||''});
+const FLASH=[["Autograft","same person"],["Isograft","identical twins"],["Allograft","same species, genetically different"],["Xenograft","different species"],["Crossmatch","detects pre-existing recipient antibodies"],["HLA typing","important HSCT"],["Sensitization","T cells recognise alloantigens"],["Direct pathway","intact donor HLA ⟶ donor APC"],["Indirect pathway","donor peptides ⟶ recipient HLA"],["Direct pathway role","early T-cell rejection"],["Indirect pathway role","chronic inflammation, antibodies"],["Hyperacute","minutes–hours"],["Hyperacute cause","pre-existing antibodies"],["Hyperacute result","thrombosis ⟶ ischemic necrosis"],["Acute","days–weeks"],["Acute mechanism","T cells / antibodies / both"],["Chronic","months–years"],["Chronic findings","vasculopathy, intimal thickening, fibrosis"],["HSCT engraft","bone marrow"],["GvHD","donor T cells attack recipient"],["GvHD T cells","CD4 + CD8"],["GvHD despite HLA match","minor histocompatibility antigens"],["Acute GvHD","skin, gut, liver"],["Chronic GvHD","skin fibrosis, dry mouth, dry eyes"],["Cornea","avascular, no routine HLA matching"]];
+const QZ=[
+["Transfer of tissue to another site in the same person is called what?","Autograft","Isograft","Allograft","Xenograft"],
+["Tissue transferred between identical twins is called what?","Isograft (syngeneic graft)","Autograft","Allograft","Xenograft"],
+["A kidney transplant between two genetically different humans is what?","Allograft","Autograft","Isograft","Xenograft"],
+["A porcine heart valve placed in a human is what?","Xenograft","Allograft","Autograft","Isograft"],
+["A saphenous vein bypass is an example of which graft?","Autograft","Xenograft","Allograft","Isograft"],
+["What is the major barrier to allogeneic transplantation?","Recipient immune response against donor antigens","Graft size","Surgical technique only","Donor blood volume"],
+["Which grafts are usually accepted?","Autografts and syngeneic grafts","Allografts and xenografts","Xenografts only","Allografts only"],
+["Which test detects pre-existing recipient antibodies against donor cells?","Crossmatch","ABO typing","HLA typing only","Serum protein electrophoresis"],
+["HLA typing is especially important for which transplant?","Hematopoietic stem cell transplantation","Corneal transplantation","Autograft","Isograft"],
+["Which is NOT part of pretransplant evaluation?","Measuring serum IgE level","ABO compatibility","HLA typing","Crossmatch"],
+["When is immunosuppressive therapy planned?","Before transplant and continued afterward","Only after rejection starts","Only before transplant","Never for solid organs"],
+["Rejection occurs when recipient immune cells recognise what?","Donor HLA and other antigens, including minor histocompatibility antigens","Only donor red blood cells","Only recipient HLA","Only donor lipids"],
+["Graft rejection has which two phases?","Sensitization and effector","Initiation and remission","Acute and chronic","Direct and indirect"],
+["What happens in the sensitization phase?","Recipient T cells recognise donor alloantigens","Antibodies destroy the graft","Fibrosis develops","Stem cells engraft"],
+["What does the direct pathway involve?","Recipient T cells recognising intact donor HLA ⟶ donor APCs","Recipient APCs presenting donor peptides","Complement lysis only","Donor B cells making antibody"],
+["What does the indirect pathway involve?","Recipient APCs presenting donor peptides on recipient HLA","Intact donor HLA on donor APCs","Donor T cells attacking host","Preformed antibodies"],
+["The direct pathway is important in which process?","Early T-cell-mediated rejection","Chronic fibrosis only","Hyperacute rejection","GvHD only"],
+["The indirect pathway especially contributes to what?","Chronic inflammation and antibody responses","Hyperacute rejection","Immediate thrombosis","Corneal acceptance"],
+["How do T cells injure the graft in the effector phase?","Cytotoxic injury and recruiting inflammatory cells","Producing insulin","Blocking complement","Inducing tolerance"],
+["How do donor-specific antibodies injure the graft?","Activate complement and injure graft blood vessels","Block HLA expression","Stimulate regeneration","Convert T cells to B cells"],
+["Which is a major class of allograft rejection?","Hyperacute","Subacute fulminant","Transient","Latent"],
+["Hyperacute rejection occurs within what time?","Minutes to hours","Days to weeks","Months to years","Over 100 days"],
+["What causes hyperacute rejection?","Pre-existing antibodies against donor ABO or HLA antigens","Persistent T-cell inflammation","Donor T cells attacking host","Inadequate immunosuppression"],
+["Which can generate pre-existing antibodies?","Blood transfusion, pregnancy, or previous transplant","Viral infection only","Vaccination only","Diet"],
+["Why is hyperacute rejection now rare?","Pretransplant antibody screening and crossmatching","Stronger immunosuppression only","Better surgical technique only","Using xenografts"],
+["What interrupts blood flow in hyperacute rejection?","Thrombosis","Fibrosis","Granuloma","Vasodilation"],
+["A kidney recipient previously pregnant shows a thrombosed, necrotic graft minutes after anastomosis. What is the diagnosis?","Hyperacute rejection","Acute rejection","Chronic rejection","GvHD"],
+["Acute rejection usually develops over what time?","Days to weeks","Minutes","Months to years","Exactly 100 days"],
+["When can acute rejection occur later?","If immunosuppression is inadequate","If HLA is matched","If graft is autologous","If crossmatch is negative"],
+["Acute rejection is triggered mainly by what?","Donor alloantigens, particularly HLA","Preformed ABO antibodies","Recipient autoantigens","Bacterial toxins"],
+["Which mechanisms can cause acute rejection?","T-cell-mediated and antibody-mediated, separately or together","Only T-cell-mediated","Only antibody-mediated","Only complement-mediated"],
+["Chronic rejection develops over what time?","Months to years","Minutes to hours","Days to weeks","Seconds"],
+["Which are typical findings of chronic rejection?","Graft vasculopathy, intimal thickening, and fibrosis","Thrombosis within minutes","Rash and diarrhea","Mast cell degranulation"],
+["A heart recipient 3 years after transplant has progressive graft dysfunction with coronary intimal thickening. What is the diagnosis?","Chronic rejection","Hyperacute rejection","Acute GvHD","Acute rejection only"],
+["What mechanisms underlie chronic rejection?","Persistent T-cell inflammation and donor-specific antibody injury","Preformed antibodies only","Complement deficiency","Cornea avascularity"],
+["What does repeated endothelial injury promote in chronic rejection?","Vascular narrowing and tissue fibrosis","Rapid regeneration","Graft tolerance","Immediate necrosis"],
+["Which rejection class is often difficult to reverse?","Chronic","Hyperacute","Acute","None"],
+["Which rejection class involves pre-existing antibodies?","Hyperacute","Acute","Chronic","GvHD"],
+["What does allogeneic HSCT do?","Uses healthy donor stem cells to rebuild the blood-forming system","Replaces the kidney","Transfers skin","Removes the thymus"],
+["Where do transplanted stem cells engraft?","Bone marrow","Liver","Spleen only","Thymus only"],
+["Which is an indication for HSCT?","Hematologic malignancies","Corneal scarring","Hyperacute rejection","Asthma"],
+["Which other condition is an indication for HSCT?","Aplastic anemia","Kidney stones","Hypertension","Osteoarthritis"],
+["What causes GvHD?","Immunocompetent donor T cells attacking recipient tissues","Recipient T cells attacking donor graft","Preformed antibodies","Complement deficiency"],
+["Which T cells contribute to GvHD?","Both donor CD4 and CD8 T cells","Only CD8","Only CD4","Only NK cells"],
+["Which condition favours GvHD?","The graft contains viable immunocompetent donor T cells","The graft contains only red cells","The recipient has strong immunity eliminating donor T cells","The recipient lacks all antigens"],
+["Why can GvHD occur despite HLA matching?","Donor T cells recognise recipient minor histocompatibility antigens","HLA typing is never accurate","Complement activation","Preformed ABO antibodies"],
+["Which organs are commonly affected in acute GvHD?","Skin, gut, and liver","Heart, lung, and kidney","Brain and eye only","Bone and muscle"],
+["A patient 30 days after allogeneic HSCT has rash, diarrhea and cholestatic liver dysfunction. What is the diagnosis?","Acute GvHD","Chronic rejection","Hyperacute rejection","Chronic GvHD"],
+["Which features suit chronic GvHD?","Skin fibrosis, oral dryness, dry eyes","Thrombosis in minutes","Anaphylaxis","Hypertension only"],
+["Which tissue is often transplanted without routine HLA matching or long-term systemic immunosuppression, and why?","Cornea, because it is avascular with limited lymphatic access","Kidney, because it is highly vascular","Heart, because of local regulation","Skin, because it has many lymphatics"]
+];
+const EXP=[
+"Autograft means transfer of tissue to another site in the same person.",
+"Isografts (syngeneic) are between genetically identical individuals such as identical twins.",
+"Allografts are between genetically different individuals of the same species.",
+"Xenografts are between different species, like a porcine valve in a human.",
+"Saphenous vein bypass and skin grafts use the patient's own tissue, so they are autografts.",
+"The recipient immune response against donor antigens is the major barrier.",
+"Autografts and syngeneic grafts are usually accepted, while allografts may provoke rejection.",
+"Crossmatch detects pre-existing recipient antibodies against donor cells.",
+"HLA typing is especially important for HSCT.",
+"Serum IgE level is not part of the evaluation. ABO, HLA typing, crossmatch and anti-HLA screening are.",
+"Immunosuppressive therapy is planned before transplantation and continued afterward.",
+"Rejection occurs when recipient cells recognise donor HLA and other antigens, including minor histocompatibility antigens.",
+"Rejection has a sensitization phase and an effector phase.",
+"In sensitization, recipient T cells recognise donor alloantigens by direct and indirect pathways.",
+"Direct pathway: recipient T cells recognise intact donor HLA ⟶ donor APCs.",
+"Indirect pathway: recipient APCs process donor antigens and present peptides on recipient HLA.",
+"The direct pathway is important in early T-cell-mediated rejection.",
+"The indirect pathway contributes to chronic inflammation and antibody responses.",
+"T cells cause cytotoxic injury and recruit inflammatory cells.",
+"Donor-specific antibodies activate complement and injure graft blood vessels.",
+"The three classes are hyperacute, acute and chronic.",
+"Hyperacute rejection occurs within minutes to hours after vascular anastomosis.",
+"Hyperacute rejection is caused by pre-existing antibodies against donor ABO or HLA antigens.",
+"Pre-existing antibodies may develop after blood transfusion, pregnancy or a previous transplant.",
+"Pretransplant antibody screening and crossmatching make it rare now.",
+"Thrombosis interrupts blood flow and causes ischemic graft necrosis.",
+"Pregnancy can create preformed antibodies, and minutes-after-anastomosis thrombosis points to hyperacute rejection.",
+"Acute rejection usually develops within days to weeks.",
+"Acute rejection can occur later if immunosuppression is inadequate.",
+"Acute rejection is triggered by donor alloantigens, particularly HLA.",
+"T-cell-mediated and antibody-mediated mechanisms may occur separately or together.",
+"Chronic rejection develops gradually over months to years.",
+"Typical findings are graft vasculopathy, intimal thickening and fibrosis.",
+"Progressive dysfunction with intimal thickening years after transplant is chronic rejection.",
+"Chronic rejection involves persistent T-cell inflammation and donor-specific antibody injury.",
+"Repeated endothelial injury promotes vascular narrowing and tissue fibrosis.",
+"Chronic rejection is often difficult to reverse.",
+"Hyperacute rejection is caused by pre-existing antibodies.",
+"Allogeneic HSCT uses healthy donor stem cells to rebuild the blood-forming system.",
+"The cells engraft in the bone marrow and regenerate blood and immune cells.",
+"Hematologic malignancies are an indication for HSCT.",
+"Aplastic anemia is an indication for HSCT.",
+"In GvHD, immunocompetent donor T cells recognise recipient antigens as foreign and attack recipient tissues.",
+"Both donor CD4 and CD8 T cells contribute to inflammation and tissue damage.",
+"One of three conditions: the graft contains viable immunocompetent donor T cells.",
+"Donor T cells can recognise recipient minor histocompatibility antigens even when HLA matches.",
+"Acute GvHD commonly affects skin (rash), gut (diarrhea) and liver (cholestatic dysfunction).",
+"Rash, diarrhea and cholestatic dysfunction after HSCT point to acute GvHD.",
+"Chronic GvHD can affect multiple organs and cause skin fibrosis, oral dryness or dry eyes.",
+"The cornea is avascular with limited lymphatic access, with local immune regulation, so it usually needs no HLA matching or long-term systemic immunosuppression."
+];
+function storyHTML(s){return esc(s).split('\n').map(l=>'<div class="sl">'+l.replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')+'</div>').join('')}
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([؀-ۿ]+(?:[  ]+[؀-ۿ]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function fixPre(t){return t.replace(/(^|[\s،.:(])([وبلفك])(?=[A-Za-z0-9])/g,'$1$2 ')}
+function arHTML(t){return esc(fixPre(t)).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0,arCol=false,ncols=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('IMG ')){closeUl();closeTb();out+='<div class="fig">'+IMGS[l.slice(4).trim()]+'</div>';}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();let cells=l.slice(2).split('|');
+      if(!tb){arCol=/[؀-ۿ]/.test(cells[cells.length-1]);ncols=arCol?cells.length-1:cells.length;
+        const hc=arCol?cells.slice(0,-1):cells;
+        out+='<div class="tw"><table><thead><tr>'+hc.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else{const ex=arCol?cells[cells.length-1]:'';const ec=arCol?cells.slice(0,-1):cells;
+        const cs=ec.map((c,i)=>'<td>'+cellHTML(c)+'</td>').join('');
+        out+='<tr>'+cs+'</tr>';
+        if(arCol&&ex) out+='<tr class="exr"><td colspan="'+ec.length+'" class="arc"><b>الشرح:</b> '+arHTML(ex)+'</td></tr>';}}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+arHTML(parts[1].replace(/(\^\^|~~|\+\+|\*\*)/g,''))+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex)+'</div>');
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>

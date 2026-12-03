@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leishmaniasis | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+/* title bar */
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+/* nav */
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+/* chapters */
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.hl span{display:block;font-size:12px;color:#4f7f6a;direction:rtl;text-align:right;margin-bottom:2px}
+/* flash */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+/* quiz */
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+
+/* v4: top-student style */
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.rd{color:var(--red);font-weight:800}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.box ul.l li{padding-inline-start:14px}
+.bt{font-weight:800;color:#b3702e;margin-bottom:2px;text-align:start}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+
+/* v5: English left | Lebanese right */
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+.tw{direction:ltr}.tw table{font-size:12.5px;min-width:560px}.tw td,.tw th{padding:6px 7px}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+.tw tr.dr td{border-bottom:none;font-weight:600}.tw .ex{direction:rtl;text-align:right;font-size:12.5px;line-height:1.7;color:#4a4a4a;margin-top:5px;padding-top:4px;border-top:1px dashed #e3d9c6;font-weight:500}.tw tr.exr td.arc{border-top:none;background:#fbf8f2;padding:4px 10px 9px;color:#4a4a4a}.tw td.arc{display:none;direction:rtl;text-align:right;font-size:13.5px;line-height:1.85;min-width:210px;font-weight:500}.tw th.arh{direction:rtl;text-align:right}.tw table{min-width:0;width:100%;font-size:11.5px}.tw td,.tw th{word-break:normal;overflow-wrap:normal;padding:5px 5px}.tw td:first-child{min-width:62px}
+.tw td.arc{display:table-cell!important;direction:rtl;text-align:right;font-size:14px;line-height:1.9;color:#333;background:#f7fbfb;border-top:none;padding:7px 10px 10px}.tw td.arc b{color:#0f6b73}.tw tr.exr td.arc bdi{font-weight:700;color:#0f6b73}.tw td:first-child{color:#0f6b73;font-weight:700}.tw td:nth-child(2){font-weight:600}
+.st .sl{margin:0 0 6px;padding-inline-start:8px;border-inline-start:3px solid #ecd9bd}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Leishmaniasis</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Leishmaniasis</h1>
+  <p>Medical Parasitology · Dr. Abdul Rahman Dahham · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const CHAPS=[
+{ar:'أساسيات الـ Leishmania',en:'Leishmania Basics',
+body:`
+# Leishmania (Very Important)
+- ^^Leishmania^^ = ^^obligate intracellular^^ protozoan || طفيلي لازم يعيش جوّا خلية، ما بيقدر يعيش لحالو
+- ^^Female sandfly^^ = vector ⟶ ^^Phlebotomus papatasi^^ || ذبابة الرمل الأنثى هي الناقلة، وجنسها Phlebotomus papatasi
+- Two hosts ⟶ ^^mammal^^ + ^^sandfly^^ || بيعيش بمضيفين: ثديي وذبابة
+- Final hosts ⟶ ^^human, dog, rodent^^ || المضيف النهائي: الإنسان والكلب والقوارض
+- Animals infected too ⟶ ^^zoonotic^^ || المرض بيصيب الحيوانات كمان
+- Asymptomatic carrier ⟶ ^^decades^^ ⟶ spreads visceral || الحامل بلا أعراض بيضل حامل لعشرات السنين، وبينقل الحشوية عبر الذبابة
+- Direct spread ⟶ ^^infected needles^^ || ممكن ينتقل بالإبر المشتركة
+- Genus named after ^^Sir William Leishman^^ || الجنس سمّي على العالم اللي اكتشف الطفيلي المسبب لـ kala-azar
+- Family ^^Trypanosomatidae^^ = Trypanosoma family || نفس عيلة Trypanosoma
+# Species (Very Important)
+T Species|Clinical form|الشرح
+T L. tropica|Cutaneous ⟶ Baghdad boil|بتسبب القرحة الجلدية
+T L. braziliensis|Mucocutaneous ⟶ espundia|بتدمّر الأغشية المخاطية
+T L. donovani|Visceral ⟶ Kala-azar|أخطر شكل، بتصيب الأعضاء الداخلية
+T L. major, L. aethiopica, L. mexicana|Other human pathogens|أنواع تانية بتصيب الإنسان
+`,hl:''},
+
+{ar:'الانتشار والوبائيات',en:'Epidemiology',
+body:`
+# Where It Occurs (Very Important)
+T Disease|Main countries|الشرح
+T Cutaneous|Afghanistan, Iran, Saudi Arabia, Syria, Brazil, Peru|أكتر من 90% من حالات الجلدية بهالبلدان
+T Mucocutaneous|Bolivia, Brazil, Peru|أكتر من 90% من حالات المخاطية بهالبلدان
+T Visceral|Bangladesh, Brazil, India, Sudan|أكتر من 90% من حالات الحشوية بهالبلدان
+- Iraq cutaneous ⟶ ^^reported 1992 and 2001^^ || العراق سجّل حالات جلدية بسنة 1992 وسنة 2001
+- Iraq visceral ⟶ ^^reported 2001^^ || العراق سجّل حالات حشوية بسنة 2001
+`,hl:''},
+
+{ar:'الأماستيغوت والبرومستيغوت',en:'Amastigote vs Promastigote',
+body:`
+# Two Forms (Very Important)
+T Feature|Amastigote|Promastigote|الشرح
+T Host|Human ⟶ macrophage|Sandfly ⟶ midgut|أماستيغوت بالإنسان جوّا الماكروفاج، وبرومستيغوت بمعدة الذبابة
+T Shape|Round to oval|Long, slender|أماستيغوت دائري أو بيضوي، وبرومستيغوت طويل ورفيع
+T Flagellum|No free flagellum|Single free flagellum|البرومستيغوت عندو سوط حر من الأمام
+T Nucleus|Off-center|Central|نواة الأماستيغوت بعيدة عن المركز، والبرومستيغوت بالنص
+T Kinetoplast|Rod-shaped, beside nucleus|Anterior end|الـ kinetoplast بالأماستيغوت عصوي وجنب النواة، وبالبرومستيغوت قدّام
+T Role|Diagnostic|Infective|الأماستيغوت هو اللي بنشخّصو، والبرومستيغوت هو اللي بيعدّي
+- ^^Leishmania^^ diagnostic form = ^^amastigote^^ ⟶ ^^Trypanosoma^^ = ^^trypomastigote^^ || هيدا الفرق الأساسي بين الجنسين
+- Amastigote ⟶ ^^binary fission^^ ⟶ macrophage ruptures || بيتقسم وبيكسر الماكروفاج، والخلايا الجديدة بتروح لماكروفاج تاني
+- Amastigote structure ⟶ ^^blepharoplast^^ + ^^axoneme^^ + ^^parabasal body^^ || فيه blepharoplast مربوط بالـ axoneme، والـ parabasal body جنبو
+- Stain (Leishman, Giemsa, Wright) ⟶ ^^pale blue cytoplasm^^ || الصبغة بتعطي سيتوبلازم أزرق فاتح
+`,hl:''},
+
+{ar:'دورة الحياة',en:'Life Cycle',
+body:`
+# Sandfly Phase (Very Important)
+- Sandfly bite ⟶ ^^amastigotes^^ taken with blood || الذبابة بتاخد الأماستيغوت مع الدم
+- Midgut ⟶ ^^amastigote → promastigote^^ || بمعدة الذبابة بيتحوّل لبرومستيغوت
+- Promastigote ⟶ ^^divides^^ ⟶ ^^proboscis^^ ⟶ ^^salivary gland^^ || بيتقسم وبيوصل للخرطوم والغدة اللعابية
+# Human Phase (Very Important)
+- Sandfly injects ^^promastigote^^ + ^^anticoagulant saliva^^ || بتحقن البرومستيغوت مع لعاب مانع للتخثّر
+- Macrophage ingests ⟶ ^^amastigote^^ || الماكروفاج بياكلو وبيصير أماستيغوت
+- Amastigote ⟶ ^^multiplies^^ ⟶ ^^lysis^^ ⟶ new macrophages || بيتكاثر وبيكسر الماكروفاج وبيروح لخلايا جديدة
+- Spread ⟶ ^^spleen, liver, bone marrow^^ ⟶ bloodstream || بينتشر للطحال والكبد ونخاع العظم وبالدم
+- Next bite ⟶ ^^cycle repeats^^ || الذبابة بتلدغ تاني والدورة بتعيد
+`,hl:''},
+
+{ar:'الأشكال السريرية',en:'Clinical Forms',
+body:`
+# Three Forms (Very Important)
+T Form|Species|Key feature|الشرح
+T Cutaneous|L. tropica|Self-healing ⟶ scars, disability|قرحة بالجلد بتخلص لحالها، بس بتترك ندبات وإعاقة
+T Mucocutaneous|L. braziliensis|Destroys mucosa|بتشوّه الوجه وبتدمّر الأغشية بالأنف والفم والحلق
+T Visceral|L. donovani|Fatal if untreated|أخطر شكل، بتصيب الأعضاء الداخلية وبتقتل إذا ما انعالجت
+# Cutaneous (Very Important)
+- Lesions ⟶ ^^face, arms, legs^^ || القرحات بتجي بالوجه والإيدين والرجلين
+- Other names ⟶ ^^oriental sore^^, ^^Baghdad boil^^, ^^Delhi boil^^ || أسماء تانية للجلدية
+- Recovery or treatment ⟶ ^^immunity^^ to same species || بعد الشفاء أو العلاج بتصير المناعة لنفس النوع
+# Mucocutaneous (Very Important)
+- Other names ⟶ ^^espundia^^ (South America), ^^American leishmaniasis^^ || بأمريكا الجنوبية اسمها espundia، وكمان اسمها American leishmaniasis
+- Destroys ⟶ ^^nose, mouth, throat mucosa^^ || بتدمّر الأغشية المخاطية بالأنف والفم والحلق
+# Visceral (Very Important)
+- Other names ⟶ ^^Kala-azar^^ (black sickness), ^^Dum Dum fever^^, ^^Black fever^^ || الكالا-أزار معناها المرض الأسود
+- Symptoms ⟶ ^^irregular fever^^, ^^weight loss^^, ^^liver and spleen enlargement^^, ^^anaemia^^ || حرارة مش منتظمة، نزول وزن، كبد وطحال كبار، وفقر دم
+- Incubation ⟶ ^^months or years^^ || الحضانة بتطول لشهور أو سنين
+- Involves ⟶ ^^endothelial tissue, liver, spleen, bone marrow^^ || بتصيب الخلايا البطانية والكبد والطحال ونخاع العظم
+- Untreated ⟶ ^^usually fatal^^ || إذا ما انعالجت غالباً بتموت
+`,hl:''},
+
+{ar:'كيف بيمرّض',en:'Pathogenesis',
+body:`
+# Cutaneous Spread (Very Important)
+T Event|Result|الشرح
+T Sandfly bite|Ulcer at bite site|اللدغة بتعمل قرحة بنفس المكان
+T Macrophage spread|Secondary skin lesions|الماكروفاج بينقل الطفيلي وبيعمل قرحات ثانوية
+T Mucosal invasion|Nose cartilage destroyed|إذا وصل للمخاط بيدمّر غضروف الأنف
+# Visceral Organs (Very Important)
+T Organ|Change|الشرح
+T Spleen|Enlarged, thick capsule, soft, friable|الطحال كبير وطري وبيتقطع بسهولة، وما فيه تليّف
+T Spleen cut|Red or chocolate|لونو أحمر أو شوكولاتي من الأوعية المنتفخة
+T Liver|Enlarged, Kupffer cells heavily infected|الكبد كبير، وخلايا Kupffer مليانة طفيليات
+T Bone marrow|Crowded with infected macrophages|نخاع العظم مليان ماكروفاج مصاب وبيزاحم الخلايا الدموية
+`,hl:''},
+
+{ar:'التشخيص',en:'Diagnosis',
+body:`
+# Sample by Form (Very Important)
+T Form|Sample|Test|الشرح
+T Cutaneous|Scraping, aspirate, punch biopsy|Smear + culture|عينة من الجلد، ونعمل smear وزرع
+T Visceral|Bone marrow biopsy or splenic aspirate|Smear + culture|عينة من نخاع العظم أو الطحال
+# Visceral Labs (Very Important)
+T Finding|Meaning|الشرح
+T Anaemia|Low RBC|الدم فيه كريات حمرا قليلة
+T Leukopenia|Low WBC|الدم فيه كريات بيضا قليلة
+T Hypergammaglobulinaemia|High globulin|الجلوبيولين عالي
+# Other Tests (Very Important)
+- ^^ELISA^^, ^^IFAT^^ ⟶ serology || فحوصات دم بتكشف الأجسام المضادة
+- ^^PCR^^ ⟶ ^^DNA^^ detection || بيكشف الـ DNA للطفيلي
+- ^^Skin test^^ || اختبار جلدي
+- ^^Inoculate serum^^ ⟶ ^^lab animals^^ || بتحقن مصل المريض بحيوانات تجارب
+`,hl:''},
+
+{ar:'العلاج والتحكّم',en:'Treatment & Control',
+body:`
+# Medical (Very Important)
+T Drug|Use|الشرح
+T Pentavalent antimony = ^^Pentostam^^ (sodium stibogluconate)|First-line visceral|الدوا الأساسي للحشوية
+T Amphotericin B|With or after antimony|إذا الحشوية ما تجاوبت مع antimony لحالو
+T Pentamidine isotionate|Antimony-resistant visceral|إذا الحشوية قاومت الـ antimony
+T Miltefosine|Oral, visceral|دوا بالفم، فعّال للحشوية، بيمنع إشارات الغشاء الخلوي
+- Antifungal drugs ⟶ ^^Amphotericin B^^ || Amphotericin من المضادات للفطريات
+- Secondary bacterial infection ⟶ ^^antibiotics^^ || إذا في التهاب بكتيري ثانوي
+# Cutaneous & Surgery (Very Important)
+- Cutaneous ⟶ ^^self-healing^^ || الجلدية بتخلص لحالها
+- Surgery ⟶ ^^cryosurgery^^, ^^excision^^, ^^curettage^^ || التجميد، الاستئصال، والكشط
+`,hl:''}
+];
+const STORY={"Leishmania Basics": "الطفيلي اسمو Leishmania، وهو أوالي (protozoa) لازم يعيش جوّا خلية.\nالناقل هو ذبابة الرمل الأنثى (female sandfly)، وبتنقل الطفيلي بلدغتها.\nالطفيلي بيعيش بمضيفين: مضيف ثديي وذبابة الرمل.\nالشخص اللي ما عندو أعراض ممكن يضل حامل الطفيلي لسنين، وبينقل العدوى.\nممكن ينتقل مباشرة بالإبر المشتركة.", "Epidemiology": "كل سنة في حوالي مليون ونص حالة جلدية ونص مليون حالة حشوية.\nالمرض موجود بـ 82 دولة، وحوالي 350 مليون شخص معرّضين.\nحوالي 12 مليون شخص مصاب حالياً.\nبالعراق، نسبة الجلدية كانت 8.7% بسنة 1992 و2001.", "Pathogenic Species": "كل نوع بيعطي شكل مرض مختلف.\nL. tropica بتعمل الجلدية وهي Baghdad boil.\nL. braziliensis بتعمل الإصابة المخاطية الجلدية.\nL. donovani بتعمل الحشوية أو Kala-azar، وهي الأخطر.", "Amastigote vs Promastigote": "الأماستيغوت (Amastigote) هو الشكل اللي بالإنسان، دائري أو بيضاوي، وجوّا الماكروفاج.\nالبرومستيغوت (Promastigote) هو الشكل اللي بالذبابة، طويل ورفيع وعندو سوط حر.\nالتشخيص بالأماستيغوت، والمعدي هو البرومستيغوت.", "Life Cycle": "الذبابة بتلدغ مريض وبتاخد الأماستيغوت مع الدم.\nبمعدة الذبابة بيصير برومستيغوت، وبيتكاثر وبيوصل للغدة اللعابية.\nلما الذبابة تلدغ إنسان بتحقن البرومستيغوت مع لعاب مانع للتخثّر.\nالماكروفاج بياكل البرومستيغوت وبيصير أماستيغوت، وبيتكاثر لحد ما يكسر الخلية.\nبعدين بينتشر للطحال والكبد ونخاع العظم، والذبابة بتاخد الدم وبتكمّل الدورة.", "Clinical Forms": "الجلدية بتعمل قرحات بالوجه والإيدين والرجلين، وبتخلص لحالها بس بتخلّف ندبات.\nالأغشية المخاطية بتصير لما الطفيلي يهاجم الأنف والفم والحلق، ويدمّرهم.\nالحشوية أو Kala-azar بتعمل حرارة غير منتظمة، ونزول وزن، وتضخم بالكبد والطحال، وفقر دم.\nالحشوية أخطر شكل، وبتقتل إذا ما انعالجت.", "Pathogenesis": "اللدغة بتعمل قرحة بمكانها.\nالماكروفاج بينتشر وبيعمل قرحات ثانوية، أو بيوصل للأغشية وبيدمّر غضروف الأنف.\nبالحشوية، الماكروفاج بيروح للطحال والكبد ونخاع العظم.\nالطحال بيكبر وبيصير معجون، والكبد بيكبر، ونخاع العظم بيزدحم بالماكروفاج المصاب.", "Diagnosis": "الجلدية: منأخذ عينة من الجلد ونعمل smear وزرع.\nالحشوية: منأخذ عينة من نخاع العظم أو الطحال ونعمل smear وزرع.\nبالتحليل بنلاقي فقر دم ونقص كريات بيضاء والجلوبيولين عالي.\nالـ ELISA والـ IFAT بيكشفو الأجسام المضادة، والـ PCR بيكشف الـ DNA.", "Treatment & Control": "الجلدية بتخلص لحالها، بس منعالجها إذا في إعاقة أو التهاب ثانوي.\nالدوا الأساسي للحشوية هو antimony مثل Pentostam.\nإذا الحشوية ما تجاوبت مع الـ antimony، بنضيف Amphotericin B.\nPentamidine للحشوية المقاومة للـ antimony، وMiltefosine دوا جديد بيتاخد بالفم.", "Quick Recall": "الناقل ذبابة الرمل الأنثى.\nالشكل بالإنسان أماستيغوت، والشكل بالذبابة برومستيغوت.\nالجلدية L. tropica، والحشوية L. donovani.\nالعلاج الأساسي للحشوية antimony."};
+CHAPS.forEach(c=>{c.st=STORY[c.en]||''});
+const TRAP={"Leishmania Basics": "⚠️ الطفيلي بيعيش جوّا الخلية، والذبابة هي الناقل مش الإنسان.", "Amastigote vs Promastigote": "⚠️ الأماستيغوت بالإنسان وبيتشخّص فيه، والبرومستيغوت بالذبابة وهو المعدي.", "Life Cycle": "⚠️ الذبابة بتحقن البرومستيغوت، مش الأماستيغوت.", "Clinical Forms": "⚠️ الجلدية بتخلص لحالها، أما الحشوية فبتقتل إذا ما انعالجت.", "Diagnosis": "⚠️ الجلدية بتتشخّص من الجلد، والحشوية من نخاع العظم أو الطحال.", "Treatment & Control": "⚠️ الـ Amphotericin B بيجي مع الـ antimony أو بعدو، مش لحالو بالأساس."};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||''});
+CHAPS.push({ar:'للمراجعة السريعة',en:'Quick Recall',body:`
+- Vector ⟶ ^^female sandfly^^ || الناقل ذبابة الرمل الأنثى
+- Human form ⟶ ^^amastigote^^ || الشكل بالإنسان
+- Sandfly form ⟶ ^^promastigote^^ || الشكل بالذبابة
+- Cutaneous ⟶ ^^L. tropica^^ || الجلدية
+- Visceral ⟶ ^^L. donovani^^ = Kala-azar || الحشوية
+- Visceral first drug ⟶ ^^antimony^^ || الدوا الأساسي للحشوية
+`,hl:'',st:'',tr:''});
+const FLASH=[["Vector", "Female sandfly"], ["Genus of vector", "Phlebotomus"], ["Obligate?", "Intracellular protozoan"], ["Human form", "Amastigote"], ["Sandfly form", "Promastigote"], ["Infective stage", "Promastigote"], ["Diagnostic stage", "Amastigote"], ["Trypanosoma diagnostic form", "Trypomastigote"], ["Cutaneous species", "L. tropica"], ["Mucocutaneous species", "L. braziliensis"], ["Visceral species", "L. donovani"], ["Visceral name", "Kala-azar"], ["Cutaneous names", "Oriental sore, Baghdad boil, Delhi boil"], ["Mucocutaneous name", "Espundia, American leishmaniasis"], ["Cutaneous outcome", "Self-healing, scars, immunity"], ["Visceral incubation", "Months or years"], ["Visceral fever", "Irregular"], ["Visceral labs", "Anaemia, leukopenia, hypergammaglobulinaemia"], ["Spleen in visceral", "Enlarged, capsule thickened, friable"], ["Spleen cut colour", "Red or chocolate"], ["Cutaneous sample", "Scraping, aspirate, punch biopsy"], ["Visceral sample", "Bone marrow biopsy or splenic aspirate"], ["Serology tests", "ELISA, IFAT"], ["Molecular test", "PCR"], ["First drug visceral", "Pentavalent antimony (Pentostam)"], ["Antimony-resistant visceral", "Pentamidine isotionate"], ["Oral new drug", "Miltefosine"], ["Cutaneous treatment", "Self-healing, medical or surgical if needed"], ["Surgical options", "Cryosurgery, excision, curettage"], ["Asymptomatic carrier", "Spreads via sandfly"], ["Direct spread", "Infected needles"]];
+const QZ=[["A patient from Baghdad has an ulcer on the face after a sandfly bite, which heals on its own. Which species is most likely?", "L. tropica", "L. donovani", "L. braziliensis", "L. mexicana"], ["Which form of Leishmania is found inside human macrophages?", "Amastigote", "Promastigote", "Trypomastigote", "Sporozoite"], ["Which form is injected by the sandfly into the human skin?", "Promastigote", "Amastigote", "Trypomastigote", "Oocyst"], ["Which molecule in sandfly saliva helps the parasite spread into the wound?", "Anticoagulant", "Antibiotic", "Enzyme for digestion", "Hormone"], ["Where does the promastigote develop inside the sandfly?", "Midgut and salivary gland", "Liver", "Bone marrow", "Spleen"], ["Which feature identifies the promastigote?", "Free flagellum from anterior end", "Round body with no flagellum", "Kinetoplast near the nucleus", "Macrophage location"], ["Which form has the kinetoplast near the nucleus?", "Amastigote", "Promastigote", "Sporozoite", "Schizont"], ["Which is the diagnostic stage of Leishmania?", "Amastigote", "Promastigote", "Trypomastigote", "Cyst"], ["Which form is the diagnostic one for Trypanosoma?", "Trypomastigote", "Amastigote", "Promastigote", "Oocyst"], ["Which vector transmits Leishmania?", "Female sandfly", "Mosquito", "Tsetse fly", "Louse"], ["Which genus of sandfly is named in the lecture as the intermediate host?", "Phlebotomus", "Anopheles", "Aedes", "Culex"], ["Which species causes visceral leishmaniasis?", "L. donovani", "L. tropica", "L. braziliensis", "L. major"], ["Which disease is called espundia?", "Mucocutaneous leishmaniasis", "Visceral leishmaniasis", "Cutaneous leishmaniasis", "Trypanosomiasis"], ["Which organ is most affected in visceral leishmaniasis?", "Spleen", "Kidney", "Lung", "Brain"], ["Which feature of the spleen in visceral leishmaniasis is typical?", "Capsule thickened, soft, friable, no fibrosis", "Hard and fibrotic", "Small in size", "Cut section white"], ["Which colour does the cut spleen section have in visceral leishmaniasis?", "Red or chocolate", "Yellow", "Green", "Black"], ["Which triad of symptoms is typical of visceral leishmaniasis?", "Irregular fever, weight loss, hepatosplenomegaly", "Rash, cough, sneezing", "Joint pain, headache, rash", "Vomiting, diarrhoea, cough"], ["Which lab finding is typical in visceral leishmaniasis?", "Anaemia and leukopenia", "Leukocytosis", "High platelets", "Low globulin"], ["Which globulin change is typical in visceral leishmaniasis?", "Hypergammaglobulinaemia", "Hypogammaglobulinaemia", "Normal albumin only", "No change"], ["Which is the best sample for visceral leishmaniasis diagnosis?", "Bone marrow biopsy or splenic aspirate", "Urine", "Saliva", "Nasal swab"], ["Which is the best sample for cutaneous leishmaniasis diagnosis?", "Tissue scraping, aspirate or punch biopsy", "Blood sample only", "Stool", "Urine"], ["Which tests detect antibodies in leishmaniasis?", "ELISA and IFAT", "PCR and smear", "Culture and biopsy", "Stool test and X-ray"], ["Which test detects parasite DNA?", "PCR", "ELISA", "IFAT", "Skin test"], ["Which drug is the first-line treatment for visceral leishmaniasis?", "Pentavalent antimony (Pentostam)", "Ivermectin", "Praziquantel", "Albendazole"], ["Which drug is used with or after antimony in visceral leishmaniasis unresponsive to antimony alone?", "Amphotericin B", "Clindamycin", "Metronidazole", "Ivermectin"], ["Which drug is used in antimony-resistant visceral leishmaniasis?", "Pentamidine isotionate", "Miltefosine only", "Praziquantel", "Albendazole"], ["Which new oral drug is very effective against visceral leishmaniasis?", "Miltefosine", "Pentostam", "Amphotericin injection", "Mebendazole"], ["What is the main method of control for cutaneous leishmaniasis?", "Self-healing, with medical or surgical option if needed", "Vaccination always", "Blood transfusion", "Splenectomy"], ["Which surgical technique is used for cutaneous leishmaniasis?", "Cryosurgery, excision, curettage", "Appendectomy", "Tonsillectomy", "Cholecystectomy"], ["Which cutaneous species is associated with 'Oriental sore'?", "L. tropica", "L. donovani", "L. braziliensis", "Trypanosoma cruzi"], ["Which name is given to visceral leishmaniasis?", "Kala-azar", "Espundia", "Oriental sore", "Baghdad boil"], ["Which people are important in spreading visceral leishmaniasis?", "Asymptomatic infected people", "Only sick children", "Healthy adults with no parasite", "Only animals"], ["How can Leishmania spread directly between people?", "Sharing infected needles", "Shaking hands", "Sharing food", "Breathing air"], ["What is the consequence of macrophage rupture in the human?", "Daughter amastigotes are released and phagocytosed again", "Parasites are cleared", "Parasites become promastigotes", "Flagellum forms"], ["Which form is found in the sandfly midgut after feeding on an infected person?", "Promastigote", "Amastigote", "Oocyst", "Merozoite"], ["Which mucosal structure is destroyed in mucocutaneous leishmaniasis?", "Nose, mouth and throat mucous membranes", "Lungs", "Kidney tubules", "Heart valves"], ["Which species causes mucocutaneous leishmaniasis?", "L. braziliensis", "L. tropica", "L. donovani", "L. major"], ["What is the typical incubation period in visceral leishmaniasis?", "Months or years", "Hours", "Two days", "One week"], ["Which bone marrow finding is typical in visceral leishmaniasis?", "Heavy infiltration with parasitised macrophages", "Empty marrow", "Fatty marrow", "Clear marrow"], ["Which antibody-based test is recommended in serology?", "IFAT", "Stool microscopy", "Urine dipstick", "Sputum culture"], ["Why must sandfly saliva contain anticoagulant?", "To stop blood clotting at the bite", "To kill macrophages", "To form cysts", "To make the sandfly larvae"], ["What happens to the promastigote once inside the human macrophage?", "It becomes amastigote", "It becomes oocyst", "It becomes trophozoite", "It becomes cyst"], ["Which drug is given orally for visceral leishmaniasis?", "Miltefosine", "Amphotericin B", "Pentamidine", "Antimony injection"], ["Which species is the cause of Baghdad boil?", "L. tropica", "L. donovani", "L. braziliensis", "L. aethiopica"], ["After recovery from cutaneous leishmaniasis, what happens?", "Immunity to reinfection by the same species", "No immunity", "Immunity to all species", "Lifelong carrier state"], ["Where is the habitat of the amastigote in humans?", "Reticulo-endothelial system, mostly in macrophages of spleen, liver and bone marrow", "Only in red blood cells", "Only in the skin surface", "Only in the sandfly gut"], ["How do amastigotes multiply inside the host?", "Binary fission, then rupture the macrophage", "Budding from the cell membrane", "Spore formation", "Sexual reproduction in the cell"], ["Which stains show the amastigote with pale blue cytoplasm?", "Leishman, Giemsa or Wright stains", "Gram stain only", "Acid-fast stain only", "India ink only"], ["How many cases of visceral leishmaniasis were reported in Iraq in 2001?", "2893 cases", "8.7 cases", "12 million cases", "500,000 cases"], ["What is the typical nucleus position in the amastigote?", "Large single nucleus located off-center", "Two equal nuclei at the centre", "No nucleus", "Nucleus at the tail"]];
+const EXP=["L. tropica causes cutaneous leishmaniasis, known as Baghdad boil, which is self-healing.", "Amastigotes multiply within macrophages in humans and other mammals.", "Promastigotes are the infective stage injected through the sandfly bite.", "Sandfly saliva contains an anticoagulant that stops the blood from clotting.", "Promastigotes multiply in the midgut, then migrate to the salivary gland.", "Promastigotes have a single free flagellum from the anterior end.", "In amastigotes the kinetoplast is beside the nucleus, while in promastigotes it is at the anterior end.", "The diagnostic form of Leishmania is the amastigote, not the trypomastigote.", "Trypanosoma's primary diagnostic form is the trypomastigote.", "The disease is transmitted through the bite of the infected female sandfly.", "The lecture names the female sandfly genus Phlebotomus as the intermediate host.", "L. donovani is associated with visceral leishmaniasis, also called Kala-azar.", "Espundia is another name for mucocutaneous leishmaniasis in South America.", "The lecture says the spleen is the organ most affected, grossly enlarged.", "The spleen capsule is thickened and friable due to absence of fibrosis.", "Dilated vascular spaces give a red or chocolate colour to the cut spleen.", "Visceral leishmaniasis shows irregular fever, weight loss, swelling of the liver and spleen, and anaemia.", "The lecture lists anaemia and leukopenia, with high globulin.", "High globulin is listed as a laboratory feature.", "Bone marrow biopsy or splenic aspirate is used for smear and culture.", "Tissue sample is taken from the skin lesion.", "ELISA and IFAT are serology tests.", "PCR is the molecular test in the lecture.", "Sodium stibogluconate or Pentostam is the major drug for kala-azar.", "Amphotericin is used with or after an antimony compound.", "Pentamidine isotionate has been used in antimony-resistant visceral leishmaniasis.", "Miltefosine is a recently developed oral drug effective against visceral leishmaniasis.", "Cutaneous lesions are often self-healing, but medical or surgical treatment may be used.", "The lecture lists cryosurgery, excision, and curettage as surgical options.", "Oriental sore is the cutaneous form caused by L. tropica.", "Kala-azar means black sickness and is the visceral form.", "Asymptomatic carriers can live for decades and spread visceral leishmaniasis through sandflies.", "The lecture mentions direct spread through infected needles.", "Amastigotes multiply inside macrophages, rupture them, and infect new ones.", "Amastigotes ingested with blood transform into promastigotes in the midgut.", "Mucocutaneous leishmaniasis destroys the mucous membranes of the nose, mouth and throat.", "The lecture states mucocutaneous leishmaniasis is caused by L. braziliensis.", "The incubation period can be months or years.", "Bone marrow is heavily infiltrated with parasitised macrophages that crowd the haemopoietic tissues.", "IFAT is listed as a serology test for leishmaniasis.", "The anticoagulant keeps blood flowing so the promastigotes can enter the wound.", "Promastigotes are taken up by macrophages where they rapidly revert to the amastigote form.", "Miltefosine can be taken orally and is effective against visceral leishmaniasis.", "Baghdad boil is a name for cutaneous leishmaniasis caused by L. tropica.", "Successful recovery induces immunity against the species that caused the disease.", "The lecture says amastigotes are found mostly within macrophages in spleen, liver and bone marrow.", "Amastigotes multiply by binary fission and distend and rupture the macrophage.", "Smears stained with Leishman, Giemsa or Wright show pale blue cytoplasm.", "The lecture states 2893 visceral cases were reported in Iraq in 2001.", "The amastigote has a large single nucleus typically off-center."];
+function storyHTML(s){return esc(s).split('\n').map(l=>'<div class="sl">'+l.replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')+'</div>').join('')}
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([\u0600-\u06FF]+(?:[ \u00A0]+[\u0600-\u06FF]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function dirOf(t){const m=t.replace(/[\^~+*!=]/g,'').match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function fixPre(t){return t.replace(/(^|[\s،.:(])([وبلفك])(?=[A-Za-z0-9])/g,'$1$2 ')}
+function arHTML(t){return esc(fixPre(t)).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0,arCol=false,ncols=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('## ')){closeUl();closeTb();closeBx();out+='<div class="box"><div class="bt" dir="ltr">◆ '+titleHTML(l.slice(3))+'</div>';bx=true}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();let cells=l.slice(2).split('|');
+      if(!tb){arCol=/[\u0600-\u06FF]/.test(cells[cells.length-1]);ncols=arCol?cells.length-1:cells.length;
+        const hc=arCol?cells.slice(0,-1):cells;
+        out+='<div class="tw"><table><thead><tr>'+hc.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else{const ex=arCol?cells[cells.length-1]:'';const ec=arCol?cells.slice(0,-1):cells;
+        const cs=ec.map((c,i)=>'<td>'+cellHTML(c)+'</td>').join('');
+        out+='<tr>'+cs+'</tr>';
+        if(arCol&&ex) out+='<tr class="exr"><td colspan="'+ec.length+'" class="arc"><b>الشرح:</b> '+arHTML(ex)+'</td></tr>';}}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+arHTML(parts[1].replace(/(\^\^|~~|\+\+|\*\*)/g,''))+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex)+'</div>');
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>

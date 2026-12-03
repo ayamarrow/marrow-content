@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immunoglobulins | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+/* title bar */
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+/* nav */
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+/* chapters */
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.hl span{display:block;font-size:12px;color:#4f7f6a;direction:rtl;text-align:right;margin-bottom:2px}
+/* flash */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+/* quiz */
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+
+/* v4: top-student style */
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.rd{color:var(--red);font-weight:800}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.box ul.l li{padding-inline-start:14px}
+.bt{font-weight:800;color:#b3702e;margin-bottom:2px;text-align:start}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+
+/* v5: English left | Lebanese right */
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+.tw{direction:ltr}.tw table{font-size:12.5px;min-width:560px}.tw td,.tw th{padding:6px 7px}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+.tw tr.dr td{border-bottom:none;font-weight:600}.tw .ex{direction:rtl;text-align:right;font-size:12.5px;line-height:1.7;color:#4a4a4a;margin-top:5px;padding-top:4px;border-top:1px dashed #e3d9c6;font-weight:500}.tw tr.exr td.arc{border-top:none;background:#fbf8f2;padding:4px 10px 9px;color:#4a4a4a}.tw td.arc{display:none;direction:rtl;text-align:right;font-size:13.5px;line-height:1.85;min-width:210px;font-weight:500}.tw th.arh{direction:rtl;text-align:right}.tw table{min-width:0;width:100%;font-size:11.5px}.tw td,.tw th{word-break:normal;overflow-wrap:normal;padding:5px 5px}.tw td:first-child{min-width:62px}
+.tw td.arc{display:table-cell!important;direction:rtl;text-align:right;font-size:14px;line-height:1.9;color:#333;background:#f7fbfb;border-top:none;padding:7px 10px 10px}.tw td.arc b{color:#0f6b73}.tw tr.exr td.arc bdi{font-weight:700;color:#0f6b73}.tw td:first-child{color:#0f6b73;font-weight:700}.tw td:nth-child(2){font-weight:600}
+.st .sl{margin:0 0 6px;padding-inline-start:8px;border-inline-start:3px solid #ecd9bd}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Immunoglobulins</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Immunoglobulins</h1>
+  <p>Immunology · Department of Medical Microbiology · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const CHAPS=[
+{ar:'أساسيات الأجسام المضادة',en:'Antibody Basics',
+body:`
+# Definition (Very Important)
+- ^^Antibody^^ : ^^immunoglobulin (Ig)^^ || اسمو immunoglobulin، واختصارو Ig
+- ^^Plasma cell^^ : end stage ^^activated B cell^^ || آخر مرحلة للـ B cell بعد ما يتنشّط، وهيدي بتصنع الجسم المضاد
+- ^^Specificity^^ : one antibody, one ^^antigen^^ || كل جسم مضاد بيمسك antigen واحد بس
+- ^^Location^^ : ^^serum^^, ^^tissue fluid^^, ^^mucosa^^ || موجود بالدم وبالسوائل وعلى الأغشية المخاطية
+- ^^Serum protein^^ : 20-25% || حوالي ربع بروتين الدم هو immunoglobulin
+- ^^Gamma globulin^^ : ^^immunoglobulin fraction^^ || سمّوه immunoglobulin لأنو موجود بجزء اسمو gamma globulin
+- ^^Three globulins^^ : alpha, beta, gamma || بالدم تلات أنواع globulin، والـ gamma فيه الأجسام المضادة
+# Four Protective Functions (Very Important)
+T Function|Mechanism|الشرح
+T Block attachment|Stop microbe sticking mucosa|بيمنع الجرثومة تلتصق بالغشاء، فما تدخل
+T Neutralise|Block toxin, virus|بيوقّف السموم والفيروسات، فالجرثومة بتصير أقل ضرر (virulence)
+T Opsonisation|Coat microbe, phagocytosis|بيغلّف الجرثومة، فالخلية البلعمية بتعرفها وتاكلها
+T Complement|Activate complement|بيشغّل الـ complement، وهوي بيقتل الجرثومة
+`,hl:''},
+
+{ar:'بنية الجسم المضاد',en:'Structure',
+body:`
+# Chains (Very Important)
+T Chain|Parts|الشرح
+T Heavy chain (H)|VH + CH1 (short arm), CH2 + CH3 (long arm)|فيها جزء بيتغيّر وجزء ثابت، والطويل فيه ثوابت بس
+T Light chain (L)|VL + CL|السلسلة الخفيفة كمان فيها جزء بيتغيّر وجزء ثابت
+- ^^Disulfide bond^^ : links ^^L-H^^ & ^^H-H^^ || روابط الكبريت بتشدّ السلاسل ببعض
+- ^^Structure^^ : ^^2 light + 2 heavy chains^^ ⟶ ^^disulfide bonds^^ || كل الأنواع بنفس البنية الأساسية
+- ^^Superfamily^^ : ^^TCR, CD4, MHC^^ || هدول كمان عندن domains مشابهة
+- ^^C regions^^ : same per ^^isotype^^ || الثوابت متشابهة داخل كل نوع
+- ^^CDR^^ : ^^hypervariable^^ ⟶ ^^combining site^^ || هدول الأجزاء اللي بتتغيّر، وبيشكّلو مكان الربط
+- ^^BCR^^ : ^^membrane Ig^^ + ^^Igα/Igβ^^ || الجسم المضاد على الـ B cell جزء من الـ BCR
+# Fab Region (Very Important)
+- ^^Fab^^ : ^^VH + CH1^^ + ^^VL + CL^^ || كل ذراع فيه الجزء المتغيّر والجزء الثابت
+- ^^Fab^^ = ^^antigen binding site^^ || المكان اللي بيمسك الـ antigen
+- ^^Epitope^^ : antigen part recognised || الجزء من الـ antigen اللي الجسم المضاد بيشوفو
+- ^^Paratope^^ : antibody part recognising ^^epitope^^ || الجزء من الجسم المضاد اللي بيشوف الـ epitope
+- ^^Variability^^ : ^^V, D, J genes^^ || التنوّع من الجينات V وD وJ، وهيدا بيخلّي كل جسم مضاد مختلف
+# Fc Region (Very Important)
+- ^^Fc^^ : ^^two heavy chains^^, ^^constant domains^^ || الجزء الثابت من السلسلتين الثقيلتين
+- ^^Fc^^ = ^^effector function^^ after binding || بعد ما يمسك الـ antigen، الـ Fc بيقرّر شو بيصير
+- ^^Fc^^ : ^^class-specific^^ || كل نوع إلو Fc مختلف، فالشغل مختلف
+`,hl:''},
+
+{ar:'تصنيف الأجسام المضادة',en:'Classification',
+body:`
+# Five Isotypes (Very Important)
+T Class|Heavy chain|الشرح
+T IgG|Gamma|أكتر نوع، وأهمهن للحماية
+T IgA|Alpha|بيحمي الأغشية المخاطية
+T IgM|Mu|أول جسم مضاد بالعدوى الحادة
+T IgD|Delta|موجود على سطح الـ B cell
+T IgE|Epsilon|بيسبب الحساسية وبيحمي من الديدان
+# Light Chains (Very Important)
+T Type|Share|الشرح
+T Kappa|60%|نوع من السلسلة الخفيفة، وهو الأكتر
+T Lambda|40%|النوع التاني من السلسلة الخفيفة
+- ^^Class^^ = ^^heavy chain type^^ || اسم النوع من السلسلة الثقيلة، مش الخفيفة
+`,hl:''},
+
+{ar:'IgG',en:'IgG',
+body:`
+# IgG Features (Very Important)
+- ^^Most abundant^^ : 80%, ^^body Ig^^ || أكتر جسم مضاد بالجسم، حوالي 80%
+- ^^Subclasses^^ : ^^IgG1, IgG2, IgG3, IgG4^^ || في أربع أنواع فرعية
+- ^^Placenta crossing^^ : ^^IgG1, IgG3, IgG4^^ ⟶ ^^fetal, newborn immunity^^ || بيعدّي الحبل، وبيحمي الجنين والمولود
+- ^^Half-life^^ : ^^23 days^^ || بيضل بالدم حوالي 23 يوم، وهيدا الأطول
+- ^^Highest^^ : ^^serum concentration^^, ^^maximum daily production^^ || أعلى تركيز بالدم، وأكتر شي بينصنع يومياً
+- ^^Late rise^^ ⟶ ^^chronic / past infection^^ || إذا طلع بعد فترة طويلة، يعني عدوى مزمنة أو قديمة خلصت
+- ^^Extravascular^^ ⟶ ^^toxin neutralisation^^ || بيطلع من الأوعية للأنسجة، فبيوقّف السموم
+- ^^Opsonisation^^ : ^^IgG1, IgG3^^ bind ^^FcR^^ || هدول بيلزقوا بالخلايا البلعمية، فبيساعدوا تنأكل الجرثومة
+# Complement Fixing (Very Important)
+T Subclass|Complement|الشرح
+T IgG3|Strongest|أقوى نوع بيشغّل الـ complement
+T IgG1|Strong|قوي بيشغّل الـ complement
+T IgG2|Weak|ضعيف بيشغّل الـ complement
+T IgG4|Does not fix|ما بيشغّل الـ complement أبداً
+`,hl:''},
+
+{ar:'IgM',en:'IgM',
+body:`
+# IgM Features (Very Important)
+- ^^Molecular weight^^ : ^^highest^^ || أكبر جسم مضاد بالوزن
+- ^^Share^^ : 5-10%, ^^serum Ig^^ || نسبتو قليلة بالدم، بين 5 و10%
+- ^^First response^^ : ^^primary immune response^^ || أول جسم مضاد بيطلع لما تصير أول عدوى
+- ^^Valence^^ : ^^high^^ ⟶ ^^agglutination^^ & ^^toxin neutralisation^^ || عنده أماكن ربط كتير، فبيجمّع الجراثيم ببعض وبيوقّف السموم
+- ^^Complement^^ : ^^more efficient than IgG^^ || أقوى من IgG بتشغيل الـ complement
+- ^^Location^^ : ^^intravascular^^ || بيضل جوّا الأوعية الدموية
+- ^^Form^^ : ^^monomer^^ (B cell) ⟶ ^^pentamer^^ (secreted) || على سطح الـ B cell بيكون مفرد، ولما يتفرّز بيصير خماسي
+- ^^Sedimentation^^ : ^^highest coefficient^^ || أسرع ترسّب
+- ^^Pentamer^^ : ^^J chain^^ holds || الخماسي ماسكو J chain
+# IgM Functions (Very Important)
+T Function|Meaning|الشرح
+T Acute infection|First antibody early|أول جسم مضاد بالعدوى الحادة، لأنو أول واحد بيطلع
+T Complement|Activates complement|بيشغّل الـ complement اللي بيقتل الجرثومة
+T Antigen receptor|Membrane monomer, B cell|الشكل المفرد على الـ B cell بيستقبل الـ antigen
+T Opsonin|Coats microbe|بيغلّف الجرثومة، فالخلية البلعمية بتاكلها
+T Agglutination|Clumps microbes|بيجمّع الجراثيم ببعض، فبيسهّل قتلها
+`,hl:''},
+
+{ar:'IgA',en:'IgA',
+body:`
+# IgA Forms (Very Important)
+T Form|Where|الشرح
+T IgA1 monomer|Plasma|الشكل المفرد موجود بالدم
+T IgA2 dimer|Secretions|بالإفرازات، واسمو secretory IgA
+- ^^Dimer^^ : two monomers ⟶ ^^J chain^^ || شكلين مفردين ماسكين ببعض بـ J chain
+- ^^Poly IgR^^ : ^^protects IgA^^ ⟶ ^^proteolytic enzyme resistance^^ || خلايا الغشاء بتحمي الـ IgA من الإنزيمات
+- ^^Rank^^ : ^^second most abundant^^, 10-15% || ثاني أكتر جسم مضاد بعد IgG، وحوالي 10 لـ 15%
+- ^^Mucus^^ : ^^blocks penetration^^ || بيمنع الجراثيم تخترق الغشاء المخاطي
+# Secretory IgA (Very Important)
+- ^^Secretions^^ : ^^milk^^, ^^saliva^^, ^^tears^^, ^^gut^^, ^^respiratory tract^^ || موجود بالحليب والريق والدمع والأمعاء والتنفس
+- ^^Bacteria^^ : ^^Salmonella^^, ^^Vibrio^^ || بيحمي من هدول الجراثيم
+- ^^Viruses^^ : ^^polio^^, ^^influenza^^ || بيحمي من فيروس الشلل وفيروس الإنفلونزا
+- ^^Breast milk^^ ⟶ ^^immature infant gut protection^^ || حليب الأم فيه IgA، وبيحمي أمعاء الطفل الصغير
+`,hl:''},
+
+{ar:'IgE و IgD',en:'IgE & IgD',
+body:`
+# IgE (Very Important)
+- ^^Also called^^ : ^^reaginic antibody^^ || اسمو التاني reaginic antibody
+- ^^Concentration^^ : ^^very low^^ ⟶ ^^short half-life^^ || تركيزه قليل، وبيعيش بالدم وقت قصير
+- ^^Heat labile^^ : ^^56°C, 1 hour^^ || بينكسر إذا سخّنتو 56 درجة لساعة
+- ^^Binds^^ : ^^mast cells^^, ^^basophils^^ || بيلزق بالخلايا البدينة والبازوفيل
+- ^^Degranulation^^ ⟶ ^^histamine, serotonin^^ released || لما يمسك الـ antigen، الخلية بتطلّع الهستامين والسيروتونين، وهيدا بيعمل الحساسية
+- ^^Type I hypersensitivity^^ ⟶ ^^asthma, anaphylaxis^^ || هيدا سبب الحساسية السريعة، زي الربو والصدمة
+- ^^Helminths^^ ⟶ ^^IgE rises^^ || إذا في ديدان بالأمعاء، IgE بيزيد وبيحمي
+- ^^Homocytotropic^^ : ^^same species mast cells^^ || بيلزق بخلايا نفس النوع
+- ^^Fc^^ : ^^high affinity^^ ⟶ ^^mast cell receptors^^ || الـ Fc بيمسك قوي على الخلية البدينة
+# IgD (Very Important)
+- ^^Expressed^^ : ^^B cell surface (BCR)^^ || موجود على سطح الـ B cell، وهو جزء من الـ BCR
+- ^^Serum^^ : ^^very low^^ || تركيزه بالدم قليل كتير
+- ^^Function^^ : ^^unknown^^ || وظيفتو الكاملة لسا ما عرفناها
+- ^^Co-expressed^^ : ^^IgM^^ + ^^same antigen specificity^^ || موجود مع IgM وبنفس الـ antigen
+`,hl:''},
+
+{ar:'وظائف الأجسام المضادة',en:'Antibody Functions',
+body:`
+# Opsonisation (Very Important)
+- ^^Antibody^^ ⟶ ^^coats antigen^^ ⟶ ^^phagocytosis^^ || الجسم المضاد بيغلّف الجرثومة، فالخلية البلعمية بتاكلها
+- ^^Does not kill^^ ^^antigen^^ directly || الجسم المضاد ما بيقتل الجرثومة لحالو، بس بيسهّل أكلها
+# Virulence and Neutralisation (Very Important)
+- ^^Virulence^^ ⟶ ^^toxin, virus neutralised^^ || الجرثومة بتصير أقل ضرر لما تنعطّل سمومها وفيروساتها
+- ^^Antibody^^ ⟶ ^^binds antigen^^ ⟶ ^^precipitate^^ || الجسم المضاد بيمسك الـ antigen، وبيعمل كتلة ترسّب
+- ^^Precipitate^^ ⟶ ^^easily phagocytosed^^ || الكتلة هيدي بتصير سهلة للبلعمة
+- ^^Prevents^^ : ^^cell entry, cell damage^^ || بيمنع الـ antigen يدخل الخلايا أو يخرّبها
+- ^^Most common^^ : ^^toxins^^ || هالشي بيصير أكتر مع السموم
+# Class Comparison (Very Important)
+T Class|Key feature|الشرح
+T IgG|Most abundant, placenta|أهم جسم مضاد، وبيعدّي الحبل
+T IgM|First response, pentamer|أول جسم مضاد بالعدوى الحادة، وأكبر حجم
+T IgA|Secretory, mucosal|بيحمي الأغشية المخاطية والحليب
+T IgE|Allergy, worms, reaginic|بيعمل الحساسية، وبيحمي من الديدان
+T IgD|B cell surface|على سطح الـ B cell، ووظيفتو مش معروفة
+`,hl:''}
+];
+const STORY={"Antibody Basics": "أول شي، الجسم المضاد هو بروتين، واسمو العلمي immunoglobulin.\nبيطلع من الـ plasma cell، وهي الـ B cell لما يتنشّط ويوصل لآخر مرحلة.\nكل جسم مضاد بيحب شي واحد بس، يعني الـ antigen اللي حفّزه.\nبيعيش بالدم والسوائل والأغشية المخاطية، وحوالي ربع بروتين الدم هو هيك.\nوشغلو حماية: بيمنع الجرثومة تتعلّق بالغشاء، بيعطّل السموم والفيروسات، بيغلّف الجرثومة عشان تنأكل، وبيشغّل الـ complement اللي بيقتلها.", "Structure": "أول شي، الجسم المضاد فيه سلسلتين تقيلين وسلسلتين خفاف، والخفيفة مربوطة بالتقيلة برابط كبريتي.\nكل سلسلة فيها جزء متغيّر وجزء ثابت.\nالجزء المتغيّر بيشكّل الـ Fab، وهو اللي بيمسك الـ epitope.\nوالتنوّع جاي من جينات V وD وJ، عشان هيك كل جسم مضاد بيتعرّف على شي مختلف.\nأما الـ Fc فهو الجزء الثابت، وهو اللي بيقرّر شو بيصير بعد ما الجسم المضاد يمسك الجرثومة.\nيعني الـ Fab بيمسك، والـ Fc بيشتغل.", "Classification": "أول شي، الأجسام المضادة بخمس أنواع حسب السلسلة الثقيلة.\nIgG اسمو gamma، وIgA اسمو alpha، وIgM اسمو mu، وIgD اسمو delta، وIgE اسمو epsilon.\nبعدين السلسلة الخفيفة إلها نوعين: kappa وهي 60%، وlambda وهي 40%.\nوانتبهي: اسم النوع بيجي من الثقيلة، مش من الخفيفة.\nعشان هيك، لما تشوفي IgG، فكّري بالثقيلة gamma.", "IgG": "أول شي، IgG هو أكتر جسم مضاد بالجسم، وهو الأهم للحماية.\nبيعدّي الحبل للجنين، فبيحمي المولود بأول شهور حياتو.\nعمرو بالدم طويل، حوالي 23 يوم، فبيضل شغّال مدة طويلة.\nإذا طلع بعد فترة طويلة من العدوى، بيعني إنو العدوى مزمنة أو قديمة.\nوبيطلع من الأوعية للأنسجة، فبيعطّل السموم بسهولة.\nوIgG1 وIgG3 بيتعلّقوا بالخلايا البلعمية، فبيساعدوا بالبلعمة.\nأما IgG4 فما بيفعّل الـ complement أبداً.", "IgM": "أول شي، IgM هو أكبر جسم مضاد بالوزن.\nهو أول جسم مضاد بيطلع بالعدوى الأولى، يعني أول واحد بيتحرّك.\nعنده أكتر مواقع ربط، فبيجمّع الجراثيم مع بعض وبيعطّل السموم.\nبيفعّل الـ complement أقوى من IgG.\nبيضل أغلبو جوّا الأوعية، فبيحمي من الجراثيم اللي بالدم.\nعلى سطح الـ B cell بيكون مونومر، أما لما يتفرّز بيصير بنتامر، يعني خماسي.", "IgA": "أول شي، IgA هو ثاني أكتر جسم مضاد بعد IgG.\nبالدم بيكون شكل مفرد، أما بالإفرازات مثل الحليب والدمع واللعاب والأمعاء فبيكون شكل مزدوج.\nالشكلين بيتربطوا مع بعض بسلسلة اسمها J chain.\nخلايا الغشاء بتحمي الـ IgA من الإنزيمات اللي بتهضمو، فبيضل شغّال.\nهالـ secretory IgA بيحمي من جراثيم زي Salmonella وVibrio، ومن فيروسات زي الشلل والإنفلونزا.\nعشان هيك حليب الأم غني فيه، وبيحمي أمعاء الطفل اللي لسا ما نضجت.", "IgE & IgD": "أول شي، IgE تركيزه قليل جداً، وعمرو قصير، وبيتعطّل بالحرارة 56 درجة لساعة.\nبيتعلّق بالخلايا البدينة والبازوفيل.\nلما يمسك الـ antigen، الخلية بتفرّغ الهستامين والسيروتونين.\nهالتفريغ هو سبب الحساسية الفورية زي الربو والصدمة التأقية.\nبس بالمقابل، IgE بيزيد مع الديدان المعوية، وبيحمي منها.\nأما IgD فموجود على سطح الـ B cell كجزء من الـ BCR، وتركيزو بالدم قليل جداً، ووظيفتو الكاملة لسا مش معروفة.", "Antibody Functions": "أول شي، الـ opsonization يعني الجسم المضاد بيغلّف الجرثومة، فالخلية البلعمية بتعرف إنها لازم تاكلها.\nالجسم المضاد ما بيقتل الجرثومة لحالو، بس بيسهّل أكلها.\nبعدين الترسّب: الجسم المضاد بيمسك الـ antigen وبيعمل كتلة، والكتلة بتنأكل بسهولة.\nهالشي بيمنع الـ antigen من دخول الخلايا أو تدميرها، وأكتر شي بيصير مع السموم.\nفكل نوع جسم مضاد إلو شغلة مختلفة، والجدول تحت بيوضّحلك الفرق بسرعة."};
+CHAPS.forEach(c=>{c.st=STORY[c.en]||''});
+const TRAP={"Antibody Basics": "⚠️ الجسم المضاد ما بيقتل الجرثومة لحالو، بس بيسهّل أكلها أو يعطّلها.", "Structure": "⚠️ الـ Fab بيمسك، والـ Fc بيشتغل. ما تخلطي بينن.", "Classification": "⚠️ اسم النوع بيجي من الثقيلة، مش من الخفيفة.", "IgG": "⚠️ IgG4 ما بيفعّل الـ complement، وIgG3 هو الأقوى.", "IgM": "⚠️ IgM مونومر على سطح الـ B cell، وبنتامر لما يتفرّز.", "IgA": "⚠️ IgA2 هو المزدوج بالإفرازات، مش IgA1.", "IgE & IgD": "⚠️ IgE سبب الحساسية، بس بيحمي من الديدان كمان.", "Antibody Functions": "⚠️ الترسّب والـ opsonization ما بيقتلو الجرثومة مباشرة."};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||''});
+const FLASH=[["Immunoglobulin", "antibody protein"], ["Plasma cells", "end stage active B cell"], ["Fab", "binds epitope"], ["Fc", "effector function"], ["Paratope", "epitope recognition"], ["IgG heavy chain", "gamma"], ["IgM heavy chain", "mu"], ["Light chains", "kappa 60%, lambda 40%"], ["Most abundant Ig", "IgG"], ["Placenta crossing", "IgG"], ["IgG half-life", "23 days"], ["IgG4 complement", "no fixation"], ["IgM on B cell", "monomer"], ["IgM secreted", "pentamer"], ["First Ig in primary response", "IgM"], ["IgA dimer link", "J chain"], ["Secretory Ig", "secretory IgA"], ["Breast milk Ig", "secretory IgA"], ["IgE heat", "inactive 56°C, 1 hour"], ["IgE cells", "mast cells, basophils"], ["IgE release", "histamine, serotonin"], ["Type I hypersensitivity", "IgE"], ["IgD location", "B cell surface, BCR"], ["Opsonisation", "coat antigen for phagocytosis"], ["Precipitation", "binds antigen, forms eaten clump"]];
+const QZ=[["Which part of the antibody binds the epitope?", "Fab region", "Fc region", "Heavy chain constant domain only", "Paratope of IgM only"], ["Which cell makes antibodies as its end stage?", "Plasma cell", "Macrophage", "Mast cell", "Neutrophil"], ["Which part of the antibody determines what happens after binding?", "Fc region", "Fab region", "Variable light domain only", "Epitope"], ["Which genes make antibody variability?", "V, D and J genes", "C, E and F genes", "H and L genes only", "Only CH1 genes"], ["Antibody class is decided by which chain?", "Heavy chain", "Light chain", "Fab region", "Variable light domain"], ["Kappa light chains make up about what share?", "60%", "40%", "80%", "25%"], ["Which Ig is the most abundant?", "IgG", "IgM", "IgA", "IgE"], ["Which Ig crosses the placenta?", "IgG", "IgM", "IgA", "IgE"], ["IgG half-life is about how long?", "23 days", "2 days", "7 hours", "2 hours"], ["Which IgG subclass does not fix complement?", "IgG4", "IgG1", "IgG3", "IgG2 only"], ["Which IgG subclass has the strongest complement fixing?", "IgG3", "IgG4", "IgG2", "IgG1 only"], ["Raised IgG after a long time indicates what?", "Chronic or past infection", "Acute allergy", "Parasite burden only", "Newborn infection only"], ["Which Ig is the first in primary response?", "IgM", "IgG", "IgA", "IgD"], ["IgM is found in what form on B cells?", "Monomer", "Pentamer", "Dimer", "Trimer"], ["Secreted IgM is found as what?", "Pentamer", "Monomer", "Dimer only", "Tetramer"], ["Which Ig is mostly intravascular?", "IgM", "IgE", "IgD", "IgA secretory"], ["Which Ig is the best agglutinating antibody?", "IgM", "IgE", "IgD", "IgG4"], ["Secretory IgA is which form?", "Dimer", "Monomer", "Pentamer", "Tetramer"], ["Two IgA monomers are joined by what?", "J chain", "Poly IgR", "Kappa chain", "Disulfide bridge only"], ["Epithelial Poly IgR protects IgA from what?", "Proteolytic enzymes", "Complement", "Histamine", "Lysozyme only"], ["Breast milk is rich in which Ig?", "Secretory IgA", "IgE", "IgD", "IgG4"], ["Secretory IgA protects which part of an infant?", "Immature gut", "Bone marrow", "Thyroid", "Spleen only"], ["Which Ig is the second most abundant?", "IgA", "IgM", "IgE", "IgD"], ["IgE is inactivated by heat at what temperature for 1 hour?", "56°C", "37°C", "80°C", "100°C only"], ["IgE binds which cells?", "Mast cells and basophils", "Neutrophils only", "Platelets", "Red blood cells"], ["IgE binding causes which release?", "Histamine and serotonin", "Insulin", "Cortisol", "Thyroxine"], ["Which hypersensitivity is caused by IgE?", "Type I", "Type II", "Type III", "Type IV"], ["Which conditions are IgE linked to?", "Asthma and anaphylaxis", "Tuberculosis", "Diabetes", "Gout"], ["IgE rises in which infection?", "Helminthic infections", "Viral hepatitis", "Bacterial pneumonia only", "Fungal skin"], ["IgD is found on which cell surface?", "B cell", "T cell", "Mast cell", "Platelet"], ["IgD is part of which receptor?", "B cell receptor (BCR)", "T cell receptor", "Complement receptor", "Fc receptor only"], ["Opsonisation means what?", "Coating antigen for phagocytosis", "Killing antigen directly", "Dissolving antigen", "Blocking receptors"], ["Opsonisation does what to the antigen?", "Does not kill it", "Kills it directly", "Dissolves it", "Turns it into a toxin"], ["Precipitation happens mostly with which antigen type?", "Toxins", "Only DNA", "Only viruses", "Only fungi"], ["Antibodies protect by preventing what?", "Attachment to mucosal surfaces", "Blood clotting", "Cell division", "Hormone release"], ["Which Ig agglutinates and neutralises toxins best?", "IgM", "IgD", "IgE", "IgA1"], ["IgG neutralises toxins because it does what?", "Diffuses into extravascular space", "Stays in blood only", "Binds only mast cells", "Crosses only the gut"], ["Which Ig is known as reaginic antibody?", "IgE", "IgG", "IgD", "IgM"], ["The Fab region is composed of what?", "VH + CH1 and VL + CL", "CH2 and CH3 only", "Fc only", "Epitope only"], ["The paratope is the part of antibody that does what?", "Recognises the epitope", "Activates complement", "Crosses the placenta", "Binds mast cells"], ["Which globulin fraction contains antibodies?", "Gamma globulin", "Albumin", "Alpha globulin only", "Beta globulin only"], ["Antibodies are about what share of serum proteins?", "20 to 25%", "50 to 60%", "5 to 10%", "80 to 90%"], ["Which antibody is produced in the highest daily amount?", "IgG", "IgE", "IgD", "IgA1 only"], ["Which Ig is membrane-bound on B cells as a monomer?", "IgM", "IgE", "IgA2", "IgG4"], ["Dimeric IgA is found in which fluid?", "Secretions such as milk and tears", "Cerebrospinal fluid only", "Bile only", "Urine only"], ["Which heavy chain symbol is alpha?", "IgA", "IgG", "IgM", "IgE"], ["Which heavy chain symbol is epsilon?", "IgE", "IgA", "IgG", "IgD"], ["Which heavy chain symbol is delta?", "IgD", "IgM", "IgA", "IgG"], ["Which Ig has the highest molecular weight?", "IgM", "IgG", "IgA", "IgE"], ["Which Ig is the most important protective immunoglobulin?", "IgG", "IgM", "IgE", "IgD"]];
+const EXP=["The Fab region binds the epitope, which is its job.", "Plasma cells are the end stage of an activated B cell, and they make antibodies.", "The Fc region decides what happens after the antibody binds the antigen.", "V, D and J genes drive the variability of the Fab region.", "The heavy chain decides the class of antibody, not the light chain.", "Kappa light chains make up about 60% of antibodies.", "IgG is the most abundant antibody in the body.", "IgG crosses the placenta, which gives the fetus immunity.", "IgG has a long half-life of about 23 days.", "IgG4 does not fix complement, while the other subclasses do.", "IgG3 has the strongest complement fixing ability.", "Raised IgG after a long time points to chronic or past infection.", "IgM is the first antibody in the primary immune response.", "On B cell surfaces, IgM is a monomer.", "Secreted IgM is a pentamer held by a J chain.", "IgM is mostly intravascular, so it protects against blood-borne organisms.", "IgM is the best agglutinating antibody.", "Secretory IgA is a dimer found in secretions.", "Two IgA monomers are joined by the J chain.", "Epithelial Poly IgR protects IgA from proteolytic enzymes.", "Breast milk is rich in secretory IgA.", "Secretory IgA protects the immature infant gut.", "IgA is the second most abundant antibody after IgG.", "IgE is heat labile and is inactivated at 56°C for one hour.", "IgE binds mast cells and basophils.", "IgE binding causes release of histamine and serotonin.", "IgE mediates type I hypersensitivity reactions.", "IgE is the cause of asthma and anaphylaxis.", "IgE is raised in helminthic infections.", "IgD is expressed on the B cell surface.", "IgD is part of the B cell receptor.", "Opsonisation means coating an antigen so phagocytes can eat it.", "Opsonisation does not kill the antigen by itself.", "Precipitation happens mostly with toxins.", "Antibodies prevent attachment of microbes to mucosal surfaces.", "IgM is the best agglutinating and toxin neutralising antibody.", "IgG diffuses into extravascular space, so it neutralises toxins.", "IgE is the reaginic antibody.", "The Fab region is made of VH plus CH1 and VL plus CL.", "The paratope is the part that recognises the epitope.", "Antibodies are found in the gamma globulin fraction.", "Immunoglobulins make up about 20 to 25% of serum proteins.", "IgG has the maximum daily production.", "IgM is membrane-bound as a monomer on B cells.", "Dimeric IgA is found in secretions such as milk and tears.", "Alpha is the heavy chain symbol for IgA.", "Epsilon is the heavy chain symbol for IgE.", "Delta is the heavy chain symbol for IgD.", "IgM has the highest molecular weight of all immunoglobulins.", "IgG is the most important protective immunoglobulin."];
+CHAPS.push({ar:'للمراجعة السريعة',en:'Quick Recall',body:`
+# Final Lines (Very Important)
+- Most abundant ⟶ ^^IgG^^ || أكتر جسم مضاد
+- Placenta ⟶ ^^IgG^^ || بيعدّي الحبل
+- First response ⟶ ^^IgM^^ || أول جسم مضاد
+- Pentamer ⟶ ^^IgM^^ (secreted form) || شكل خماسي
+- Dimer in secretions ⟶ ^^IgA^^ || بالإفرازات
+- Allergy, worms ⟶ ^^IgE^^ || الحساسية والديدان
+- Reaginic antibody ⟶ ^^IgE^^ || الاسم التاني للـ IgE
+- Mast cell degranulation ⟶ ^^IgE^^ || بيفرّغ الهستامين
+- Light chain ⟶ ^^kappa 60%, lambda 40%^^ || نوعين الخفيفة
+`,hl:''});
+function storyHTML(s){return esc(s).split('\n').map(l=>'<div class="sl">'+l.replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')+'</div>').join('')}
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([\u0600-\u06FF]+(?:[ \u00A0]+[\u0600-\u06FF]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function dirOf(t){const m=t.replace(/[\^~+*!=]/g,'').match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function fixPre(t){return t.replace(/(^|[\s،.:(])([وبلفك])(?=[A-Za-z0-9])/g,'$1$2 ')}
+function arHTML(t){return esc(fixPre(t)).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0,arCol=false,ncols=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('## ')){closeUl();closeTb();closeBx();out+='<div class="box"><div class="bt" dir="ltr">◆ '+titleHTML(l.slice(3))+'</div>';bx=true}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();let cells=l.slice(2).split('|');
+      if(!tb){arCol=/[\u0600-\u06FF]/.test(cells[cells.length-1]);ncols=arCol?cells.length-1:cells.length;
+        const hc=arCol?cells.slice(0,-1):cells;
+        out+='<div class="tw"><table><thead><tr>'+hc.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else{const ex=arCol?cells[cells.length-1]:'';const ec=arCol?cells.slice(0,-1):cells;
+        const cs=ec.map((c,i)=>'<td>'+cellHTML(c)+'</td>').join('');
+        out+='<tr>'+cs+'</tr>';
+        if(arCol&&ex) out+='<tr class="exr"><td colspan="'+ec.length+'" class="arc"><b>الشرح:</b> '+arHTML(ex)+'</td></tr>';}}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+arHTML(parts[1].replace(/(\^\^|~~|\+\+|\*\*)/g,''))+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex)+'</div>');
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>

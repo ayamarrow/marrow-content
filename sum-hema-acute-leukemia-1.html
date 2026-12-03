@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acute Leukemia | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(28px,7.5vw,42px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:rtl;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+.tw{direction:ltr}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+.tw table{width:100%;font-size:12.5px;min-width:0}
+.tw td,.tw th{word-break:normal;overflow-wrap:normal;padding:5px 6px}
+.tw table{table-layout:fixed}.tw td,.tw th{overflow-wrap:anywhere;word-break:break-word}.tw td:first-child{min-width:0;color:#0f6b73;font-weight:700}
+.tw td:nth-child(2){font-weight:600}
+.tw th.arh{direction:rtl;text-align:right}
+.tw td.arc{display:table-cell;direction:rtl;text-align:right;font-size:14px;line-height:1.9;color:#333;background:#f7fbfb;border-top:none;padding:7px 10px 10px;font-weight:500}
+.tw td.arc b{color:#0f6b73}
+.tw tr.exr td.arc bdi{font-weight:700;color:#0f6b73}
+.st .sl{margin:0 0 6px;padding-inline-start:8px;border-inline-start:3px solid #ecd9bd}
+.fig{margin:8px 0 10px;padding:8px;background:#fbfdfc;border:1px solid var(--line);border-radius:14px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Acute Leukemia</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Acute Leukemia</h1>
+  <p>ALL / AML · Raghad Yaarob Ahmed · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const SV=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;height:auto;display:block;margin:auto" font-family="Tajawal,sans-serif" font-size="12" direction="ltr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a9fa6"/></marker></defs>${inner}</svg>`;
+const BX=(x,y,w,h,t,c,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="#cfe0dc"/>`+(s?`<text x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" fill="#1c1c24" font-weight="700">${t}</text><text x="${x+w/2}" y="${y+h/2+13}" text-anchor="middle" fill="#5e6470" font-size="10.5">${s}</text>`:`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" fill="#1c1c24" font-weight="700">${t}</text>`);
+const AR=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6a9fa6" stroke-width="2" marker-end="url(#ah)"/>`;
+const CAP=(x,y,t)=>`<text x="${x}" y="${y}" fill="#a2692f" font-weight="800">${t}</text>`;
+const TXT=(x,y,t,s,c,w)=>`<text x="${x}" y="${y}" fill="${c||'#1c1c24'}" font-size="${s||11}" font-weight="${w||600}">${t}</text>`;
+const IMGS={
+age:SV(360,140,
+ BX(110,2,140,32,'Acute leukemia','#f3e6ea')+AR(150,34,95,64)+AR(210,34,265,64)+
+ BX(10,66,170,62,'ALL','#e3eee8','Children (<15 y)')+BX(190,66,160,62,'AML','#e6ecf5','Old age')),
+tree:SV(380,236,
+ BX(110,2,160,30,'Pluripotent stem cell','#eceaf6')+AR(150,32,85,54)+AR(230,32,295,54)+
+ BX(10,56,150,30,'Myeloid stem cell','#e6ecf5')+BX(220,56,150,30,'Lymphoid stem cell','#e3eee8')+
+ AR(85,86,85,106)+AR(295,86,295,106)+
+ BX(10,108,150,30,'Blast cells','#f3e6ea')+BX(220,108,150,30,'Blast cells','#f3e6ea')+
+ AR(85,138,85,158)+AR(295,138,295,158)+
+ `<rect x="4" y="160" width="170" height="68" rx="10" fill="#fff" stroke="#cfe0dc"/>`+
+ TXT(14,180,'Neutrophil · Eosinophil',11)+TXT(14,196,'Basophil · Monocyte',11)+TXT(14,212,'Platelets · RBC',11)+
+ BX(220,160,150,68,'Lymphocyte','#fff')),
+block:SV(360,128,
+ BX(0,24,84,40,'Stem cell','#eceaf6')+AR(86,44,110,44)+BX(114,24,76,40,'Blast','#f3e6ea')+
+ `<text x="206" y="52" fill="#b5586f" font-size="26" font-weight="800">✗</text>`+AR(228,44,252,44)+BX(256,24,100,40,'Mature cell','#e3eee8')+
+ CAP(60,100,'Differentiation block ⟶ blasts pile up')),
+failure:SV(360,178,
+ BX(90,2,180,30,'Blasts fill marrow','#f3e6ea')+AR(180,32,180,50)+BX(90,52,180,30,'Normal cells ↓','#e6ecf5')+
+ AR(140,82,55,108)+AR(180,82,180,108)+AR(220,82,305,108)+
+ BX(0,110,110,36,'Anemia','#fff')+BX(125,110,110,36,'Bleeding','#fff')+BX(250,110,110,36,'Infections','#fff')+
+ CAP(100,168,'Bone marrow failure')),
+marrow:(()=>{
+ let n='',l='';
+ [[22,30,'#e9a9a9'],[60,26,'#e9a9a9'],[98,40,'#8e6bb0'],[132,28,'#e9a9a9'],[30,62,'#8e6bb0'],[70,70,'#e9a9a9'],[112,76,'#e9a9a9'],[140,60,'#e9a9a9'],[48,96,'#e9a9a9'],[92,100,'#8e6bb0'],[130,98,'#e9a9a9']].forEach(p=>{n+=`<circle cx="${p[0]+4}" cy="${p[1]+20}" r="8" fill="${p[2]}" opacity=".9"/>`});
+ for(let r=0;r<5;r++)for(let c=0;c<8;c++){l+=`<circle cx="${200+c*19+(r%2)*9}" cy="${42+r*19}" r="8.5" fill="#8e6bb0" opacity=".88"/>`}
+ return SV(360,150,
+  `<rect x="4" y="20" width="160" height="104" rx="12" fill="#fbfdfc" stroke="#cfe0dc"/>`+n+TXT(40,142,'Normal marrow',11,'#5e6470',700)+
+  `<rect x="192" y="20" width="164" height="104" rx="12" fill="#fbfdfc" stroke="#cfe0dc"/>`+l+TXT(212,142,'Packed lymphoblasts',11,'#b5586f',700)+
+  AR(166,72,190,72));
+})()
+};
+const CHAPS=[
+{ar:'نظرة عامة وأنواع اللوكيميا الحادة',en:'Overview & Types',
+body:`
+# Definition (Very Important)
+- ^^Acute leukemia^^ ⟶ immature ^^blasts^^ : marrow + blood || اللوكيميا الحادة (acute leukemia) سرطان بالدم. يعني في خلايا ما نضجت (blasts)، وصارت تتكاثر وتتجمّع بنخاع العظم (bone marrow) وبالدم
+- ^^Core defect^^ : differentiation block || المشكلة الأساسية إنو الخلية وقفت عن النضج. يعني بقيت صغيرة وغير ناضجة، بس ضلّت تتكاثر. عشان هيك بيتجمّع منها كتير
+- ^^Onset^^ : abrupt || الأعراض بتبلّش فجأة، مش شوي شوي
+- ^^Effect^^ : ↓ normal WBC, RBC, platelets || الخلايا المريضة بتملا النخاع وبتاخد مكان الخلايا السليمة. فبيقلّو: الكريات البيضا (WBC) والحمرا (RBC) والصفائح (platelets)
+# Two Types (Very Important)
+IMG age
+T Feature|ALL|AML|الشرح
+T Name|Acute lymphoblastic leukemia|Acute myeloid leukemia|الاسم بيقلك من وين الخلية. lymphoblastic يعني من الفرع اللمفاوي (lymphoid). و myeloid يعني من الفرع النقوي (myeloid)
+T Origin|Lymphoid stem cell|Myeloid stem cell|الدم كلو بيبلّش من خلية أم (stem cell) وبتتفرّع لفرعين. ALL من فرع، و AML من الفرع التاني
+T Age|Children|Old age|هيدا أهم فرق. ALL بيصيب الأولاد، وأغلبهم أصغر من 15 سنة. و AML بيصيب كبار السن
+# ALL Subtypes (Very Important)
+T Subtype|Frequency|Presentation|الشرح
+T B-ALL (pre-B)|~85%|Childhood acute leukemia|هيدا الأكتر بـ ALL، حوالي 85 بالمية. وبيجي عند الأولاد
+T T-ALL (pre-T)|Less common|Adolescent males, thymic lymphoma|أقل شيوعاً. بيجي عند المراهقين الذكور، وبيطلع ككتلة بالغدة الزعترية (thymus)
+- ^^ALL^^ : most common childhood cancer, mostly <15 years || ALL أكتر سرطان عند الأولاد. وأغلب الحالات أصغر من 15 سنة
+- ^^Adults^^ : B-ALL + T-ALL less frequent, all ages || الكبار كمان ممكن يصيبو، بس أقل. وبيصير بأي عمر
+# Blood Cell Production (Very Important)
+IMG tree
+- ^^Pluripotent stem cell^^ ⟶ ^^myeloid^^ / ^^lymphoid^^ stem cell || كل خلايا الدم بتبلّش من خلية أم (pluripotent stem cell). هالخلية بتنقسم لفرعين: فرع نقوي (myeloid) وفرع لمفاوي (lymphoid)
+- ^^Myeloid^^ ⟶ blast ⟶ neutrophil, eosinophil, basophil, monocyte, platelets, RBC || الفرع النقوي بيعمل أول شي خلية صغيرة غير ناضجة (blast). وبعدين بتنضج وبتصير وحدة من هالخلايا
+- ^^Lymphoid^^ ⟶ blast ⟶ lymphocyte || الفرع اللمفاوي كمان بيعمل blast أول شي. وبعدين بتنضج وبتصير خلية لمفاوية (lymphocyte)
+- ^^Maturation^^ : marrow ⟶ blood || النضج كلو بيصير جوا نخاع العظم. وبس تنضج الخلية بتطلع عالدم
+`,hl:''},
+
+{ar:'الأسباب وعوامل الخطر',en:'Etiology',
+body:`
+# Risk Factors (Very Important)
+T Factor|ALL|AML|الشرح
+T Genetic|Genetic alterations|FLT3, NPM1, CEBPA|تغيّر بالجينات. وبـ AML الدكتور ذكر 3 طفرات: FLT3 و NPM1 و CEBPA
+T Viral|Viral infection|Not listed|الفيروس (viral infection) ممكن يكون سبب. الدكتور ذكرو بـ ALL بس
+T Radiation|Irradiation|Prior radiation|الإشعاع (irradiation) بيزيد الخطر. وبـ AML المقصود إشعاع تعرّض إلو المريض قبل
+T Chemical|Benzene|Benzene, chemicals, smoking|مواد كيماوية متل benzene. وبـ AML التدخين كمان بيزيد الخطر
+T Chemotherapy|Not listed|Prior chemotherapy, chlorambucil|إذا المريض أخد دوا كيماوي قبل، مثل chlorambucil، ممكن بعد سنين يصير عندو AML
+T Blood disorder|Not listed|MDS|مرض دم كان موجود قبل، مثل MDS، بيزيد خطر AML
+T Inherited|Not listed|Down syndrome|سبب وراثي: متلازمة داون (Down syndrome) بتزيد خطر AML
+# Key Points (Very Important)
+- ^^Smoking^^ ⟶ ↑ ^^AML^^ risk || التدخين بيزيد خطر AML، مش ALL
+- ^^Chlorambucil^^ ⟶ later ^^AML^^ || chlorambucil دوا كيماوي. بعد ما المريض ياخدو، ممكن بعدين يصير AML
+`,hl:''},
+
+{ar:'آلية المرض والباثولوجيا',en:'Pathogenesis & Pathology',
+body:`
+# ALL Pathogenesis (Very Important)
+IMG block
+- ^^Principal defect^^ = differentiation block || هيدي المشكلة الأساسية: الخلية وقفت عن النضج. يعني ما عم تكمّل لتصير خلية ناضجة
+- ^^Chromosomal aberrations^^ ⟶ dysregulate transcription factors || ليش وقفت؟ لأنو في تغيّرات بالكروموسومات. وهالتغيّرات بتخرّب عوامل (transcription factors) بتخلّي خلايا B و T تنضج
+- ^^Master regulators^^ ↓ ⟶ maturation arrest + ↑ self-renewal || فالنضج بيوقف، والخلية بتضل تعمل نسخ من حالها. يعني بتصير تشبه الخلية الأم (stem cell)
+- ^^Chromosomal changes^^ : ~90% ALL || حوالي 90 بالمية من حالات ALL فيها تغيّر بعدد الكروموسومات أو بشكلها
+- ^^Most common^^ : hyperploidy (>50 chromosomes) || الأشهر إنو العدد بيزيد لأكتر من 50 كروموسوم (hyperploidy)
+- ^^Also^^ : hypoploidy, balanced translocations || وفي حالات العدد بينقص (hypoploidy)، أو قطعة بتنتقل من كروموسوم لكروموسوم (translocation)
+- ^^Chromosome number^^ ⟶ correlates immunophenotype, prognosis || تغيّر العدد معناه المرضي مش واضح، يعني ما منعرف إذا هو السبب. بس مهم لأنو بيدلّ على نوع الخلية، وأحياناً على توقعات المرض (prognosis)
+# Genes (Very Important)
+T Type|Genes|الشرح
+T T-ALL|NOTCH1|NOTCH1 هو الجين المرتبط بـ T-ALL
+T B-ALL|PAX5, TCF3, ETV6, RUNX1|هالجينات مرتبطة بـ B-ALL. وكلها مرتبطة بتوقّف النضج
+# Pathology (Very Important)
+IMG failure
+- ^^Blasts^^ accumulate : marrow ⟶ suppress normal hemopoiesis || الـ blasts بتتجمّع بنخاع العظم. فما بيضل مكان للخلايا السليمة. وهيك بيتوقف تكوين الدم الطبيعي (hemopoiesis)
+- ^^Mechanism^^ : physical displacement + poorly understood factors || السبب الأول: الـ blasts بتاخد مكان الخلايا السليمة (displacement). وفي أسباب تانية لسا ما منفهمها منيح
+- ^^Result^^ : bone marrow failure = major presentation || فالنخاع ما بقى يشتغل منيح (bone marrow failure). وهيدا بيفسّر أغلب أعراض المريض
+- ^^Blasts^^ ⟶ blood ⟶ spleen, lymph nodes, other tissues || الـ blasts كمان بتطلع عالدم، وبتروح عالطحال (spleen) وعالغدد اللمفاوية (lymph nodes) وعأعضاء تانية
+`,hl:''},
+
+{ar:'الأعراض السريرية',en:'Clinical Features',
+body:`
+# Presentation (Very Important)
+- ^^Onset^^ : abrupt || الأعراض بتبلّش فجأة، مش شوي شوي
+- ^^Root cause^^ : marrow failure || أغلب الأعراض سببها إنو النخاع ما بقى يعمل خلايا دم سليمة
+IMG failure
+T Feature|Signs|الشرح
+T Anemia|Pallor, weakness, tiredness, SOB|الكريات الحمرا قليلة. فالجسم ما بيوصلو أكسجين كفاية، وبيصير شحوب وضعف وتعب وضيق نفس
+T Bleeding tendency|Spontaneous bruising, nasal bleeding, bleeding gums|الصفائح (platelets) قليلة. فالدم ما بيتجلّط منيح، وبيطلع كدمات ونزيف أنف ولثة
+T Infections|Repeated infections: fever, septicemia|الكريات البيضا السليمة قليلة. فالجسم ما بيدافع منيح، وبتصير عدوى متكررة وحرارة وتسمم دم (septicemia)
+T Bone pain|Marrow expansion, subperiosteum infiltration|النخاع بيتمدّد وبيزيد حجمو، وبيدخل تحت غشاء العظم (subperiosteum). فبيجي ألم وحساسية بالعظم
+T Thymic mass|ALL|كتلة بالغدة الزعترية (thymus). وهيدا بيجي بـ ALL
+T CNS|Meningeal spread|الخلايا بتوصل لأغشية الدماغ (meninges). وهيدا أكتر عند الأولاد من الكبار، وأكتر بـ ALL من AML
+T Organ infiltration|Lymphadenopathy, hepatosplenomegaly|الخلايا بتروح عالغدد والكبد والطحال. فبيكبرو وبيتضخّمو
+T Gum hypertrophy|Monocytic leukemia|اللثة بتتضخّم. وهيدا بنوع monocytic
+# Symptoms Map (Very Important)
+T Site|Symptoms|الشرح
+T Systemic|Weight loss, fever, frequent infections|أعراض عامة بكل الجسم: وزن بينقص، حرارة، وعدوى متكررة
+T Psychological|Fatigue, appetite loss|تعب وقلة شهية
+T Lungs|SOB|ضيق نفس (SOB)
+T Lymph nodes|Swelling|الغدد بتتورّم
+T Spleen / liver|Enlargement|الطحال والكبد بيكبرو
+T Muscular|Weakness|ضعف بالعضلات
+T Bones / joints|Pain, tenderness|ألم وحساسية بالعظام والمفاصل
+T Skin|Night sweats, easy bleeding / bruising, purplish patches|عرق بالليل، كدمات بسهولة، وبقع بنفسجية على الجلد
+`,hl:''},
+
+{ar:'التشخيص',en:'Diagnosis',
+body:`
+# Five Steps (Very Important)
+T Step|Test|الشرح
+T 1|CBC + peripheral smear|أول شي: فحص دم كامل (CBC) وشريحة دم تحت المجهر
+T 2|Bone marrow aspiration / biopsy|تاني شي: بيسحبو عينة من نخاع العظم
+T 3|Flow cytometry|تالت شي: بيعرفو نوع الخلية من العلامات اللي على سطحها
+T 4|Cytogenetics|رابع شي: بيفحصو الكروموسومات
+T 5|Molecular testing|خامس شي: فحوص جزيئية بتحدّد النوع (subtype) ومدى خطورة المرض
+# CBC & Blood Film (Very Important)
+- ^^Hb^^ ↓ : normochromic, normocytic anemia || فقر دم (anemia). والكريات الحمرا حجمها ولونها عادي، وهيدا معنى normochromic normocytic
+- ^^WBC^^ : ↑ leukocytosis / ↓ leukopenia || الكريات البيضا ممكن تكون كتير (leukocytosis) أو قليلة (leukopenia). يعني مش دايماً كتير
+- ^^Platelets^^ ↓ : thrombocytopenia || الصفائح قليلة (thrombocytopenia). عشان هيك في نزيف
+# Bone Marrow (Very Important)
+IMG marrow
+- ^^Marrow^^ : hypercellular || النخاع فيه خلايا كتير (hypercellular). يعني مليان
+- ^^Lymphoblasts^^ pack marrow ⟶ replace normal elements || هالخلايا هي lymphoblasts. بتملا النخاع وبتاخد مكان الخلايا الطبيعية
+# Flow Cytometry (Very Important)
+T Marker|Detail|الشرح
+T TdT|DNA polymerase : pre-B + pre-T lymphoblasts only, positive >95%|TdT إنزيم موجود بس بخلايا pre-B و pre-T غير الناضجة. عشان هيك إذا طلع إيجابي (بأكتر من 95 بالمية من الحالات) منعرف إنو ALL
+T B-ALL|CD19 (pan B-cell), PAX5, CD10|علامات B-ALL. CD19 علامة عامة لخلايا B
+T T-ALL|CD1, CD2, CD3, CD5, CD7|علامات T-ALL. الخلايا واقفة بمراحل مختلفة من نضج pre-T
+- ^^Flow plot^^ : TdT+, CD10+, CD19+ ⟶ ^^B-ALL^^ || بالرسم TdT و CD10 و CD19 إيجابيين. يعني هيدا B-ALL
+# Cytogenetics (Very Important)
+T Test|Detects|الشرح
+T Karyotyping|Large abnormalities: translocations, deletions, duplications, hyperdiploidy, hypodiploidy|بيشوف التغيّرات الكبيرة بالكروموسومات، متل انتقال قطعة أو حذفها أو زيادة أو نقص بالعدد
+T FISH|Specific translocations: t(9;22) BCR-ABL1, t(12;21) ETV6-RUNX1|بيدوّر على انتقالات محددة. وهو أحسّ من karyotyping، يعني بيكشف تغيّرات صغيرة جداً (submicroscopic)
+T PCR + qRT-PCR|Listed|الدكتور بس ذكرها بالقائمة
+T CMA / SNP|Listed|الدكتور بس ذكرها بالقائمة
+T NGS|Listed|الدكتور بس ذكرها بالقائمة
+`,hl:''},
+
+{ar:'تصنيف FAB والعلاج لـ ALL',en:'ALL: FAB & Treatment',
+body:`
+# FAB Classification (Very Important)
+T Type|Cells|Nucleus|Cytoplasm|الشرح
+T L1|Small, uniform|Round / oval, condensed chromatin|Scant|الأصغر والأبسط. وهو الأكتر عند الأولاد (children)
+T L2|Large, variable size|Irregular, prominent nucleoli|Moderate|خلايا أكبر وأشكالها مختلفة. وبيكتر عند الكبار (adults)
+T L3|Large, uniform|Round, prominent nucleoli|Deep basophilic, vacuoles|السيتوبلازم غامق وفيه فجوات. وهيدا نوع Burkitt
+- ^^L3^^ = Burkitt-type : Burkitt leukemia / lymphoma || L3 مرتبط بـ Burkitt leukemia / lymphoma
+# Treatment (Very Important)
+- ^^Pediatric ALL^^ : great success story || علاج ALL عند الأولاد من أنجح قصص علاج الأورام
+- ^^Aggressive chemotherapy^^ ⟶ ~95% complete remission || بالعلاج الكيماوي القوي، حوالي 95 بالمية من الأولاد بيوصلو لشفاء كامل مؤقت (complete remission)
+- ^^Cure^^ : 75–85% || و 75 لـ 85 بالمية بيتعالجو نهائياً
+# Favorable Prognostic Markers (Very Important)
+T Marker|Favorable|الشرح
+T Age|2–10 years|العمر من 2 لـ 10 سنين علامة منيحة
+T WBC|Low|الكريات البيضا قليلة علامة منيحة
+T Chromosome number|Hyperdiploidy|زيادة عدد الكروموسومات (hyperdiploidy) علامة منيحة
+T Trisomy|Chromosomes 4, 7, 10|نسخة زيادة من كروموسوم 4 و 7 و 10 علامة منيحة
+T Translocation|t(12;21)|t(12;21) علامة منيحة
+`,hl:''},
+
+{ar:'اللوكيميا النقوية الحادة AML',en:'AML',
+body:`
+# Definition (Very Important)
+- ^^AML^^ = clonal disorder : hematopoietic stem cells || AML اضطراب بالخلية الأم (stem cell). بيبلّش من خلية وحدة مريضة (clonal) وبتعمل نسخ من حالها
+- ^^Myeloid precursors^^ : uncontrolled proliferation || الخلايا النقوية الأولية (myeloid precursors) بتتكاثر كتير ومن غير ما توقف
+- ^^Differentiation^^ ↓ ⟶ immature myeloblasts : marrow + blood || وما بتنضج. فبتتجمّع خلايا غير ناضجة (myeloblasts) بالنخاع وبالدم
+- ^^Age^^ : old age, not children || بيصيب كبار السن أكتر. مش الأولاد متل ALL
+# Pathology (Very Important)
+- ^^Marrow^^ : hypercellular, myeloblasts >20% || النخاع فيه خلايا كتير. والـ myeloblasts فيه أكتر من 20 بالمية
+- ^^Peripheral blood^^ : circulating myeloblasts || بالدم كمان في myeloblasts عم تلفّ
+- ^^Auer rods^^ = cytoplasmic needle-like inclusions || Auer rods أجسام على شكل إبر رفيعة جوا الخلية
+- ^^Organ infiltration^^ : liver, spleen, gums, CNS (some) || الخلايا بتروح عالكبد والطحال واللثة. وأحياناً عالجهاز العصبي (CNS)
+# Pathogenesis (Very Important)
+- ^^Mutations^^ : stem / progenitor cells || بتصير طفرات بالخلية الأم أو الخلية الأولية
+- ^^Differentiation^^ disrupted ⟶ blasts accumulate || فالنضج بيتخرّب، وهيك الـ blasts بتتجمّع
+- ^^Oncogene activation^^ ⟶ ↑ proliferation + survival || جينات سرطانية (oncogene) بتنشط. فالخلايا بتتكاثر أكتر وبتعيش أطول
+- ^^Marrow failure^^ ⟶ anemia, infections, bleeding || بالآخر النخاع ما بقى يشتغل منيح. فبيصير فقر دم وعدوى ونزيف
+# FAB Classification (Very Important)
+T Type|Name|الشرح
+T M0|Minimally differentiated AML|أقل نضج. الخلايا بالكاد اتميّزت
+T M1|AML ✗ maturation|AML بلا نضج (maturation)
+T M2|AML + maturation|AML فيه نضج (maturation)
+T M3|Acute promyelocytic leukemia (APL)|النوع الشهير: APL
+T M4|Acute myelomonocytic leukemia|نقوي + monocytic
+T M5|Acute monocytic leukemia|نوع monocytic. وبيرتبط بتضخّم اللثة
+T M6|Acute erythroid leukemia|من خلايا الدم الحمرا الأولية (erythroid)
+T M7|Acute megakaryoblastic leukemia|من خلايا الصفائح الأولية (megakaryoblast)
+# Treatment (Very Important)
+T Step|Detail|الشرح
+T 1|Induction therapy|أول مرحلة علاج: induction
+T 2|Consolidation therapy|بعدها مرحلة التثبيت: consolidation
+T 3|Allogeneic stem cell transplantation|زرع خلايا أم (stem cells) من متبرع (donor)
+T 4|Supportive care : transfusion, antimicrobial, growth factors|رعاية داعمة: نقل دم، مضادات ميكروبات، وعوامل نمو
+`,hl:''},
+
+{ar:'أخطاء متوقعة من الطالب',en:'Expected Student Mistakes',
+body:`
+# Mix-ups (Very Important)
+T Mistake ✗|Correct ✔|الشرح
+T ALL = old age|ALL = children, AML = old age|كتير طلاب بيعكسو. ALL عند الأولاد (أصغر من 15). و AML عند كبار السن. ركّزي على هالفرق
+T AML common children|AML mainly older adults|الدكتور شدّد: AML بيصيب كبار السن مش الأولاد متل ALL
+T Myeloblasts >20% = ALL|Myeloblasts >20% = AML|نسبة 20 بالمية و Auer rods بتدلّ على AML، مش ALL
+T Auer rods = ALL|Auer rods = AML|Auer rods إبر جوا الخلية، وبتكون بـ AML. أما ALL فخلاياها lymphoblasts
+T TdT = AML marker|TdT = pre-B / pre-T lymphoblasts|TdT بيكون بس بالخلايا اللمفاوية غير الناضجة. يعني بيدلّ على ALL مش AML
+T CD19, CD10 = T-ALL|CD19, CD10, PAX5 = B-ALL|علامات B غير علامات T. T-ALL: CD1, 2, 3, 5, 7
+T T-ALL = most childhood ALL|~85% B-ALL|أغلب ALL عند الأولاد هو B-ALL. أما T-ALL فأقل، وبيجي عند المراهقين الذكور
+T Thymic mass = AML|Thymic mass = ALL|الكتلة بالغدة الزعترية (thymus) مرتبطة بـ ALL
+T Hyperploidy = bad|Hyperdiploidy = favorable|زيادة عدد الكروموسومات علامة منيحة للتوقعات، مش سيئة
+T Anemia hypochromic|Normochromic, normocytic|الكريات حجمها ولونها عادي
+T WBC always ↑|WBC ↑ / ↓|الكريات البيضا ممكن تكون كتير أو قليلة، مش دايماً كتير
+T Chromosome number = clear cause|Uncertain significance|ما منعرف إذا تغيّر العدد هو السبب. بس بيدلّ على النوع وعلى التوقعات
+T Karyotyping > FISH|FISH more sensitive|FISH أحسّ من karyotyping. بيكشف تغيّرات صغيرة جداً (submicroscopic)
+T CNS = adults, AML|CNS = children, ALL|أغشية الدماغ بتتأثر أكتر عند الأولاد وبـ ALL
+T Smoking ⟶ ALL|Smoking ⟶ AML|التدخين بيزيد خطر AML
+T L3 = children|L1 = children, L3 = Burkitt|L1 الأكتر عند الأولاد. L2 عند الكبار. L3 نوع Burkitt
+`,hl:''},
+
+{ar:'أهم أسئلة متوقعة من الدكتور',en:'Expected Doctor Questions',
+body:`
+# Definition & Etiology (Very Important)
+T Question|Answer|الشرح
+T Most common childhood cancer?|ALL|سؤال مباشر. أغلبهم أصغر من 15 سنة
+T ALL cells?|Immature B (pre-B) / T (pre-T) lymphoblasts|ALL من خلايا لمفاوية غير ناضجة
+T B-ALL percentage?|~85%|أغلب ALL هو B-ALL
+T T-ALL presentation?|Adolescent males, thymic lymphoma|T-ALL أقل. عند المراهقين الذكور
+T List 4 etiologic factors?|Genetic, viral, irradiation, chemical|اذكري كمان chlorambucil و benzene
+T Smoking ⟶?|↑ AML risk|التدخين مرتبط بـ AML
+# Pathogenesis & Clinical (Very Important)
+T Question|Answer|الشرح
+T Principal defect?|Differentiation block|الخلية ما بتكمّل نضجها
+T Chromosomal changes ALL?|~90%, hyperploidy >50 most common|الأشهر: العدد أكتر من 50
+T Cause marrow failure?|Blasts ⟶ displacement + poorly understood factors|الـ blasts بتاخد مكان الخلايا السليمة
+T ≥5 clinical features?|Anemia, bleeding, infections, bone pain, organ infiltration|وكمان thymic mass و CNS
+T Thymic mass?|ALL|كتلة بالغدة الزعترية
+T Gum hypertrophy?|Monocytic leukemia|اللثة بتتضخّم
+# Diagnosis (Very Important)
+T Question|Answer|الشرح
+T CBC findings?|Hb ↓ normochromic normocytic, WBC ↑ / ↓, platelets ↓|فقر دم، كريات بيضا كتير أو قليلة، وصفائح قليلة
+T Marrow findings?|Hypercellular, packed lymphoblasts|النخاع مليان lymphoblasts
+T TdT?|DNA polymerase, pre-B + pre-T only, >95%|إنزيم موجود بس بخلايا ALL غير الناضجة
+T B-ALL markers?|CD19, CD10, PAX5|علامات B
+T T-ALL markers?|CD1, CD2, CD3, CD5, CD7|علامات T
+T FISH examples?|t(9;22) BCR-ABL1, t(12;21) ETV6-RUNX1|انتقالات محددة
+# Classification & Treatment (Very Important)
+T Question|Answer|الشرح
+T FAB ALL?|L1, L2, L3 (Burkitt-type)|3 أنواع حسب الشكل تحت المجهر
+T Pediatric ALL outcome?|~95% remission, 75–85% cured|بالعلاج الكيماوي القوي
+T Favorable markers?|Age 2–10, low WBC, hyperdiploidy, trisomy 4, 7, 10, t(12;21)|5 علامات منيحة
+T AML definition?|Clonal disorder : hematopoietic stem cells, old age|خلية وحدة مريضة بتتكاثر
+T AML marrow?|Myeloblasts >20%, Auer rods|النسبة وأجسام الإبر
+T AML risk factors?|FLT3, NPM1, CEBPA, prior chemo / radiation, benzene, MDS, Down syndrome|5 أنواع من الأسباب
+T FAB AML?|M0–M7, M3 = APL|8 أنواع
+T AML treatment?|Induction ⟶ consolidation ⟶ allo-SCT + supportive care|بالترتيب
+`,hl:''},
+
+{ar:'للمراجعة السريعة',en:'Quick Recall',
+body:`
+# Final Lines (Very Important)
+- Children ⟶ ^^ALL^^ || عند الأولاد، ALL
+- Old age ⟶ ^^AML^^ || عند كبار السن، AML
+- Immature B / T cells ⟶ ^^ALL^^ || خلايا لمفاوية غير ناضجة
+- ~85% ⟶ ^^B-ALL^^ || أغلب ALL هو B-ALL
+- Thymic mass ⟶ ^^T-ALL^^ || كتلة بالغدة الزعترية
+- Differentiation block ⟶ ^^blasts pile up^^ || النضج بيوقف. فالـ blasts بتتجمّع
+- Hyperploidy >50 ⟶ ^^most common change^^ || الأشهر بـ ALL
+- Marrow failure ⟶ ^^anemia, bleeding, infections^^ || النخاع ما عاد يشتغل. فبيصير فقر دم ونزيف وعدوى
+- TdT+ >95% ⟶ ^^ALL^^ || علامة الخلايا اللمفاوية غير الناضجة
+- CD19, CD10, PAX5 ⟶ ^^B-ALL^^ || علامات B
+- CD1, 2, 3, 5, 7 ⟶ ^^T-ALL^^ || علامات T
+- t(9;22) ⟶ ^^BCR-ABL1^^ || بيطلع بـ FISH
+- t(12;21) ⟶ ^^ETV6-RUNX1^^, favorable || علامة منيحة
+- L1 ⟶ ^^children^^, L2 ⟶ ^^adults^^, L3 ⟶ ^^Burkitt^^ || أنواع FAB لـ ALL
+- Myeloblasts >20% + Auer rods ⟶ ^^AML^^ || علامات AML
+- FLT3, NPM1, CEBPA ⟶ ^^AML risk^^ || طفرات AML
+- M3 ⟶ ^^APL^^ || نوع شهير من FAB
+- Induction ⟶ consolidation ⟶ ^^allo-SCT^^ + supportive || علاج AML بالترتيب
+`,hl:''}
+];
+
+const STORY={
+"Overview & Types":`اللوكيميا الحادة (acute leukemia) سرطان بالدم، وبتبلّش فجأة.
+شو بيصير؟ في خلايا وقفت عن النضج، فبقيت غير ناضجة (blasts).
+بس ضلّت تتكاثر وتتجمّع بنخاع العظم (bone marrow) وبالدم.
+فما بيضل مكان للخلايا السليمة، يعني بيقلّو الكريات البيضا (WBC) والحمرا (RBC) والصفائح (platelets).
+طيب من وين بتجي هالخلايا؟ كل الدم بيبلّش من خلية أم (pluripotent stem cell).
+هالخلية بتنقسم لفرعين: فرع نقوي (myeloid) وفرع لمفاوي (lymphoid).
+كل فرع بيعمل أول شي blast، وبعدين بتنضج الخلية بالنخاع وبتطلع عالدم.
+إذا مرض الفرع اللمفاوي، بيصير ALL، وبيصيب الأولاد.
+وإذا مرض الفرع النقوي، بيصير AML، وبيصيب كبار السن.
+و ALL هو أكتر سرطان عند الأولاد، وأغلبهم أصغر من 15 سنة.
+حوالي 85 بالمية منو B-ALL.
+أما T-ALL فأقل، وبيجي عند المراهقين الذكور ككتلة بالغدة الزعترية.
+وعند الكبار ممكن يصير كمان، بس أقل.`,
+"Etiology":`أول شي أسباب ALL: تغيّر بالجينات، وفيروس (viral infection)، وإشعاع (irradiation)، ومواد كيماوية.
+من المواد الكيماوية benzene. والتدخين بيزيد خطر AML.
+وكمان في دوا كيماوي اسمو chlorambucil. إذا المريض أخدو، ممكن بعد سنين يصير عندو AML.
+وبعدين أسباب AML: طفرات بجينات FLT3 و NPM1 و CEBPA.
+أو علاج كيماوي أو إشعاع أخدو المريض قبل.
+أو تعرّض لـ benzene ومواد كيماوية.
+أو مرض دم كان موجود قبل، مثل MDS.
+أو سبب وراثي، مثل متلازمة داون (Down syndrome).`,
+"Pathogenesis & Pathology":`المشكلة الأساسية بـ ALL إنو الخلية وقفت عن النضج.
+ليش وقفت؟ لأنو في تغيّرات بالكروموسومات.
+وهالتغيّرات بتخرّب عوامل (transcription factors) بتخلّي خلايا B و T تنضج.
+فالنضج بيوقف، والخلية بتضل تعمل نسخ من حالها، يعني بتصير تشبه الخلية الأم (stem cell).
+حوالي 90 بالمية من حالات ALL فيها تغيّر بعدد الكروموسومات أو بشكلها.
+الأشهر إنو العدد بيزيد لأكتر من 50 (hyperploidy).
+وفي حالات العدد بينقص (hypoploidy)، أو قطعة بتنتقل من كروموسوم لكروموسوم (translocation).
+تغيّر العدد معناه المرضي مش واضح، يعني ما منعرف إذا هو السبب. بس بيدلّ على نوع الخلية، وأحياناً على توقعات المرض (prognosis).
+والجينات المرتبطة: NOTCH1 بـ T-ALL. و PAX5 و TCF3 و ETV6 و RUNX1 بـ B-ALL.
+هلق شو بيصير بالنخاع؟ الـ blasts بتتجمّع فيه.
+فبتاخد مكان الخلايا السليمة، وفي أسباب تانية لسا ما منفهمها منيح.
+فالنخاع ما بقى يشتغل منيح (bone marrow failure)، وهيدا بيفسّر أغلب أعراض المريض.
+والـ blasts كمان بتطلع عالدم، وبتروح عالطحال (spleen) وعالغدد اللمفاوية (lymph nodes) وعأعضاء تانية.`,
+"Clinical Features":`الأعراض بتبلّش فجأة، وسببها الأساسي إنو النخاع ما بقى يعمل خلايا دم سليمة.
+الكريات الحمرا قليلة، فالجسم ما بيوصلو أكسجين كفاية. فبيصير فقر دم (anemia): شحوب وضعف وتعب وضيق نفس.
+الصفائح قليلة، فالدم ما بيتجلّط منيح. فبيطلع كدمات ونزيف أنف ولثة.
+الكريات البيضا السليمة قليلة، فالجسم ما بيدافع منيح. فبتصير عدوى متكررة وحرارة وتسمم دم (septicemia).
+النخاع بيتمدّد وبيدخل تحت غشاء العظم (subperiosteum). فبيجي ألم وحساسية بالعظم.
+وبـ ALL ممكن تكون في كتلة بالغدة الزعترية (thymic mass).
+والخلايا بتوصل لأغشية الدماغ (meninges). وهيدا أكتر عند الأولاد من الكبار، وأكتر بـ ALL من AML.
+وبتروح عالأعضاء: الغدد والكبد والطحال بيكبرو (hepatosplenomegaly).
+وبنوع monocytic اللثة بتتضخّم (gum hypertrophy).
+وبالصورة كمان: وزن بينقص، حرارة، قلة شهية، عرق بالليل، وبقع بنفسجية على الجلد.`,
+"Diagnosis":`التشخيص بخمس خطوات.
+أول شي فحص دم كامل (CBC) وشريحة دم.
+فقر الدم الكريات فيه حجمها ولونها عادي (normochromic, normocytic).
+والكريات البيضا ممكن تكون كتير أو قليلة. والصفائح قليلة.
+تاني شي بيسحبو عينة من النخاع.
+النخاع فيه خلايا كتير (hypercellular)، ومليان lymphoblasts اللي أخدت مكان الخلايا الطبيعية.
+تالت شي flow cytometry، وبيعرف نوع الخلية من علاماتها.
+TdT إنزيم موجود بس بخلايا pre-B و pre-T غير الناضجة. فإذا طلع إيجابي (بأكتر من 95 بالمية من الحالات) منعرف إنو ALL.
+B-ALL علاماتو CD19 و CD10 و PAX5.
+و T-ALL علاماتو CD1 و CD2 و CD3 و CD5 و CD7.
+رابع شي بيفحصو الكروموسومات (cytogenetics).
+karyotyping بيشوف التغيّرات الكبيرة.
+و FISH بيدوّر على انتقالات محددة، مثل t(9;22) و t(12;21). وهو أحسّ من karyotyping، يعني بيكشف تغيّرات صغيرة جداً.
+وفي كمان PCR و CMA و NGS.
+خامس شي فحوص جزيئية (molecular testing) بتحدّد النوع ومدى خطورة المرض.`,
+"ALL: FAB & Treatment":`تحت المجهر، ALL تلات أنواع (FAB).
+L1 خلاياه صغيرة ومتشابهة، نواتها دايرية، والسيتوبلازم قليل. وهيدا الأكتر عند الأولاد.
+L2 خلاياه أكبر وأشكالها مختلفة، ونواتها مش منتظمة وفيها nucleoli واضحة. وبيكتر عند الكبار.
+L3 خلاياه كبيرة ومتشابهة، والسيتوبلازم غامق وفيه فجوات (vacuoles). وهيدا نوع Burkitt.
+بالنسبة للعلاج، ALL عند الأولاد من أنجح قصص علاج الأورام.
+بالعلاج الكيماوي القوي حوالي 95 بالمية بيوصلو لشفاء كامل مؤقت (complete remission).
+و 75 لـ 85 بالمية بيتعالجو نهائياً.
+وفي علامات منيحة للتوقعات: عمر من 2 لـ 10 سنين، وكريات بيضا قليلة، و hyperdiploidy، ونسخة زيادة من كروموسوم 4 و 7 و 10، و t(12;21).`,
+"AML":`AML اضطراب بالخلية الأم (stem cell)، وبيبلّش من خلية وحدة مريضة (clonal) وبتعمل نسخ من حالها.
+الخلايا النقوية الأولية (myeloid precursors) بتتكاثر كتير ومن غير ما توقف.
+وما بتنضج، فبتتجمّع خلايا غير ناضجة (myeloblasts) بالنخاع وبالدم.
+وبيصيب كبار السن أكتر، مش الأولاد متل ALL.
+ليش بيصير؟ لأنو في طفرات بالخلية الأم، فالنضج بيتخرّب والـ blasts بتتجمّع.
+وجينات سرطانية (oncogene) بتنشط، فالخلايا بتتكاثر أكتر وبتعيش أطول.
+وبالآخر النخاع ما بقى يشتغل منيح، فبيصير فقر دم وعدوى ونزيف.
+بالنخاع خلايا كتير (hypercellular)، والـ myeloblasts فيه أكتر من 20 بالمية.
+وبالدم كمان في myeloblasts عم تلفّ.
+وفي Auer rods، وهني أجسام على شكل إبر رفيعة جوا الخلية.
+والخلايا بتروح عالكبد والطحال واللثة، وأحياناً عالجهاز العصبي (CNS).
+التصنيف FAB من M0 لـ M7، و M3 هو APL.
+وبالنسبة للعلاج: أول شي induction، وبعدين consolidation، وبعدين زرع خلايا أم من متبرع (allogeneic stem cell transplantation).
+وكمان رعاية داعمة: نقل دم، ومضادات ميكروبات، وعوامل نمو (growth factors).`
+};
+CHAPS.forEach(c=>{c.st=STORY[c.en]||''});
+const TRAP={
+"Overview & Types":"ALL بيصيب الأولاد. و AML بيصيب كبار السن. كتير طلاب بيعكسو، فانتبهي.",
+"Etiology":"التدخين ودوا chlorambucil بيزيدو خطر AML. مش ALL.",
+"Pathogenesis & Pathology":"تغيّر عدد الكروموسومات معناه المرضي مش واضح. بس بيدلّ على نوع الخلية وعلى توقعات المرض.",
+"Clinical Features":"أغشية الدماغ (CNS) بتتأثر أكتر عند الأولاد وبـ ALL. مش عند الكبار ولا بـ AML. وتضخّم اللثة بنوع monocytic.",
+"Diagnosis":"FISH بيكشف تغيّرات أصغر من karyotyping. وفقر الدم الكريات فيه حجمها ولونها عادي (normochromic normocytic)، مش hypochromic.",
+"ALL: FAB & Treatment":"L1 الأكتر عند الأولاد. L2 عند الكبار. L3 هو Burkitt. وزيادة عدد الكروموسومات (hyperdiploidy) علامة منيحة، مش سيئة.",
+"AML":"Auer rods وأكتر من 20 بالمية myeloblasts بيدلّو على AML. مش ALL."
+};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||''});
+const FLASH=[
+["ALL age","children"],["AML age","old age"],["ALL cells","immature B (pre-B) / T (pre-T) lymphoblasts"],
+["B-ALL percentage","~85%"],["T-ALL presentation","adolescent males, thymic lymphoma"],
+["Principal pathogenic defect","differentiation block"],["Chromosomal changes ALL","~90%"],
+["Most common chromosomal change","hyperploidy >50"],["Marrow failure ⟶","anemia, bleeding, infections"],
+["Thymic mass","ALL"],["Gum hypertrophy","monocytic leukemia"],["CNS spread","children > adults, ALL > AML"],
+["Anemia type","normochromic, normocytic"],["TdT","pre-B / pre-T only, >95%"],
+["B-ALL markers","CD19, CD10, PAX5"],["T-ALL markers","CD1, CD2, CD3, CD5, CD7"],
+["FISH examples","t(9;22) BCR-ABL1, t(12;21) ETV6-RUNX1"],["L1","small, uniform, children"],
+["L2","large, variable, adults"],["L3","Burkitt-type, vacuoles"],
+["Pediatric ALL outcome","~95% remission, 75–85% cured"],["Favorable markers","age 2–10, low WBC, hyperdiploidy, trisomy 4, 7, 10, t(12;21)"],
+["AML marrow","myeloblasts >20%, Auer rods"],["AML risk","FLT3, NPM1, CEBPA, MDS, Down syndrome"],
+["AML treatment","induction ⟶ consolidation ⟶ allo-SCT + supportive"]
+];
+const QZ=[
+["Which acute leukemia is the most common cancer of children?","ALL","AML","Chronic lymphocytic leukemia","Burkitt lymphoma only"],
+["Acute lymphoblastic leukemia is composed of which cells?","Immature B (pre-B) or T (pre-T) lymphoblasts","Immature myeloblasts","Mature lymphocytes","Immature megakaryocytes"],
+["About what percentage of ALL is B-ALL?","85%","50%","15%","99%"],
+["T-ALL typically presents in whom?","Adolescent males as thymic lymphoma","Elderly females","Infants only","Adult females with anemia only"],
+["Which leukemia mainly affects older adults?","AML","ALL","B-ALL","T-ALL"],
+["What is the principal pathogenic defect in acute leukemia?","A block in differentiation","Excess maturation","Absent stem cells","Failure of apoptosis only in mature cells"],
+["Approximately what percentage of ALLs have numerical or structural chromosomal changes?","90%","10%","50%","99%"],
+["What is the most common chromosomal change in ALL?","Hyperploidy (>50 chromosomes)","Hypoploidy","Isolated deletion of 13","Normal karyotype"],
+["Why are chromosome number changes still useful in ALL?","They correlate with immunophenotype and sometimes prognosis","They are clearly the direct cause","They define FAB type L3","They replace flow cytometry"],
+["How do mutations in master regulatory factors produce leukemia?","Maturation arrest plus increased self-renewal","Premature maturation","Reduced self-renewal","Increased apoptosis"],
+["Which chemotherapy drug predisposes to later AML?","Chlorambucil","Imatinib","Rituximab","Tamoxifen"],
+["Smoking increases the risk of which leukemia?","AML","ALL","T-ALL","None"],
+["Which gene is linked to T-ALL?","NOTCH1","PAX5","TCF3","RUNX1"],
+["How do blasts suppress normal hemopoiesis?","Physical displacement plus poorly understood mechanisms","Only by secreting antibodies","Only by destroying the spleen","By blocking bone growth"],
+["What is the major clinical presentation of acute leukemia caused by?","Bone marrow failure","Thymus enlargement","Meningeal spread only","Liver failure"],
+["A child has abrupt pallor, bruising and recurrent fever. Which mechanism explains all three?","Bone marrow failure","Isolated iron deficiency","Isolated vitamin K deficiency","Viral hepatitis"],
+["Why does the patient bleed spontaneously?","Low platelets from marrow failure","High hemoglobin","Excess neutrophils","Raised clotting factors"],
+["Bone pain in acute leukemia results from what?","Marrow expansion and subperiosteal infiltration","Muscle spasm","Joint infection only","Gout"],
+["A thymic mass suggests which leukemia?","ALL","AML","M3","Chronic leukemia"],
+["CNS involvement through meningeal spread is more common in which group?","Children and ALL","Adults and AML","Adults and ALL","Children and AML"],
+["Gum hypertrophy is described in which leukemia?","Monocytic leukemia","ALL L1","T-ALL","Hyperacute type"],
+["What is the typical anemia in acute leukemia?","Normochromic, normocytic","Hypochromic, microcytic","Macrocytic only","Hemolytic"],
+["Which description of the white cell count fits acute leukemia?","Leukocytosis or leukopenia","Always leukocytosis","Always leukopenia","Always normal"],
+["What does the bone marrow show?","Hypercellular, packed with lymphoblasts replacing normal elements","Hypocellular fatty marrow","Normal cellularity","Fibrosis only"],
+["What is TdT?","A DNA polymerase expressed only in pre-B and pre-T lymphoblasts","A surface antibody","A T-cell receptor","A myeloid enzyme"],
+["TdT is positive in what proportion of ALL?","More than 95%","About 5%","About 50%","Never"],
+["Which panel marks B-ALL?","CD19, CD10, PAX5","CD1, CD2, CD3","CD5, CD7 only","FLT3, NPM1"],
+["Which panel marks T-ALL?","CD1, CD2, CD3, CD5, CD7","CD19, CD10, PAX5","TdT negative","Auer rods"],
+["Blasts are TdT+, CD10+ and CD19+. What is the diagnosis?","B-ALL","T-ALL","AML M3","Chronic leukemia"],
+["An adolescent male has a thymic mass and blasts positive for CD3 and CD7. What is the diagnosis?","T-ALL","B-ALL","M3","M6"],
+["Which test detects large chromosomal abnormalities such as translocations and deletions?","Conventional karyotyping","FISH","Flow cytometry","CBC"],
+["Why is FISH useful beyond karyotyping?","More sensitive for submicroscopic changes","Counts platelets","Detects TdT","Replaces bone marrow biopsy"],
+["Which translocation produces BCR-ABL1?","t(9;22)","t(12;21)","t(8;14)","t(15;17)"],
+["Which translocation produces ETV6-RUNX1?","t(12;21)","t(9;22)","t(15;17)","t(8;21)"],
+["Which FAB type has small uniform cells and scant cytoplasm?","L1","L2","L3","M1"],
+["Which FAB type has larger variable cells with irregular nuclei and prominent nucleoli?","L2","L1","L3","M0"],
+["Deeply basophilic vacuolated cytoplasm identifies which FAB type?","L3","L1","L2","M5"],
+["What proportion of children with ALL reach complete remission with aggressive chemotherapy?","About 95%","About 25%","About 50%","About 5%"],
+["Which age is a favorable prognostic marker?","2–10 years","Under 1 year","Over 60 years","Adolescents only"],
+["Which finding is a favorable prognostic marker?","Hyperdiploidy","Hypodiploidy","t(9;22)","High white cell count"],
+["Which trisomies are favorable?","Chromosomes 4, 7 and 10","Chromosomes 1, 2 and 3","Chromosomes 13, 18 and 21","Chromosome 8 only"],
+["Which translocation is favorable?","t(12;21)","t(9;22)","t(15;17)","t(8;14)"],
+["How is AML best described?","Clonal disorder of hematopoietic stem cells","Reactive proliferation of mature cells","Inherited immune disorder","Viral infection"],
+["Which mutations are risk factors for AML?","FLT3, NPM1, CEBPA","NOTCH1, PAX5","BCR-ABL1 only","TdT, CD19"],
+["Which inherited condition predisposes to AML?","Down syndrome","Hemophilia","Sickle cell trait","Thalassemia"],
+["Which preceding hematologic disorder predisposes to AML?","Myelodysplastic syndrome","Iron deficiency","Hemophilia A","Polycythemia of altitude"],
+["What marrow blast percentage is described in AML?","Myeloblasts more than 20%","Under 5%","Exactly 10%","Lymphoblasts 50%"],
+["What are Auer rods?","Needle-like cytoplasmic inclusions","Nuclear vacuoles","Extracellular crystals","Platelet clumps"],
+["Which FAB type is acute promyelocytic leukemia?","M3","M1","M5","M7"],
+["What is the correct sequence of AML treatment?","Induction, consolidation, allogeneic stem cell transplantation, supportive care","Consolidation, induction, supportive care","Surgery then radiation only","Antibiotics only"]
+];
+const EXP=[
+"ALL is the most common cancer of children, mostly under 15 years.",
+"ALL is a neoplasm of immature B (pre-B) or T (pre-T) cells called lymphoblasts.",
+"About 85% of ALL are B-ALL, typically childhood.",
+"T-ALL is less common and presents in adolescent males as thymic lymphoma.",
+"AML mainly affects older adults, not children as in ALL.",
+"The principal pathogenic defect is a block in differentiation.",
+"About 90% of ALLs have numerical or structural chromosomal changes.",
+"Hyperploidy, more than 50 chromosomes, is the most common change.",
+"Their pathogenic significance is uncertain, but they correlate with immunophenotype and sometimes prognosis.",
+"Disturbed master regulators cause maturation arrest and increased self-renewal, a stem cell-like phenotype.",
+"Chemotherapy such as chlorambucil predisposes to later AML.",
+"Smoking increases AML risk.",
+"NOTCH1 is linked to T-ALL.",
+"Blasts suppress normal hemopoiesis by physical displacement and poorly understood mechanisms.",
+"Marrow failure accounts for the major clinical presentation.",
+"Marrow failure explains anemia (pallor), bleeding (bruising) and infections (fever).",
+"Low platelets cause spontaneous bleeding as part of marrow failure.",
+"Bone pain comes from marrow expansion and infiltration of the subperiosteum.",
+"A thymic mass occurs in ALL.",
+"Meningeal spread is more common in children than adults and in ALL than AML.",
+"Gum hypertrophy occurs in monocytic leukemia.",
+"The anemia is normochromic and normocytic.",
+"The white count can be high (leukocytosis) or low (leukopenia).",
+"The marrow is hypercellular and packed with lymphoblasts that replace normal elements.",
+"TdT is a specialized DNA polymerase expressed only in pre-B and pre-T lymphoblasts.",
+"TdT is positive in more than 95% of cases.",
+"B-ALL expresses CD19, PAX5 and CD10.",
+"T-ALL is positive for CD1, CD2, CD3, CD5 and CD7.",
+"TdT, CD10 and CD19 positivity indicates B-ALL.",
+"Thymic mass in an adolescent male with CD3 and CD7 positivity indicates T-ALL.",
+"Conventional karyotyping detects large abnormalities such as translocations, deletions, duplications, hyperdiploidy and hypodiploidy.",
+"FISH is more sensitive than karyotyping for submicroscopic changes and identifies specific translocations.",
+"t(9;22) gives BCR-ABL1.",
+"t(12;21) gives ETV6-RUNX1.",
+"L1 has small uniform cells, condensed chromatin and scant cytoplasm.",
+"L2 has larger variable cells, irregular nuclei, prominent nucleoli and moderate cytoplasm.",
+"L3 is Burkitt-type with deep basophilic vacuolated cytoplasm.",
+"About 95% of children obtain complete remission and 75–85% are cured.",
+"Age between 2 and 10 years is favorable.",
+"Hyperdiploidy is a favorable marker.",
+"Trisomy of chromosomes 4, 7 and 10 is favorable.",
+"The presence of t(12;21) is favorable.",
+"AML is a clonal disorder of hematopoietic stem cells.",
+"FLT3, NPM1 and CEBPA mutations are AML risk factors.",
+"Down syndrome is an inherited predisposition to AML.",
+"Myelodysplastic syndrome is a hematologic disorder predisposing to AML.",
+"AML shows hypercellular marrow with myeloblasts more than 20%.",
+"Auer rods are cytoplasmic needle-like inclusions in AML.",
+"M3 is acute promyelocytic leukemia (APL).",
+"AML treatment is induction, consolidation, allogeneic stem cell transplantation and supportive care."
+];
+
+function storyHTML(s){return esc(s).split('\n').map(l=>'<div class="sl">'+l.replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')+'</div>').join('')}
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([؀-ۿ]+(?:[  ]+[؀-ۿ]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function fixPre(t){return t.replace(/(^|[\s،.:(])([وبلفك])(?=[A-Za-z0-9])/g,'$1$2 ')}
+function arHTML(t){return esc(fixPre(t)).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0,arCol=false,ncols=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('IMG ')){closeUl();closeTb();out+='<div class="fig">'+IMGS[l.slice(4).trim()]+'</div>';}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();let cells=l.slice(2).split('|');
+      if(!tb){arCol=/[؀-ۿ]/.test(cells[cells.length-1]);ncols=arCol?cells.length-1:cells.length;
+        const hc=arCol?cells.slice(0,-1):cells;
+        out+='<div class="tw"><table><thead><tr>'+hc.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else{const ex=arCol?cells[cells.length-1]:'';const ec=arCol?cells.slice(0,-1):cells;
+        const cs=ec.map((c,i)=>'<td>'+cellHTML(c)+'</td>').join('');
+        out+='<tr>'+cs+'</tr>';
+        if(arCol&&ex) out+='<tr class="exr"><td colspan="'+ec.length+'" class="arc"><b>الشرح:</b> '+arHTML(ex)+'</td></tr>';}}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+arHTML(parts[1].replace(/(\^\^|~~|\+\+|\*\*)/g,''))+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex)+'</div>');
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>

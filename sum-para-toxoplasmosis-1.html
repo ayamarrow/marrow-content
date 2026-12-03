@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toxoplasmosis | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+/* title bar */
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+/* nav */
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+/* chapters */
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.hl span{display:block;font-size:12px;color:#4f7f6a;direction:rtl;text-align:right;margin-bottom:2px}
+/* flash */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+/* quiz */
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+
+/* v4: top-student style */
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.rd{color:var(--red);font-weight:800}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.box ul.l li{padding-inline-start:14px}
+.bt{font-weight:800;color:#b3702e;margin-bottom:2px;text-align:start}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+
+/* v5: English left | Lebanese right */
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+.tw{direction:ltr}.tw table{font-size:12.5px;min-width:560px}.tw td,.tw th{padding:6px 7px}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+.tw tr.dr td{border-bottom:none;font-weight:600}.tw .ex{direction:rtl;text-align:right;font-size:12.5px;line-height:1.7;color:#4a4a4a;margin-top:5px;padding-top:4px;border-top:1px dashed #e3d9c6;font-weight:500}.tw tr.exr td.arc{border-top:none;background:#fbf8f2;padding:4px 10px 9px;color:#4a4a4a}.tw td.arc{display:none;direction:rtl;text-align:right;font-size:13.5px;line-height:1.85;min-width:210px;font-weight:500}.tw th.arh{direction:rtl;text-align:right}.tw table{min-width:0;width:100%;font-size:11.5px}.tw td,.tw th{word-break:normal;overflow-wrap:normal;padding:5px 5px}.tw td:first-child{min-width:62px}
+.tw td.arc{display:table-cell!important;direction:rtl;text-align:right;font-size:14px;line-height:1.9;color:#333;background:#f7fbfb;border-top:none;padding:7px 10px 10px}.tw td.arc b{color:#0f6b73}.tw tr.exr td.arc bdi{font-weight:700;color:#0f6b73}.tw td:first-child{color:#0f6b73;font-weight:700}.tw td:nth-child(2){font-weight:600}
+.st .sl{margin:0 0 6px;padding-inline-start:8px;border-inline-start:3px solid #ecd9bd}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Toxoplasmosis</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Toxoplasmosis</h1>
+  <p>Medical Parasitology · Dr. Abdul Rahman Dahham · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const CHAPS=[
+{ar:'التعريف والأساسيات',en:'Toxoplasma Basics',
+body:`
+# Toxoplasma gondii (Very Important)
+- ^^Toxoplasma gondii^^ = ^^obligate intracellular^^ protozoan || طفيلي أوالي لازم يعيش جوّا خلية حيّة
+- Order ^^Coccidia^^, phylum ^^Apicomplexa^^ || تصنيفو، بس للتعريف
+- ^^Felids (cats)^^ = definitive host || القطط هي المضيف النهائي، وفيها بيصير التكاثر الجنسي
+- All non-feline hosts = ^^intermediate hosts^^ || أي حيوان أو إنسان مش قطّة هو مضيف وسيط
+- Infects ^^1/3 world population^^ || حوالي ثلث سكان الدنيا تعرّضوا إلو
+- Infection more common in ^^warm climates^^, lower altitude || أكتر بالمناطق الدافية والمنخفضة
+- ^^Raw/undercooked meat^^ ⟶ high prevalence Europe || أكل اللحم النيّ بيزيد الإصابة
+`,hl:''},
+
+{ar:'الانتشار',en:'Epidemiology',
+body:`
+# Epidemiology (Very Important)
+- Infects ^^more than 1 billion^^ people worldwide || أكتر من مليار إنسان بالدنيا
+- ^^One of the most common^^ human infections || من أكتر الإصابات انتشاراً
+- ^^Middle East (Iraq)^^ especially affected || الشرق الأوسط والعراق من المناطق الأكتر إصابة
+- High prevalence in ^^some European countries^^ ⟶ raw or undercooked meat || أوروبا: السبب أكل اللحم النيّ
+- High prevalence in ^^Central America^^ ⟶ ^^stray cats^^ || أمريكا الوسطى: القطط الضالة بتخلّي الأوكسيست يعيش
+- ^^Warm climates^^, ^^lower altitudes^^ = more infection || الدافي والمنخفض أكتر إصابة من البارد والجبل
+`,hl:''},
+
+{ar:'أشكال الطفيلي الثلاثة',en:'Three Infective Forms',
+body:`
+# Infective Forms (Very Important)
+T Form|Type|Stage|الشرح
+T ^^Tachyzoite^^|Fast-multiplying ⟶ acute disease|Asexual|الشكل السريع، بيتكاثر بسرعة بأي خلية، وهو اللي بيسبب المرض الحاد
+T ^^Bradyzoite^^|Slow-multiplying ⟶ no inflammation, lifelong|Asexual|بيتكاثر ببطء جوّا الكيس، وبيضل بالجسم مدى الحياة من غير ما يسبب التهاب
+T ^^Tissue cyst^^|Holds bradyzoites ⟶ muscle + brain|Asexual|الكيس اللي فيه Bradyzoite، بيكون بالعضلات والدماغ
+T ^^Oocyst^^|Shed in cat faeces ⟶ infective after sporulation|Sexual|بيضة القط، بتطلع من البراز وبتصير معدية بعد ما تنضج
+# Tachyzoite vs Bradyzoite (Very Important)
+T Feature|Tachyzoite|Bradyzoite|الشرح
+T Multiplication|Fast|Slow|Tachyzoite بيتكاثر بسرعة، وBradyzoite ببطء داخل الكيس
+T Nucleus|Central|Posterior end|نواة Tachyzoite بالوسط، ونواة Bradyzoite بالطرف الخلفي
+T Disease|Acute|No inflammation|Tachyzoite بيسبب المرض الحاد، وBradyzoite ما بيعمل التهاب
+T Cyst|Does not form|Forms tissue cyst|Tachyzoite ما بيعمل كيس، وBradyzoite هو اللي بيعمل الكيس
+# Tissue cyst (Very Important)
+- Young cyst = ^^2 bradyzoites^^ (~5 μm) ⟶ old cyst = ^^hundreds^^ || الكيس الصغير فيه اتنين بس، والقديم فيه مئات
+- Cyst in ^^muscle^^ + ^^brain^^ || الكيس بيكون بالعضلات والدماغ
+# Oocyst (Very Important)
+- Fresh oocyst = ^^NOT infective^^ || البيضة الجديدة لسا ما بتعدي، لازم تنضج أول
+- Sporulation: sporoblast ⟶ ^^2 sporocysts^^ ⟶ ^^4 sporozoites^^ || البيضة بتنقسم لحالها بالتراب، وهيدا اللي بيخليها معدية
+- Tachyzoite invades ^^any nucleated cell^^, divides by ^^endodyogeny^^ (internal budding) || التاشيزويت بيدخل أي خلية فيها نواة وبيتكاثر بالتبرعم الداخلي
+- Tachyzoite spreads by ^^bloodstream^^ ⟶ tissue damage + inflammation || بينتشر بالدم وبيسبب تلف وتهيّج
+- Oocyst size ^^10-12 μm^^, survives ^^~1 year^^ in soil || حجمها ١٠ لـ ١٢ ميكرون، وبتضل معدية بالتراب لحدود سنة
+`,hl:''},
+
+{ar:'دورة الحياة',en:'Life Cycle',
+body:`
+# Two Stages (Very Important)
+T Stage|Where|Type|الشرح
+T Asexual|Intermediate host (human, birds)|Tachyzoite ⟶ bradyzoite|بيصير بالإنسان والطير، فيه تكاثر سريع وبعدين تحوّل لكيس
+T Sexual|Definitive host (cat intestine)|Gametogony ⟶ oocyst|بيصير بس بأمعاء القط، وهون بتتكوّن البيضة
+# Full Chain (Very Important)
+- Cat eats ^^tissue cyst^^ or ^^oocyst^^ ⟶ invades ^^intestinal epithelium^^ ⟶ ^^oocyst^^ shed ⟶ sporulates in soil/water ⟶ eaten by intermediate host || القط بياكل الكيس أو البيض، بيتكاثر بأمعاءو، بيطلع البيض، البيض بينضج بالتراب، وبياكلو الإنسان أو الحيوان
+- Tachyzoites ⟶ ^^blood stream^^ ⟶ ^^acute disease (parasitemia)^^ || Tachyzoite بيدخل الدم وبيعمل المرض الحاد
+- Immune response ⟶ ^^cyst formation^^ ⟶ ^^chronic^^ infection || المناعة بتحوّل Tachyzoite لكيس، وهيك بيصير مزمن
+- Immunocompromised ⟶ cyst releases bradyzoites ⟶ ^^encephalitis^^ || إذا المناعة ضعيفة، الكيس بيفتح وبيسبب التهاب الدماغ
+- Cat sheds ^^millions^^ oocysts ⟶ ^^3-18 days^^ || القط بيطلع ملايين البيض لفترة
+`,hl:''},
+
+{ar:'طرق الانتقال',en:'Transmission',
+body:`
+# Routes (Very Important)
+T Route|Source|Key point|الشرح
+T Congenital|Mother's blood, placenta|Severe lifelong disability|من الأم للجنين عبر المشيمة، وبيسبب إعاقة دائمة
+T Oocyst ingestion|Cat faeces, soil, litter box|Acquired route|بلعتي بيض من براز القط أو التراب أو صندوق الرملة
+T Tissue cyst|Undercooked meat or organs|Acquired route|أكلتي لحم أو أعضاء مش مطبوخة كويس، فيها كيس
+T Transfusion|Blood or blood products|Acquired route|نقل دم أو منتجاتو من شخص مصاب
+T Transplant|Kidney transplant|Acquired route|زرع كلية من مريض مصاب
+# Key (Very Important)
+- ^^Congenital^^ = ^^transplacental^^ ⟶ lifelong disability || الإصابة من الأم بتسبب إعاقة دائمة
+- ^^Acquired^^ = oocyst, tissue cyst, transfusion, transplant || كل الطرق التانية بعد الولادة
+`,hl:''},
+
+{ar:'الأعراض والمضاعفات',en:'Clinical Disease',
+body:`
+# Overview (Very Important)
+- Most human infections = ^^asymptomatic^^ || أغلب الناس ما بتحس بشي
+- Can be severe or ^^fatal^^ || ممكن يصير خطير أو يقتل
+T Group|Clinical picture|Key feature|الشرح
+T Congenital|Eye and brain defects, miscarriage|Lifelong disability|الجنين بيتأثر بالعين والدماغ، وممكن ينزل الحمل
+T Immunocompetent adult|Flu-like symptoms|Lymphadenopathy|المناعة قوية، بيعطي أعراض شبه الإنفلونزا وعقد ليمفاوية متضخمة
+T Immunocompromised|Headache, seizures, hemiparesis, ataxia|Generalized parasitemia|المناعة ضعيفة، الطفيلي بينتشر بكل الجسم وبيأثر على الدماغ
+T Eye|Retinochoroiditis|Congenital or reactivation|التهاب بالشبكية والمشيمية، ممكن يصير من الولادة أو لما يتنشّط كيس قديم
+# Congenital (Very Important)
+- Rate: ^^1-5 per 1000^^ pregnancies || كم حالة من كل ألف حمل
+- ^^5-10%^^ miscarriage, ^^8-10%^^ serious brain and eye damage, ^^10-13%^^ visual handicap || نسب الضرر بالجنين
+- Defects: ocular toxo, ^^hydrocephalus^^, ^^intracranial calcifications^^, mental retardation || شو بيصير بالجنين
+- Mother infected in pregnancy ⟶ tachyzoites in placenta ⟶ fetus || الأم بتعدي الطفيلي للجنين عبر المشيمة
+`,hl:''},
+
+{ar:'التشخيص',en:'Diagnosis',
+body:`
+# Methods (Very Important)
+T Method|Detects|Key point|الشرح
+T Direct demonstration|Organism in blood, fluid, tissue|Direct proof|شوفي الطفيلي نفسو بالدم أو السوائل أو النسيج
+T ELISA|T. gondii antigen|Blood or body fluids|بتدوّري على مادة الطفيلي بالدم
+T Sabin-Feldman dye test|IgG antibody|Standard reference test|أدق اختبار مرجعي، والعيار العالي معناه مرض حاد
+T Fluorescent antibody|IgM|First week|IgM بيطلع أول أسبوع، وبعدين بيقل
+T PCR|DNA|CSF, amniotic fluid, blood|بيبحث عن الـ DNA بالسوائل
+T Skin test|Delayed hypersensitivity|Antigen test|تفاعل جلدي متأخر مع مستضدات الطفيلي
+T Animal inoculation|Infected tissue|Experimental animals|حقن النسيج المشتبه بحيوانات تجارب
+T Culture|Infected tissue|Tissue culture|زرع النسيج المشتبه بمزرعة خلايا
+# Key (Very Important)
+- ^^IgM^^ = early ⟶ ^^IgG titre^^ = acute if high || IgM للبداية، والعيار العالي للـ IgG بيدل على مرض حاد
+`,hl:''},
+
+{ar:'العلاج والوقاية',en:'Treatment & Prevention',
+body:`
+# Treatment (Very Important)
+- ^^Clindamycin^^ + ^^spiramycin^^ = choice || الأدوية الأساسية
+- ^^Pyrimethamine^^, ^^trimethoprim^^, ^^sulfamethazine / sulfamerazine^^ || أدوية تانية
+- ^^Folic acid^^ ⟶ prevents ^^anaemia^^, ^^agranulocytosis^^, ^^thrombocytopenia^^ || الفولك أسيد بيحمي من نقص الدم مع الأدوية المركّبة
+# Prevention (Very Important)
+- Avoid raw or undercooked meat || ما تاكلي لحم نيّ
+- Freezing also reduces infection || التجميد بيقلل الخطر
+- Wash hands after raw meat, litter, soil || غسل إيدين بعد أي شي من هيدول
+- Peel or wash fruits and vegetables || قشّري أو اغسلي الخضار والفواكه
+- Pregnant or immunocompromised ⟶ ^^avoid cats / litter change^^ ⟶ gloves || الحامل والمريض مناعتو ضعيفة يبعدو عن القطط وتنظيف الرملة
+- Best way in cats = ^^no raw meat feeding^^ || ما تعطي القط لحم نيّ
+`,hl:''},
+
+];
+const STORY={"Toxoplasma Basics": "الطفيلي اسمو Toxoplasma gondii، وهو أوالي (protozoa) لازم يعيش جوّا خلية حيّة.\nالقط هو المضيف النهائي (definitive host)، وكل حيوان أو إنسان غيرو مضيف وسيط (intermediate host).\nحوالي ثلث سكان الدنيا تعرّضوا إلو.\nالإصابة بتكتر بالمناطق الدافية والمنخفضة.\nأكل اللحم النيّ بيزيد الخطر.", "Three Infective Forms": "Tachyzoite (Tachyzoite) هو الشكل السريع، بيتكاثر بسرعة وبيسبب المرض الحاد (acute disease).\nBradyzoite (Bradyzoite) هو الشكل البطيء، بيتكاثر ببطء جوّا الكيس، وما بيعمل التهاب.\nالكيس (Tissue cyst) بيكون بالعضلات والدماغ، وبيضل مدى الحياة.\nالبيضة (Oocyst) بتطلع من براز القط، والجديدة ما بتعدي لحالها.\nبعد ما تنضج بالتراب (sporulation) بتصير معدية.", "Life Cycle": "القط بياكل كيس أو بيضة.\nالطفيلي بيتكاثر جوّا أمعاء القط، وبيطلع بيض مع البراز.\nالبيض بينضج بالتراب أو المي، والإنسان أو الحيوان بياكلو.\nTachyzoite بيدخل الدم، وبيسبب المرض الحاد (parasitemia).\nبعدين المناعة بتحوّلو لكيس، وبيصير مزمن (chronic).\nإذا المناعة ضعيفة، الكيس بيفتح وبيسبب التهاب الدماغ (encephalitis).", "Transmission": "الانتقال الخلقي (congenital) من الأم للجنين عبر المشيمة (transplacental)، وبيسبب إعاقة دائمة.\nبعد الولادة، الطرق هي: بيض من براز القط أو التراب، لحم أو أعضاء فيها كيس، نقل دم، أو زرع كلية.", "Clinical Disease": "أغلب الناس ما بتحس بأعراض (asymptomatic).\nالجنين بيتأثر بالعين والدماغ، وممكن ينزل الحمل.\nالمناعة القوية بتعطي أعراض شبه الإنفلونزا وعقد ليمفاوية متضخمة (lymphadenopathy).\nالمناعة الضعيفة بتخلي الطفيلي ينتشر بالجسم كلو، وبيأثر على الدماغ بصداع وتشنجات (seizures).\nالتهاب الشبكية (retinochoroiditis) ممكن يكون من الولادة أو لما كيس قديم يتنشّط.", "Diagnosis": "أقوى طريقة إنك تشوفي الطفيلي نفسو بالدم أو السوائل أو النسيج.\nالـ ELISA بيدوّر على مادة الطفيلي (antigen).\nالـ Sabin-Feldman dye test هو الاختبار المرجعي، وبيقيس الـ IgG، والعيار العالي بيدل على مرض حاد.\nالـ IgM بيطلع أول أسبوع وبعدين بيقل.\nالـ PCR بيبحث عن الـ DNA بالسوائل مثل CSF والسائل الأمنيوسي.", "Treatment & Prevention": "العلاج الأساسي: Clindamycin مع Spiramycin.\nأدوية بديلة: Pyrimethamine، Trimethoprim، Sulfonamides.\nالفولك أسيد (folic acid) لازم مع الأدوية المركّبة، عشان يحمي من نقص الدم.\nالوقاية: طبخ اللحم كويس، وتجميدو، وغسل الإيدين والخضار.\nالحامل أو المريض مناعتو ضعيفة بتبعد عن القطط وعن تنظيف الرملة."};
+CHAPS.forEach(c=>{c.st=STORY[c.en]||''});
+const TRAP={"Toxoplasma Basics": "⚠️ الطفيلي بيعيش جوّا الخلية، فلا تقولي إنو برّا. والقط هو الوحيد المضيف النهائي، مش كل الحيوانات.", "Three Infective Forms": "⚠️ Tachyzoite ما بيعمل كيس. الكيس هو Bradyzoite، والبيضة الجديدة لسا ما بتعدي.", "Life Cycle": "⚠️ التكاثر الجنسي بيصير بالقط بس. الإنسان ما بيعمل بيض.", "Transmission": "⚠️ الانتقال الخلقي هو الوحيد من الأم للجنين عبر المشيمة. الباقي بعد الولادة.", "Clinical Disease": "⚠️ أغلب الحالات بدون أعراض. الأعراض الخطيرة بتصير مع المناعة الضعيفة أو الجنين.", "Diagnosis": "⚠️ الـ IgM بس للأسبوع الأول. الـ IgG العيار العالي هو اللي بيدل على مرض حاد.", "Treatment & Prevention": "⚠️ الفولك أسيد لازم مع الأدوية المركّبة، مش لحالو."};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||''});
+CHAPS.push({ar:'للمراجعة السريعة',en:'Quick Recall',body:`
+- Definitive host ⟶ ^^cat^^ || القط هو المضيف النهائي
+- Fast form ⟶ ^^tachyzoite^^ || الشكل السريع
+- Slow form ⟶ ^^bradyzoite^^ || الشكل البطيء
+- Infective egg ⟶ ^^sporulated oocyst^^ || البيضة المعدية
+- Acute disease ⟶ ^^tachyzoite^^ || المرض الحاد
+- Chronic cyst ⟶ ^^bradyzoite^^ || الكيس المزمن
+- IgG reference ⟶ ^^Sabin-Feldman^^ || الاختبار المرجعي
+- First-week antibody ⟶ ^^IgM^^ || الأسبوع الأول
+- Treatment of choice ⟶ ^^clindamycin + spiramycin^^ || العلاج الأساسي
+`,hl:'',st:'',tr:''});
+const FLASH=[["Definitive host", "Cat (felids)"], ["Intermediate host", "Any non-feline host"], ["Fast-multiplying form", "Tachyzoite"], ["Slow-multiplying form", "Bradyzoite"], ["Tissue cyst contains", "Bradyzoites"], ["Freshly shed oocyst", "Not infective"], ["Sporulation result", "2 sporocysts, 4 sporozoites"], ["Oocyst survives in soil", "About 1 year"], ["Cat sheds oocysts", "Millions per day for about 2 weeks"], ["Tachyzoite nucleus", "Central"], ["Bradyzoite nucleus", "Posterior end"], ["Tachyzoite disease", "Acute"], ["Bradyzoite disease", "Chronic, no inflammation"], ["Old tissue cyst", "Hundreds of bradyzoites"], ["Congenital route", "Transplacental"], ["Acquired routes", "Oocyst, tissue cyst, transfusion, transplant"], ["Most human infections", "Asymptomatic"], ["Congenital rate", "1-5 per 1000 pregnancies"], ["Miscarriage in congenital cases", "5-10%"], ["Visual handicap in congenital cases", "10-13%"], ["Hydrocephalus", "Big head, congenital defect"], ["Immunocompetent sign", "Lymphadenopathy, flu-like"], ["Immunocompromised sign", "Generalized parasitemia, CNS involvement"], ["Standard reference test", "Sabin-Feldman dye test"], ["Antibody measured by Sabin-Feldman", "IgG"], ["Early antibody", "IgM, within first week"], ["Diagnostic DNA test", "PCR"], ["Treatment of choice", "Clindamycin and spiramycin"], ["Folic acid use", "With sulfonamide and pyrimethamine"], ["Prevention for pregnant women", "Avoid cats and litter change"], ["Cat best prevention", "No raw meat feeding"]];
+const QZ=[["A pregnant woman cleans a cat litter box without gloves. Which form of the parasite is most likely to be transmitted?", "Sporulated oocyst", "Tachyzoite", "Bradyzoite", "Tissue cyst"], ["Which stage is responsible for the acute clinical disease?", "Tachyzoite", "Bradyzoite", "Tissue cyst", "Oocyst"], ["Which form is found inside tissue cysts in muscle and brain?", "Bradyzoite", "Tachyzoite", "Oocyst", "Sporozoite"], ["Where does sexual reproduction of T. gondii occur?", "Intestine of the cat", "Human blood", "Muscle of pigs", "Brain of birds"], ["A freshly passed oocyst is best described as:", "Not yet infective", "Ready to infect a human", "Already a tachyzoite", "A tissue cyst"], ["How many sporozoites does an infective sporulated oocyst contain after division?", "Four", "Two", "Eight", "One"], ["A patient with a low immune system develops a brain infection. What is the most likely mechanism?", "Bradyzoites released from a tissue cyst", "Oocysts ingested from soil", "Tachyzoites from a congenital infection", "Transfusion-related sporozoites"], ["Which is the definitive host of Toxoplasma gondii?", "Cat", "Cow", "Human", "Pig"], ["A newborn has hydrocephalus and intracranial calcifications. The mother was infected during pregnancy. What is the most likely diagnosis?", "Congenital toxoplasmosis", "Acquired oocyst infection", "Transfusion toxoplasmosis", "Transplant toxoplasmosis"], ["Which test is the standard reference test for toxoplasmosis?", "Sabin-Feldman dye test", "ELISA", "PCR", "Skin test"], ["Which antibody appears first in the first week of infection?", "IgM", "IgG", "IgA", "IgE"], ["A high IgG titre in the dye test suggests:", "Acute disease", "Cured infection", "Vaccination", "Congenital immunity"], ["Which test detects T. gondii DNA in CSF or amniotic fluid?", "PCR", "ELISA", "Dye test", "Culture"], ["Which drug combination is the treatment of choice?", "Clindamycin and spiramycin", "Pyrimethamine alone", "Folic acid alone", "Metronidazole"], ["Why is folic acid given with sulfonamide and pyrimethamine?", "To prevent anaemia, agranulocytosis, and thrombocytopenia", "To kill tissue cysts", "To increase IgM", "To cause sporulation"], ["A patient eats undercooked meat containing cysts. Which form is transmitted?", "Bradyzoite inside tissue cyst", "Oocyst", "Sporozoite in soil", "Tachyzoite in urine"], ["Which prevention measure is the strongest for meat?", "Cook meat well and freeze it", "Wash hands only", "Avoid all fruit", "Use antibiotics before meals"], ["In the cat life cycle, which stage develops in intestinal epithelial cells?", "Schizogony and gametogony", "Only sporulation", "Only cyst formation in muscle", "Only bradyzoite release"], ["Which change allows the tachyzoite to become a chronic infection?", "Immune response converts it into a cyst", "Sporulation in the cat", "Freezing of meat", "Transplant surgery"], ["Which structure is the feature of the tachyzoite nucleus?", "Centrally located", "At the posterior end", "Absent", "Outside the cell"], ["A young tissue cyst contains about how many bradyzoites?", "Two", "Hundreds", "Ten", "One thousand"], ["Congenital infection rate is given as:", "1-5 per 1000 pregnancies", "1 per 100 pregnancies", "10 per 1000 pregnancies", "Equal to acquired cases"], ["What percentage of congenital infections result in miscarriage?", "5-10%", "8-10%", "10-13%", "20-25%"], ["Which eye condition is associated with congenital or reactivated infection?", "Retinochoroiditis", "Cataract", "Glaucoma", "Conjunctivitis"], ["Which symptom is typical of immunocompetent adults with toxoplasmosis?", "Flu-like symptoms with lymphadenopathy", "Seizures", "Hemiparesis", "Ataxia"], ["Which neurologic sign appears in immunocompromised patients?", "Hemiparesis", "Lymphadenopathy only", "Joint pain only", "Skin rash only"], ["What is the best way to avoid T. gondii infection in cats?", "Do not feed raw meat", "Give cats raw fish", "Vaccinate humans", "Keep cats outside only"], ["Which route transfers the parasite from mother to foetus?", "Transplacental", "Oocyst ingestion", "Tissue cyst from meat", "Blood transfusion"], ["Which is a common source of acquired infection?", "Oocysts in cat faeces", "Chicken breast only", "Sea water", "Raw vegetables only"], ["What is the main role of the intermediate host?", "Harbours tachyzoites and cysts", "Produces oocysts", "Completes sexual reproduction", "Eliminates the parasite"], ["Which parasite form is excreted in faeces?", "Oocyst", "Tachyzoite", "Bradyzoite", "Tissue cyst"], ["Which term describes an obligate intracellular parasite?", "Must live inside host cells", "Lives outside cells", "Can grow in soil only", "Lives in blood plasma only"], ["Which class of parasite is T. gondii?", "Protozoan", "Helminth", "Fungus", "Bacterium"], ["Which of these gives the name Toxoplasma origin meaning bow shape?", "Greek toxon and plasmid", "Latin tox and parasit", "Arabic toxo", "German plasma"], ["What does the tissue cyst protect the parasite from?", "Immune system", "Heat only", "Cat digestion only", "Sporulation"], ["Which tissues commonly hold tissue cysts?", "Brain and skeletal and cardiac muscle", "Liver only", "Blood plasma", "Bone marrow only"], ["Which infection route is related to a kidney recipient?", "Organ transplant", "Oocyst ingestion", "Congenital route", "Insect bite"], ["Which drug class is listed with pyrimethamine and trimethoprim?", "Antiparasitic and antifolate drugs", "Antivirals", "Antibiotics for skin only", "Antifungals"], ["Which is the main sign of congenital defect as hydrocephalus?", "Big head", "Small eyes only", "Skin rash", "Joint swelling"], ["Which group has the highest risk from transmission through meat?", "Consumers of undercooked meat", "People who drink milk only", "People living in deserts", "Cats indoors"], ["What is the effect of freshly passed oocysts being non-infective?", "They must mature in environment first", "They infect immediately", "They become tachyzoites in faeces", "They cause congenital infection"], ["Which test measures IgG and is most reliable for reference?", "Sabin-Feldman dye test", "Fluorescent IgM test", "Culture", "Animal inoculation"], ["Why is a negative IgM not always helpful in old infections?", "IgM falls within months", "IgM is only in cats", "IgM is never produced", "IgM only appears at birth"], ["What is the role of tissue culture in diagnosis?", "Grow suspected infected tissue", "Measure IgG only", "Treat patients", "Detect cysts in cats"], ["Why does the cat need no vaccine as a host?", "It is the definitive host, so it keeps all stages", "Cats are intermediate hosts", "Cats cannot shed oocysts", "Cats only carry cysts"], ["Which early symptom in immunocompetent people is most common?", "Lymphadenopathy", "Seizures", "Coma", "Blindness"], ["A pregnant woman is advised to avoid cats. Why?", "Risk of congenital infection from oocyst contact", "Cats cause miscarriage directly", "Cats carry bradyzoites in blood", "Cats cause folic acid loss"], ["Which two forms are asexual in the intermediate host?", "Tachyzoite and bradyzoite", "Oocyst and sporozoite", "Oocyst and cyst", "Sporocyst and oocyst"], ["Which drug combination must be taken with folic acid?", "Sulfonamide and pyrimethamine", "Clindamycin alone", "Spiramycin alone", "Sabin-Feldman"], ["Over how many days does a cat shed un-sporulated oocysts after infection?", "3 to 18 days", "1 to 3 days", "30 to 60 days", "Only one day"]];
+const EXP=["The litter contains oocysts from cat faeces, which become infective after sporulation.", "Tachyzoites multiply fast and cause tissue damage with inflammation.", "Bradyzoites are slow-multiplying forms that stay inside tissue cysts.", "Gametogony and oocyst formation happen only in the definitive host.", "It must sporulate in soil or water for a few days first.", "Sporoblast divides into two sporocysts, each containing sporozoites, giving four in total.", "Immunocompromised patients may release bradyzoites from cysts, causing encephalitis.", "Felids are the only definitive hosts, all other hosts are intermediate.", "Transplacental spread of tachyzoites causes congenital defects such as hydrocephalus.", "The dye test measures IgG and is the reference standard.", "Fluorescent antibody test detects IgM early, and titres fall within months.", "High titres suggest acute disease according to the lecture.", "PCR works on body fluids including CSF, amniotic fluid, and blood.", "Clindamycin and spiramycin are listed as the choice of treatment.", "Folic acid prevents blood side effects from prolonged use of these drugs.", "Tissue cysts from undercooked meat are an acquired route.", "Cooking and freezing reduce the chance of infection.", "Both schizogony and gametogony take place in the cat intestine.", "The immune response and bradyzoite cyst formation establish chronic infection.", "The nucleus in tachyzoite is more centrally located, unlike bradyzoite.", "Young cysts contain two bradyzoites while older ones may contain hundreds.", "The lecture gives 1-5 per 1000 pregnancies.", "The lecture lists 5-10% for miscarriage, 8-10% for serious damage, and 10-13% for visual handicap.", "Retinochoroiditis is inflammation of the retina and choroid.", "Immunocompetent adults often have flu-like symptoms and enlarged lymph nodes.", "Hemiparesis is muscle weakness on one side, listed in CNS involvement.", "The lecture says the best way is not to feed cats raw meat.", "Congenital spread occurs through the placenta.", "Oocysts from cat faeces contaminate dust, soil, and litter.", "Intermediate hosts support asexual multiplication and tissue cyst formation.", "Oocysts are shed by cats, and tachyzoites and bradyzoites are not excreted.", "Obligate intracellular means it depends on living host cells.", "T. gondii is a protozoan in phylum Apicomplexa.", "The name comes from Greek toxon meaning bow and plasmid meaning form.", "Cysts persist inactive in the body and limit acute inflammation.", "Cysts are mainly in neural and muscular tissues.", "Kidney transplant is listed as an acquired route.", "These are alternative drugs used against Toxoplasma.", "Hydrocephalus means big head, listed among congenital defects.", "Undercooked meat is a route to acquire tissue cysts.", "Sporulation in soil or water is needed before infection.", "The dye test is the sensitive and specific standard reference test.", "Fluorescent antibody titres fall within a few months.", "Culture is inoculation of suspected tissues into tissue culture.", "Cats support schizogony, gametogony, and oocyst production.", "Enlarged lymph nodes are the most commonly observed sign.", "Pregnant women should avoid contact with cats to reduce oocyst exposure.", "Asexual stage in intermediate host involves tachyzoites and bradyzoites.", "Folic acid is given to those treated by sulfonamide and pyrimethamine.", "Cats produce millions of un-sporulated oocysts over 3-18 days, depending on the stage ingested."];
+function storyHTML(s){return esc(s).split('\n').map(l=>'<div class="sl">'+l.replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')+'</div>').join('')}
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([\u0600-\u06FF]+(?:[ \u00A0]+[\u0600-\u06FF]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function dirOf(t){const m=t.replace(/[\^~+*!=]/g,'').match(/[A-Za-z\u0600-\u06FF]/);return m&&/[\u0600-\u06FF]/.test(m[0])?'rtl':'ltr'}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function fixPre(t){return t.replace(/(^|[\s،.:(])([وبلفك])(?=[A-Za-z0-9])/g,'$1$2 ')}
+function arHTML(t){return esc(fixPre(t)).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',ul=false,tb=false,bx=false,si=0,arCol=false,ncols=0;
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('## ')){closeUl();closeTb();closeBx();out+='<div class="box"><div class="bt" dir="ltr">◆ '+titleHTML(l.slice(3))+'</div>';bx=true}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();
+      out+='<div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';}
+    else if(l.startsWith('T ')){closeUl();let cells=l.slice(2).split('|');
+      if(!tb){arCol=/[\u0600-\u06FF]/.test(cells[cells.length-1]);ncols=arCol?cells.length-1:cells.length;
+        const hc=arCol?cells.slice(0,-1):cells;
+        out+='<div class="tw"><table><thead><tr>'+hc.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else{const ex=arCol?cells[cells.length-1]:'';const ec=arCol?cells.slice(0,-1):cells;
+        const cs=ec.map((c,i)=>'<td>'+cellHTML(c)+'</td>').join('');
+        out+='<tr>'+cs+'</tr>';
+        if(arCol&&ex) out+='<tr class="exr"><td colspan="'+ec.length+'" class="arc"><b>الشرح:</b> '+arHTML(ex)+'</td></tr>';}}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+arHTML(parts[1].replace(/(\^\^|~~|\+\+|\*\*)/g,''))+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex)+'</div>');
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>
