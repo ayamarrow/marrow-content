@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaundice | ملف دراسة تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1c24; --muted:#5e6470; --line:#d9e2e0;
+  --bar:#6a9fa6; --indigo:#6b6fb0; --blue:#5d86b5; --sage:#5c9a82; --rose:#a8607a; --red:#b5586f;
+  --soft:#eef5f1; --soft2:#e3eee8; --softblue:#e6ecf5; --softlav:#eceaf6; --softrose:#f3e6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+.en{direction:ltr;unicode-bidi:isolate;display:inline}
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.bar-title{font-weight:800;font-size:15px;white-space:nowrap;color:var(--bar)}
+.prog{flex:1;height:7px;background:#e8eeed;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sage),var(--blue),var(--indigo));border-radius:99px;transition:width .15s}
+.toggle{border:0;background:var(--softlav);color:var(--indigo);font:700 13px 'Tajawal';padding:7px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.toggle.on{background:var(--indigo);color:#fff}
+.titlebar{max-width:760px;margin:0 auto;background:var(--bar);color:#fff;text-align:center;padding:20px 14px 16px}
+.titlebar h1{font-size:clamp(28px,7.5vw,42px);font-weight:800;line-height:1.15;direction:ltr}
+.titlebar p{font-size:13.5px;opacity:.92;margin-top:2px;direction:ltr}
+.intro{max-width:760px;margin:0 auto;padding:12px 18px 4px;color:var(--muted);font-size:15px}
+.grid{max-width:760px;margin:6px auto 0;padding:8px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cc{border:0;border-radius:14px;padding:10px 12px;text-align:right;font-family:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc .n{font:700 11px 'Tajawal';color:var(--muted);display:block;direction:ltr;text-align:right}
+.cc h3{font-size:14.5px;font-weight:800;line-height:1.3}
+.cc small{display:block;color:var(--muted);font-size:11.5px;direction:rtl;text-align:right}
+.cc.c0{background:var(--soft2)}.cc.c1{background:var(--softblue)}.cc.c2{background:var(--softlav)}.cc.c3{background:var(--softrose)}.cc.c4{background:#efefe3}.cc.c5{background:#e5f0f1}
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+.chap{margin:0;padding:22px 0 8px;border-top:2px dashed var(--line);scroll-margin-top:52px}
+.chap:first-child{border-top:0}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{flex:none;min-width:32px;height:32px;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;display:grid;place-items:center;padding:0 8px}
+.chead h2{font-size:22px;font-weight:800;line-height:1.2}
+.chead small{display:block;direction:ltr;text-align:right;color:var(--muted);font-weight:500;font-size:12.5px}
+.sec{font-weight:800;font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.sec .tick{font-weight:800}
+.sec.l{justify-content:flex-start}
+ul.l{list-style:none;display:grid;gap:2px}
+ul.l li{text-align:start;padding:3px 4px 3px 4px;padding-inline-start:14px;position:relative;font-size:15.5px;line-height:1.8;opacity:0;transform:translateY(6px);transition:opacity .4s, transform .4s}
+ul.l li:before{content:"•";position:absolute;inset-inline-start:0;color:var(--muted)}
+ul.l li.in{opacity:1;transform:none}
+.ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted);font-size:14.5px;font-weight:500;margin:1px 0 5px;line-height:1.7;transition:filter .2s}
+.cover .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover .ar.shown{filter:none}
+.arrow{color:var(--muted);font-weight:800;margin:0 3px}
+b.k{font-weight:800}
+.rd{color:var(--red);font-weight:800}
+.vi{display:inline-block;background:var(--soft2);color:#4f7f6a;font-size:11px;font-weight:800;border-radius:99px;padding:0 9px;margin-right:6px;direction:ltr}
+.tw{overflow-x:auto;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;direction:ltr}
+th{background:var(--soft2);color:#3d6d5a;padding:8px 9px;text-align:left;font-weight:800;border:1px solid var(--line)}
+td{padding:7px 9px;border:1px solid var(--line);vertical-align:top;text-align:left}
+td:first-child{font-weight:800;background:var(--soft);width:28%}
+td .ar{display:inline-block;margin:0 5px;text-align:right}
+.hl{margin-top:14px;background:var(--soft);border:1px dashed #b9d2c6;border-radius:12px;padding:10px 14px;font-weight:700;direction:ltr;text-align:left;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.fc{perspective:900px;height:100px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:10px 14px;display:grid;place-items:center;text-align:center;font-weight:800;direction:ltr;font-size:14.5px}
+.fcf{background:var(--softblue);color:#3a5a86}
+.fcb{background:var(--soft2);color:#3d6d5a;transform:rotateY(180deg);font-weight:700}
+.fhint{color:var(--muted);font-size:13.5px}
+.fcount{display:inline-block;background:var(--soft2);color:#3d6d5a;font-weight:800;border-radius:99px;padding:1px 11px;margin-inline-start:8px}
+.quiz{background:#fbfdfc;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.qtop{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700;color:var(--muted);font-size:14px}
+.qbar{height:7px;background:#e8eeed;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--indigo);transition:width .3s}
+.qq{font-size:17.5px;font-weight:800;margin-bottom:10px;line-height:1.5}
+.opt{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;font:500 15.5px 'Tajawal';color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.ok{background:var(--soft2);border-color:var(--sage)}
+.opt.no{background:var(--softrose);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.nxt{margin-top:10px;border:0;background:var(--indigo);color:#fff;font:800 15px 'Tajawal';padding:10px 20px;border-radius:99px;cursor:pointer}
+.nxt[hidden]{display:none}
+.res{text-align:center;padding:16px 4px}
+.res .big{font:800 50px 'Tajawal';color:var(--indigo);direction:ltr}
+.res p{font-weight:700;margin:6px 0 12px}
+.wrong{margin-top:10px;display:grid;gap:6px}
+.wrong div{background:var(--softrose);border-radius:10px;padding:8px 12px;font-size:14px}
+.wrong .en{display:block;text-align:left}
+footer{max-width:760px;margin:0 auto 40px;padding:0 18px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}ul.l li{opacity:1;transform:none}}
+ul.l li{font-size:15.5px;line-height:1.85}
+.ar{display:inline;direction:rtl;color:var(--ink);font-size:inherit;font-weight:500;margin:0;text-align:inherit}
+.sec{direction:ltr;justify-content:flex-start;margin:16px 0 4px;font-size:18px}
+.sec.l{justify-content:flex-start}
+.bl{color:#4b7bb5;font-weight:700}
+.gr{color:#3f8a6c;font-weight:700}
+.arrow{color:#9aa3ad;margin:0 3px}
+.box{background:#f7f6ec;border-radius:12px;padding:8px 12px;margin:8px 0;border:1px solid #ece9d2}
+.chead{align-items:flex-start}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:11px}
+.chead{direction:ltr}
+.chead h2{text-align:left;font-size:23px}
+.chead small{direction:rtl;text-align:left;unicode-bidi:isolate}
+td .ar{margin:0}
+td{font-size:14px}
+ul.l li.row{direction:ltr;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:5px 4px 5px 14px;border-bottom:1px solid #f0f3f2}
+ul.l li.row:last-child{border-bottom:0}
+li.row .en{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7}
+li.row .ar{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;color:#5a6b73;font-size:14px;font-weight:500;line-height:1.75;border-right:2px solid #cfe0dc;padding-right:9px}
+.cover li.row .ar{filter:blur(7px);cursor:pointer;user-select:none}
+.cover li.row .ar.shown{filter:none}
+@media (max-width:420px){ul.l li.row{gap:8px}li.row .en{font-size:13.5px}li.row .ar{font-size:13px;padding-right:7px}}
+.exp{margin-top:10px;background:#f1f8f5;border:1px solid #cfe5db;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}
+.tw{direction:ltr}
+.st{font-weight:500;margin-top:14px;background:#fbf6ee;border:1px solid #ecd9bd;border-radius:14px;padding:12px 15px;direction:rtl;text-align:right;font-size:15px;line-height:2}.st span{display:block;font-weight:800;color:#a2692f;font-size:13px;margin-bottom:4px}
+.tr{margin-top:14px;background:#fdf1f1;border:1px solid #efc9cc;border-radius:14px;padding:10px 15px;direction:rtl;text-align:right;font-size:14.5px;line-height:1.9;font-weight:500}.tr span{font-weight:800;color:#b5586f;margin-left:6px}
+.tw table{width:100%;font-size:12.5px;min-width:0}
+.tw td,.tw th{word-break:normal;overflow-wrap:normal;padding:5px 6px}
+.tw table{table-layout:fixed}.tw td,.tw th{overflow-wrap:anywhere;word-break:break-word}.tw td:first-child{min-width:0;color:#0f6b73;font-weight:700}
+.tw td:nth-child(2){font-weight:600}
+.tw th.arh{direction:rtl;text-align:right}
+.tw td.arc{display:table-cell;direction:rtl;text-align:right;font-size:14px;line-height:1.9;color:#333;background:#f7fbfb;border-top:none;padding:7px 10px 10px;font-weight:500}
+.tw td.arc b{color:#0f6b73}
+.tw tr.exr td.arc bdi{font-weight:700;color:#0f6b73}
+.st .sl{margin:0 0 6px;padding-inline-start:8px;border-inline-start:3px solid #ecd9bd}
+.fig{margin:8px 0 10px;padding:8px;background:#fbfdfc;border:1px solid var(--line);border-radius:14px}
+.mc{border:1px solid #cfe3d8;border-radius:14px;margin:10px 0;overflow:hidden;background:#fff}.mc .mb{padding:11px 14px;background:#eef6f1;direction:ltr;text-align:left;font-weight:700;color:#2f6f5e}.mc .mt{padding:10px 14px;background:#fffaf0;direction:rtl;text-align:right;line-height:1.9;font-size:15px}.mq{border:1px solid #cfd9ea;border-radius:14px;margin:10px 0;overflow:hidden;cursor:pointer;background:#fff}.mq .qw{padding:11px 14px;background:#eef2fa;color:#3d4f86;font-weight:700;direction:ltr;text-align:left}.mq .qh{padding:6px 14px;font-size:13px;color:#8a7a7d;direction:rtl;text-align:right}.mq .qa,.mq .qe{display:none}.mq .qa{padding:11px 14px;background:#eef6f1;direction:ltr;text-align:left;font-weight:700;color:#2f6f5e}.mq .qe{padding:10px 14px;background:#fffaf0;direction:rtl;text-align:right;line-height:1.9;font-size:15px}.mq.open .qa,.mq.open .qe{display:block}.mq.open .qh{display:none}body{background:#fbf8f2;color:#2a2e33;font-size:16px}
+.bar{background:#fbf8f2;border-bottom:2px solid #2a2e33;box-shadow:none}
+.bar-in{max-width:820px}
+.bar-title{color:#2a2e33;background:none;-webkit-text-fill-color:#2a2e33;font-weight:800;letter-spacing:.3px}
+.prog{background:#e7dfd0;height:6px}
+.prog i{background:#e07a5f}
+.toggle{background:#2a2e33;color:#fff;border:0;box-shadow:none;border-radius:8px}
+.toggle.on{background:#e07a5f}
+.titlebar{max-width:820px;margin:0 auto;background:transparent;color:#2a2e33;text-align:left;padding:30px 18px 6px;border-radius:0;box-shadow:none}
+.titlebar h1{color:#2a2e33;text-shadow:none;font-size:clamp(34px,9vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.titlebar h1:after{content:"";display:block;width:72px;height:6px;background:#e07a5f;border-radius:3px;margin-top:12px}
+.titlebar p{color:#6b6458;opacity:1;margin-top:10px;font-size:14px}
+.intro{max-width:820px;background:transparent;border:0;box-shadow:none;margin:6px auto 0;padding:6px 18px 10px;color:#6b6458;text-align:right;font-size:14.5px}
+.grid{max-width:none;margin:0;padding:10px 14px;display:flex;overflow-x:auto;gap:8px;position:sticky;top:46px;z-index:40;background:#fbf8f2;border-bottom:1px solid #e7dfd0;scrollbar-width:none}
+.grid::-webkit-scrollbar{display:none}
+.cc{flex:none;border:1.5px solid #2a2e33!important;border-radius:99px;padding:6px 14px;background:#fff!important;box-shadow:none;min-width:0}
+.cc:hover{background:#2a2e33!important;transform:none}
+.cc:hover h3,.cc:hover .n{color:#fff}
+.cc .n{display:inline;color:#e07a5f;font-weight:800;margin-inline-end:6px}
+.cc h3{display:inline;font-size:13px;font-weight:700;color:#2a2e33;white-space:nowrap}
+.cc small{display:none}
+main{max-width:820px;padding:0 16px 80px}
+.chap{background:transparent;border:0!important;border-radius:0;padding:34px 0 6px;margin:0;box-shadow:none;border-top:3px solid #2a2e33!important}
+.chap:first-child{border-top:0!important}
+.chead{border:0;padding:0 0 8px;align-items:center}
+.num{background:#2a2e33;color:#fff;border-radius:8px;min-width:38px;height:38px;font-size:17px;box-shadow:none}
+.dot{display:none}
+.chead h2{color:#2a2e33!important;font-size:26px;font-weight:800;letter-spacing:-.2px}
+.chead small{color:#8a8274;font-size:13px}
+.sec{background:#2a2e33;color:#fff!important;border:0;border-radius:8px;padding:4px 14px;margin:24px 0 10px;font-size:14px;font-weight:700;letter-spacing:.3px;border-inline-start:0}
+.sec *{color:#fff!important}
+.sec .tick{display:none}
+.vi{background:#e07a5f;color:#fff;border:0;font-size:11px;font-weight:800;border-radius:6px}
+ul.l{gap:10px}
+ul.l li.row{display:block!important;grid-template-columns:none!important;background:#fff;border:1.5px solid #ece4d4;border-inline-start:6px solid #8ab6a9;border-radius:12px;padding:10px 14px;transition:none}
+ul.l li.row:hover{background:#fff;transform:none}
+li.row .en{display:block;font-size:16.5px;line-height:1.6;font-weight:600;color:#1f2328;text-align:left;direction:ltr;overflow-wrap:break-word}
+li.row .ar{display:block;margin-top:7px;background:#fff5e0;border:0;border-radius:8px;padding:8px 12px;font-size:15px;line-height:1.95;color:#4a4235;direction:rtl;text-align:right}
+.rd{color:#c8553d;font-weight:800}
+.gr{color:#2f7d62;font-weight:800}
+b.k{color:#1f2328}
+.tw{border:1.5px solid #2a2e33;border-radius:12px;background:#fff;box-shadow:none;overflow:hidden}
+th{background:#2a2e33;color:#fff;border:0}
+td{border-bottom:1px solid #ece4d4}
+.st{background:#fff5e0;border:1.5px solid #e9d4a4;border-radius:14px;box-shadow:none;margin-top:22px}
+.st span{background:#e07a5f;color:#fff;border-radius:6px;padding:2px 12px}
+.tr{background:#fdecea;border:1.5px solid #f0c4be;border-radius:12px}
+.mm{background:#fff;border:1.5px solid #2a2e33;border-radius:14px;padding:14px;margin:12px 0;direction:ltr}
+.mm:before{content:"MCQ";display:inline-block;background:#e07a5f;color:#fff;font-weight:800;font-size:11px;border-radius:6px;padding:1px 9px;margin-bottom:8px}
+.mqq{font-weight:800;margin-bottom:8px;line-height:1.55;color:#1f2328;font-size:16px}
+.mo{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border:1.5px solid #ddd3c0;border-radius:10px;background:#fbf8f2;font:600 15px 'Tajawal';color:#2a2e33;cursor:pointer}
+.mo:hover{border-color:#2a2e33}
+.mo.ok{background:#dff1e8;border-color:#2f7d62}
+.mo.no{background:#fbe0dc;border-color:#c8553d}
+.mex{margin-top:8px;padding:10px 12px;background:#fff5e0;border-radius:10px;direction:rtl;text-align:right;line-height:1.95;font-size:15px;color:#4a4235}
+.mc,.mq{border:1.5px solid #2a2e33;border-radius:12px;box-shadow:none}
+.mc .mb{background:#2a2e33;color:#fff}
+.mq .qw{background:#2a2e33;color:#fff}
+.mq .qa{background:#dff1e8;color:#2f7d62}
+.fcf{background:#2a2e33;color:#fff;border:0;box-shadow:none}
+.fcb{background:#fff5e0;color:#4a4235;border:1.5px solid #e9d4a4}
+.quiz{background:#fff;border:1.5px solid #2a2e33;border-radius:16px;box-shadow:none}
+.opt{border:1.5px solid #ddd3c0;border-radius:10px;box-shadow:none;background:#fbf8f2;font-weight:600}
+.opt.ok{background:#dff1e8;border-color:#2f7d62}
+.opt.no{background:#fbe0dc;border-color:#c8553d}
+.nxt{background:#2a2e33;box-shadow:none;border-radius:10px}
+.qbar i{background:#e07a5f}
+.fig{background:#fff;border:1.5px solid #ece4d4;border-radius:12px;box-shadow:none}
+footer{color:#8a8274}
+.cover li.row .ar{filter:blur(7px)}
+.cover li.row .ar.shown{filter:none}
+.bl{color:#9a927f!important;font-weight:500!important;font-size:14px}
+li.row .en{font-size:17px}
+.rd{font-size:17px}.gr{font-size:17px}
+body{background:#f2f4fb;color:#232846}
+.bar{background:rgba(255,255,255,.94);border-bottom:1px solid #e1e5f5;box-shadow:0 2px 14px rgba(60,70,130,.07);backdrop-filter:blur(8px)}
+.bar-title{color:#2b3470;-webkit-text-fill-color:#2b3470}
+.prog{background:#e4e8f7}.prog i{background:linear-gradient(90deg,#6c7ee1,#2dbfa5)}
+.toggle{background:#2b3470;color:#fff;border-radius:10px}.toggle.on{background:#2dbfa5}
+.titlebar{max-width:none;margin:0;background:linear-gradient(135deg,#3b4a9a 0%,#6577d6 60%,#4fc3b0 130%);color:#fff;text-align:left;padding:34px 22px 40px;border-radius:0 0 34px 34px;box-shadow:0 10px 30px rgba(59,74,154,.25)}
+.titlebar h1{color:#fff;text-shadow:none;font-size:clamp(30px,8vw,46px);font-weight:800;line-height:1.1}
+.titlebar h1:after{background:#ffd98a;width:60px;height:5px}
+.titlebar p{color:#e4e9ff;opacity:1}
+.intro{color:#5b6285}
+.grid{background:#f2f4fb;border-bottom:0;padding:14px 14px 10px}
+.cc{border:0!important;background:#fff!important;box-shadow:0 3px 10px rgba(60,70,130,.10);padding:8px 16px}
+.cc .n{color:#fff;background:#6c7ee1;border-radius:99px;padding:1px 8px;font-size:12px}
+.cc h3{color:#2b3470}
+.cc:hover{background:#2b3470!important}
+.chap{border-top:0!important;padding:30px 0 4px}
+.chead{padding-bottom:10px}
+.num{background:linear-gradient(135deg,#6c7ee1,#2dbfa5);border-radius:14px;box-shadow:0 4px 12px rgba(108,126,225,.35)}
+.chead h2{color:#232a5c!important;font-size:25px}
+.tc{background:#fff;border-radius:22px;margin:16px 0;box-shadow:0 8px 28px rgba(60,70,130,.09);overflow:hidden;border:1px solid #e8ebf8}
+.tc .sec{background:linear-gradient(90deg,#eef0ff,#e6f7f3);border-radius:0;margin:0;padding:13px 18px;font-size:17px;font-weight:800;border:0;border-bottom:1px solid #e4e8f7;letter-spacing:0}
+.tc .sec *{color:#2b3470!important}
+.tc .sec .vi{background:#ff8f6b;color:#fff!important}
+.tc .sec .vi *{color:#fff!important}
+.tc ul.l{gap:0;padding:4px 18px 10px;margin:0}
+.tc ul.l li.row{background:transparent;border:0!important;border-bottom:1px dashed #e4e8f7!important;border-radius:0;padding:13px 0}
+.tc ul.l li.row:last-child{border-bottom:0!important}
+.tc li.row .en{font-size:17px;font-weight:600;color:#232846;line-height:1.75}
+.tc li.row .ar{background:#f5f6fd;border-radius:12px;padding:9px 13px;color:#4a5073;font-size:15px;margin-top:8px;border-right:3px solid #9aa8ee}
+.rd{color:#c0392b;background:#ffebe6;padding:1px 9px;border-radius:9px;font-weight:800;margin:0 1px}
+.gr{color:#0d7a66;background:#dcf5ee;padding:1px 9px;border-radius:9px;font-weight:800;margin:0 1px}
+.bl{color:#8a90ad!important}
+.tc .tw{margin:8px 14px 12px;border:1px solid #e4e8f7;border-radius:14px}
+.tc th{background:#2b3470}
+.tc .fig{margin:8px 14px 12px;border:1px solid #e4e8f7}
+.tc .mm{margin:10px 14px;border:1.5px solid #e4e8f7;background:#fafbff}
+.tc .mm:before{background:#6c7ee1}
+.mo{background:#fff;border-color:#dde2f5}.mo:hover{border-color:#6c7ee1}
+.mex{background:#f5f6fd;color:#4a5073}
+.st{background:#fff8e8;border:1px solid #f1deb0;border-radius:20px;margin-top:20px}
+.st span{background:#ff8f6b}
+.fcf{background:linear-gradient(135deg,#3b4a9a,#6577d6)}
+.fcb{background:#e6f7f3;border:1px solid #bfe9df;color:#1f4b42}
+.quiz{border:1px solid #e1e5f5;box-shadow:0 8px 28px rgba(60,70,130,.09);border-radius:22px}
+.opt{background:#fff;border-color:#dde2f5}
+.nxt{background:#2b3470}.qbar i{background:#6c7ee1}
+.cc .n{margin-inline-end:0;margin-inline-start:8px}
+.tc ul.l{list-style:none}
+.tc ul.l li.row::marker{content:""}
+.tc li.row{list-style:none}
+.tc ul.l{background:#f3f5fd;border-radius:14px;margin:12px 14px!important;padding:10px 16px!important}
+.tc ul.l li.row,.tc ul.l li.row:last-child{border:0!important;border-bottom:0!important;padding:6px 0!important}
+.tc li.row .ar{background:transparent!important;border:0!important;border-radius:0;padding:0 2px!important;margin-top:2px;color:#5a6286}
+.tc li.row .en{font-size:14.5px!important}.tc li.row .ar{font-size:13px!important}
+.tc ul.l{background:#f3f5fd;border-radius:14px;margin:12px 14px!important;padding:10px 16px!important}
+.tc ul.l li.row,.tc ul.l li.row:last-child{border:0!important;border-bottom:0!important;padding:6px 0!important}
+.tc li.row .ar{background:transparent!important;border:0!important;border-radius:0;padding:0 2px!important;margin-top:2px;color:#5a6286}
+.tc li.row .en{font-size:14.5px!important}.tc li.row .ar{font-size:13px!important}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-title">Jaundice</div>
+  <div class="prog"><i id="pb"></i></div>
+  <button class="toggle" id="cv">وضع الاختبار</button>
+</div></div>
+
+<div class="titlebar">
+  <h1>Jaundice</h1>
+  <p>Internal Medicine · Dr. Alaa Moyasser Sadiq · Nineveh University</p>
+</div>
+<div class="intro">إنكليزي مباشر عالشمال، وشرح لبناني بيفهّمك الفكرة عاليمين. كبّسي "وضع الاختبار" لتخبّي العربي وتختبري حالك.</div>
+
+<div class="grid" id="grid"></div>
+<main id="main"></main>
+<footer>Designed &amp; Created by Aya Mufeed Ibrahim · Student, College of Medicine &amp; General Surgery</footer>
+
+<script>
+const SV=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;height:auto;display:block;margin:auto" font-family="Tajawal,sans-serif" font-size="12" direction="ltr"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a9fa6"/></marker></defs>${inner}</svg>`;
+const BX=(x,y,w,h,t,c,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="#cfe0dc"/>`+(s?`<text x="${x+w/2}" y="${y+h/2-2}" text-anchor="middle" fill="#1c1c24" font-weight="700">${t}</text><text x="${x+w/2}" y="${y+h/2+13}" text-anchor="middle" fill="#5e6470" font-size="10.5">${s}</text>`:`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" fill="#1c1c24" font-weight="700">${t}</text>`);
+const AR=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6a9fa6" stroke-width="2" marker-end="url(#ah)"/>`;
+const CAP=(x,y,t)=>`<text x="${x}" y="${y}" fill="#a2692f" font-weight="800">${t}</text>`;
+const TXT=(x,y,t,s,c,w)=>`<text x="${x}" y="${y}" fill="${c||'#1c1c24'}" font-size="${s||11}" font-weight="${w||600}">${t}</text>`;
+const BXX=(x,y,w,h,f,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f}" stroke="${s||'#9bb'}"/>`;
+const IMGS={
+bil:`<figure style="margin:8px auto;max-width:440px;text-align:center"><svg viewBox="0 0 440 470" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:sans-serif">
+${BXX(90,6,260,40,'#fde8e8','#e3a')}${TXT(110,31,'RBC breakdown ⟶ Hb ⟶ heme + globin',12)}
+${BXX(90,62,260,40,'#fff3d6','#db5')}${TXT(112,87,'heme ⟶ biliverdin ⟶ unconjugated',12)}
+${BXX(90,118,260,40,'#fff3d6','#db5')}${TXT(122,143,'Unconjugated + albumin (blood)',12)}
+${BXX(90,174,260,40,'#e6f3ee','#6b9')}${TXT(124,199,'Liver uptake ⟶ UDP-glucuronyl transferase',11)}
+${BXX(90,230,260,40,'#e6f3ee','#6b9')}${TXT(132,255,'Conjugated bilirubin ⟶ bile',12)}
+${BXX(90,286,260,40,'#e8f0fb','#79c')}${TXT(112,311,'Intestine bacteria ⟶ urobilinogen',12)}
+${BXX(20,350,180,50,'#f3e6d6','#a85')}${TXT(40,372,'Stercobilin = feces',12)}${TXT(40,390,'brown stool (90%)',11,'#666',500)}
+${BXX(240,350,180,50,'#fbf3c8','#cb3')}${TXT(262,372,'Reabsorbed 10%',12)}${TXT(262,390,'⟶ liver / kidney ⟶ urobilin',10,'#666',500)}
+<path d="M220 46v16M220 102v16M220 158v16M220 214v16M220 270v16M150 326v24M290 326v24" stroke="#556" stroke-width="2" fill="none"/>
+${TXT(30,440,'Block at any step ⟶ jaundice',13,'#b04')}
+</svg></figure>`,
+cls:`<figure style="margin:8px auto;max-width:440px;text-align:center"><svg viewBox="0 0 440 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:sans-serif">
+${BXX(6,8,136,170,'#fde8e8','#e3a')}${TXT(26,32,'Pre-hepatic',13,'#b04')}${TXT(20,58,'RBC breakdown',11)}${TXT(20,78,'unconjugated ↑',11)}${TXT(20,98,'LFTs normal',11)}${TXT(20,118,'reticulocytes ↑',11)}${TXT(20,138,'spleen ↑',11)}
+${BXX(152,8,136,170,'#fff3d6','#db5')}${TXT(170,32,'Hepatocellular',13,'#a70')}${TXT(166,58,'liver impairment',11)}${TXT(166,78,'ALT / AST ↑',11)}${TXT(166,98,'mixed bilirubin ↑',11)}${TXT(166,118,'hepatitis, cirrhosis',11)}
+${BXX(298,8,136,170,'#e6f3ee','#6b9')}${TXT(322,32,'Post-hepatic',13,'#274')}${TXT(312,58,'bile obstruction',11)}${TXT(312,78,'conjugated ↑',11)}${TXT(312,98,'ALP + GGT ↑',11)}${TXT(312,118,'pale stool',11)}${TXT(312,138,'dark urine, itch',11)}
+</svg></figure>`
+};
+const CHAPS=[
+{ar:'تعريف اليرقان وتمثيل البيليروبين',en:'Definition & Bilirubin Metabolism',
+body:`
+# Definition (Very Important)
+- ^^Jaundice^^ = ++yellow skin + sclera + mucous membranes++ || اليرقان يعني اصفرار الجلد وبياض العين والأغشية، وهيدا لأنو البيليروبين بالدم عالي
+- ^^Cause^^ : ++bilirubin ↑++ ~~(serum)~~ || السبب دايماً بيليروبين زايد بالدم
+- ^^Cut-off^^ : ++> 40 μmol/L++ ~~(= > 2.5 mg/dL)~~ || إذا عدّى هالرقم بيبين الاصفرار
+- ^^Underlying^^ : ++disorder production / metabolism / excretion++ || يعني الخلل ممكن بالإنتاج أو بالتمثيل أو بالطرح
+# Bilirubin Metabolism (Very Important)
+IMG bil
+- ^^Step 1^^ : ++Hb breakdown++ ~~(heme + globin)~~ || لما الـ RBC بتتكسّر، الـ Hb بينقسم لـ heme و globin
+- ^^heme^^ ⟶ ++biliverdin++ ⟶ ++unconjugated bilirubin++ || الـ heme بيتحوّل لـ biliverdin وبعدين لـ unconjugated bilirubin
+- ^^Step 2^^ : ++transport bound albumin++ || الـ unconjugated ما بيدوب بالماي، فبيركب عالـ albumin ليوصل للكبد
+- ^^Step 3^^ : ++hepatic uptake++ || بعد ما وصل للكبد عالـ albumin، خلايا الكبد (hepatocytes) بتسحبو من الدم لجواتها. هيدي الخطوة اللي بعدها الربط
+- ^^Step 4^^ : ++conjugation++ ~~(UDP-glucuronyl transferase)~~ || الإنزيم جوّا الكبد بيربطو مع glucuronic acid، فبيصير conjugated وبيدوب بالماي
+- ^^Step 5^^ : ++excretion bile ⟶ intestine++ || الـ conjugated بيطلع مع الصفرا للأمعاء
+- ^^Step 6^^ : ++bacteria ⟶ urobilinogen ⟶ stercobilin++ || جراثيم الأمعاء بتحوّلو لـ urobilinogen، ومعظمو بيصير stercobilin
+- ^^Stercobilin^^ = ++brown stool++ || هو اللي بيعطي البراز لونو البني
+- ^^Small part^^ : ++reabsorbed ⟶ blood++ ~~(liver / kidney)~~ || جزء صغير بيرجع للدم، يا بيرجع عالكبد يا بيروح عالكلية
+- ^^Kidney^^ ⟶ ++urobilin++ || الجزء اللي راح عالكلية بيتحوّل لـ urobilin. وهو اللي بيعطي البول لونو الأصفر الطبيعي
+- ^^Disruption any step^^ ⟶ ++jaundice++ || يعني أي خطوة بهالسلسلة تتعطّل (إنتاج، نقل، التقاط، ربط، طرح) بيتراكم البيليروبين بالدم، وبيطلع اليرقان
+T Form|Water soluble|الشرح
+T Unconjugated|No|ما بيدوب بالماي. عشان هيك ما بيطلع بالبول. وبيمشي مربوط بالـ albumin
+T Conjugated|Yes|بيدوب بالماي. عشان هيك بيطلع بالبول وبيخلّيه dark
+# Chapter MCQs (Very Important)
+M Enzyme conjugating bilirubin in liver?|UDP-glucuronyl transferase|Hemolysin|Cytochrome P450 only|Lipase|الإنزيم بيربط البيليروبين مع glucuronic acid جوّا خلايا الكبد، فبيدوب بالماي
+M Bilirubin form transported bound to albumin?|Unconjugated|Conjugated|Urobilin|Stercobilin|الـ unconjugated ما بيدوب بالماي فبيركب عالـ albumin
+M Pigment giving stool brown color?|Stercobilin|Biliverdin|Urobilin|Heme|هو الناتج الأخير من جراثيم الأمعاء، وبيروح مع البراز
+M Jaundice defined bilirubin above?|> 40 μmol/L (> 2.5 mg/dL)|> 10 μmol/L|> 20 mg/dL|> 4 mg/dL|هيدا الحدّ اللي بيبين عنده الاصفرار
+`,hl:''},
+{ar:'اليرقان قبل الكبد (انحلالي)',en:'Pre-hepatic (Hemolytic)',
+body:`
+# Pre-hepatic (Very Important)
+- ^^Mechanism^^ : ++RBC destruction ↑++ || الـ RBC بتتكسّر أسرع من الطبيعي
+- ^^Result^^ : ++bilirubin production ↑++ || فبيتكوّن بيليروبين كتير، والكبد ما بتلحّق
+- ^^Liver^^ : ++normal++ || يعني ما في مشكلة بالكبد نفسها. الخلل قبل الكبد، لأنو الـ RBC عم تنهدم كتير
+# Causes (Very Important)
+T Cause|Mechanism|الشرح
+T Hemolytic anemia|RBC destroyed|الـ RBC بتنهدم أكتر من العادي. هيدا اسمو hemolytic anemia، فبيتكوّن بيليروبين زيادة
+T Malaria|Parasite RBC ⟶ multiplies ⟶ destroys|الطفيلي بيدخل الـ RBC وبيتكاثر جواتها وبيفرطها
+T G6PD deficiency|Oxidative stress ⟶ RBC breaks|الإنزيم بيحمي الـ RBC من الضرر. إذا ناقص، أي trigger بيكسّرها
+T Thalassemia|Hb synthesis defect|عيب وراثي بصنع الـ Hb، فالـ RBC بتتكسّر
+- ^^G6PD triggers^^ : ++drugs, infection, fava beans++ || الأدوية أو الالتهاب أو أكل الفول، لأنو المشكلة بالإنزيم
+# Labs (Very Important)
+- ^^Unconjugated bilirubin^^ : ++↑++ || الكبد سليمة بس الكمية الجاية إلها كتيرة، فما بتلحّق تربط كلشي. فالـ unconjugated بيتراكم بالدم
+- ^^LFTs^^ : ++normal++ || الـ LFTs هني فحوصات خلايا الكبد. وبما إنو الخلل مش بالكبد، بتضل طبيعية. وهيدا اللي بيفرّق pre-hepatic عن hepatic
+- ^^Reticulocytes^^ : ++↑++ ~~(immature RBC)~~ || النخاع بيحسّ إنو الـ RBC عم تنقص، فبيطلّع RBC صغيرة غير ناضجة
+- ^^Why reticulocytes ↑^^ : ++RBC destroyed ⟶ RBC count ↓ ⟶ marrow stimulated++ || الـ RBC بتنهدم، فالعدد بينقص، فالنخاع بيشتغل أكتر
+- ^^Stem^^ : ++normal LFTs + jaundice++ ⟶ ++find cause++ || إذا السؤال عطاكي LFTs طبيعية، لازم تدوري على سبب الـ jaundice
+- ^^Sign^^ : ++splenomegaly++ || الطحال بيكبر لأنو هو اللي بيهدم الـ RBC
+# Chapter MCQs (Very Important)
+M Jaundice with normal LFTs + high reticulocytes?|Pre-hepatic (hemolytic)|Hepatocellular|Post-hepatic|Cirrhosis|الكبد سليمة والـ RBC عم تنهدم، فالنخاع بيطلّع reticulocytes أكتر
+M Why reticulocytes increase in hemolysis?|Bone marrow stimulation|Liver damage|Bile blockage|Albumin loss|الـ RBC بتنقص، فالنخاع بيتحفّز وبيطلّع RBC غير ناضجة
+M Patient eats fava beans, develops jaundice. Cause?|G6PD deficiency|Thalassemia|Gallstones|Hepatitis A|الإنزيم ناقص، فالفول بيعمل oxidative stress وبتتكسّر الـ RBC
+M Which lab is raised in pre-hepatic?|Unconjugated bilirubin|ALP|GGT|Conjugated bilirubin only|الكبد ما بتلحّق تربط الكمية الزايدة
+`,hl:''},
+{ar:'اليرقان داخل الكبد',en:'Hepatocellular (Intra-hepatic)',
+body:`
+# Hepatocellular (Very Important)
+- ^^Mechanism^^ : ++impaired uptake + conjugation + excretion++ || الكبد مريضة، فما بتلقط ولا بتربط ولا بتطرح البيليروبين منيح
+- ^^Reason^^ : ++liver cells inflamed / damaged++ || التهاب أو تخريب بخلايا الكبد بيقلّل شغلها
+# Causes (Very Important)
+T Cause|Key point|الشرح
+T Viral hepatitis|A & B|أشهر سبب. الفيروس بيلتهب الكبد، والدكتورة ذكرت A و B
+T Alcoholic hepatitis|Alcohol|الكحول (alcohol) بيضرّ خلايا الكبد وبيلتهبها. فالكبد بتقل كفاءتها بمعالجة البيليروبين
+T DILI|Drug-induced liver injury|بعض الأدوية أو نواتجها سامّة للكبد، متل acetaminophen
+T Autoimmune hepatitis|Immune attack|الجهاز المناعي بيهاجم خلايا الكبد
+T Cirrhosis|Fibrosis|البنية بتتلف بالـ fibrosis، فالخلايا بتقدر تلقط وتربط وتطرح أقل
+T NAFLD|Fat liver (non-alcoholic)|دهون بالكبد مش من الكحول، وبتتلف الخلايا
+# Labs (Very Important)
+- ^^ALT / AST^^ : ++↑++ || إنزيمات الكبد بتطلع للدم لما الخلايا بتتأذى
+- ^^Bilirubin^^ : ++mixed elevation++ ~~(conjugated + unconjugated)~~ || لأنو الخلل بكل الخطوات، فالنوعين بيعلوا
+- ^^Doctor^^ : ++know enzyme each type++ || لازم تحفظي أي إنزيم لأي نوع، عشان الـ case
+# Chapter MCQs (Very Important)
+M Patient with hepatitis: raised enzymes?|ALT / AST|ALP / GGT|Reticulocytes|Haptoglobin|الخلايا الملتهبة بتحرّر ALT و AST
+M Bilirubin pattern in hepatocellular jaundice?|Mixed elevation|Unconjugated only|Conjugated only|Normal|الخلل بالالتقاط والربط والطرح، فالنوعين بيعلوا
+M Why cirrhosis causes jaundice?|Fibrosis reduces uptake, conjugation, excretion|Bile stones|RBC destruction|Low albumin|الليف بيخرّب بنية الكبد، فالخلايا بتشتغل أقل
+M Which cause is non-alcoholic fat accumulation?|NAFLD|Alcoholic hepatitis|DILI|PSC|دهون بالكبد مش من الكحول
+`,hl:''},
+{ar:'اليرقان بعد الكبد (انسدادي)',en:'Post-hepatic (Obstructive)',
+body:`
+# Post-hepatic (Very Important)
+- ^^Mechanism^^ : ++blocked bile flow++ || الصفرا ما عم تقدر تمشي للأمعاء
+- ^^Cholestatic^^ = ++obstructive++ || cholestatic وobstructive معناهن نفس الشي: الصفرا محبوسة ومش قادرة تنزل للأمعاء
+- ^^Result^^ : ++conjugated bilirubin ↑ blood++ || البيليروبين conjugated بيرجع للدم
+# Causes (Very Important)
+T Cause|Key point|الشرح
+T Gallstones|Stone blocks duct|الحصوة بتسدّ القناة، وبيكون في RUQ pain
+T Cholangiocarcinoma|Bile duct tumour|ورم بالقناة الصفراوية بيسدّها من جوّا. فالصفرا ما بتنزل للأمعاء
+T Pancreatic head cancer|Head compresses duct|رأس البنكرياس جنب القناة، فالورم بيضغط عليها
+T PSC|Chronic ⟶ inflammation ⟶ fibrosis ⟶ strictures|مرض مزمن بيلتهب القنوات وبيتليّف وبيضيّقها بأماكن كتيرة
+# Symptoms (Very Important)
+- ^^Pale stool^^ : ++no stercobilin++ || ما وصل صفرا للأمعاء، فما في stercobilin
+- ^^Dark urine^^ : ++conjugated bilirubin++ ~~(tea color)~~ || الـ conjugated بيدوب بالماي، فالكلية بتطلّعو بالبول وبيصير متل الشاي
+- ^^Pruritus^^ : ++bile salts++ ~~(lysophosphatidic acid)~~ || المواد بتتراكم بالجلد وبتعمل حكة
+# Labs (Very Important)
+- ^^Conjugated bilirubin^^ : ++↑++ || الصفرا مسدودة، فالـ conjugated اللي صنعتو الكبد ما عم يلاقي طريق للأمعاء، فبيرجع للدم وبيعلى
+- ^^ALP + GGT^^ : ++↑++ ~~(Gamma glutamyl transferase)~~ || إنزيمات القنوات الصفراوية. لازم تحفظي ALP و GGT مع النوع هيدا
+# Chapter MCQs (Very Important)
+M High ALP + GGT + pale stool + pruritus?|Post-hepatic cholestasis|Hemolytic|Hepatitis|G6PD|الإنزيمات والبراز الفاتح والحكة كلها بتدلّ على انسداد
+M Why urine becomes dark in obstruction?|Conjugated bilirubin water soluble, kidney excretes|Urobilinogen ↓|Hemoglobin in urine|Albumin leak|الـ conjugated بيدوب بالماي فبيطلع بالبول
+M Why pale stool?|No stercobilin|Excess stercobilin|Excess biliverdin|Low albumin|الصفرا ما وصلت للأمعاء
+M Which disease causes multiple bile duct strictures?|PSC|Gallstones|NAFLD|Malaria|الالتهاب المزمن بيعمل fibrosis وتضيّق
+`,hl:''},
+{ar:'الأعراض والعلامات',en:'Clinical Features',
+body:`
+# Symptoms (Very Important)
+IMG cls
+- ^^Yellow^^ : ++skin + sclera++ || أول علامة بتبين. لأنو البيليروبين أصفر وبيترسّب بالجلد وببياض العين
+- ^^Dark urine^^ : ++conjugated bilirubin++ || الـ conjugated بيدوب بالماي، فالكلية بتطلّعو بالبول وبيصير غامق متل الشاي
+- ^^Pale stools^^ : ++lack stercobilin++ || لأنو الصفرا ما وصلت للأمعاء، فما في stercobilin. وهو اللي بيعطي البراز اللون البني، فبيطلع فاتح
+- ^^Itching^^ : ++bile salts++ || أملاح الصفرا بتتراكم بالجلد، فبتسبّب حكة. وهيدا بالانسداد بشكل خاص
+- ^^Fatigue + nausea^^ : ++viral hepatitis++ ~~(pre-jaundice)~~ || بالـ hepatitis بيتعب المريض حتى قبل ما يبين الاصفرار
+- ^^RUQ pain^^ : ++stones, hepatitis++ ~~(Right Upper Quadrant)~~ || وجع أعلى البطن عاليمين (Right Upper Quadrant) لأنو الكبد والمرارة هونيك. بيصير بالحصوات أو الـ hepatitis
+- ^^Note^^ : ++features vary++ ~~(type + cause, may overlap)~~ || الأعراض بتختلف حسب النوع والسبب، وممكن تتداخل
+# Signs (Very Important)
+T Sign|Link|الشرح
+T Hepatomegaly|Liver disease|الكبد بتكبر (hepatomegaly) لما تمرض. وهي علامة عامة على مرض كبد
+T Splenomegaly|Hemolytic|الطحال هو اللي بيهدم الـ RBC. وإذا الهدم زاد، بيكبر. عشان هيك splenomegaly بتدلّ على hemolytic
+T Scratch marks|Cholestasis|المريض بيحكّ كتير، فبيطلع خدوش
+T Stigmata chronic liver disease|Chronic|هيدي علامات بتظهر بس لما المرض كبد مزمن (chronic)، مش الحاد
+T Murphy's sign|Cholecystitis|بالمعاينة عالـ RUQ، المريض بيوقف الشهيق
+- ^^Normal liver^^ : ++12–14 cm++ || الحجم الطبيعي للكبد 12 لـ 14 سم. إذا أكبر بنقول hepatomegaly
+# Stigmata (Very Important)
+- ^^Hands^^ : ++clubbing, Dupuytren's contracture, leuconychia++ ~~(palmar erythema, flapping tremor)~~ || هيدي علامات اليد بالمرض المزمن: أصابع مدوّرة (clubbing)، وتليّف براحة اليد بيسحب الأصابع (Dupuytren's)، وأظافر بيضا (leuconychia)، واحمرار الكف (palmar erythema)، ورجفة اليد (flapping tremor)
+- ^^Face^^ : ++spider naevi, xanthelasma++ ~~(parotid swelling)~~ || علامات الوجه: عروق دقيقة عالجلد بشكل عنكبوت (spider naevi)، ورواسب دهنية حوالين العين (xanthelasma)، وانتفاخ الغدّة النكفية (parotid)
+- ^^Chest^^ : ++gynecomastia, loss body hair++ || بالصدر: تضخّم الثدي عند الرجال (gynecomastia) وتساقط شعر الجسم (loss of body hair)، لأنو الكبد المريضة ما بتضبط الهرمونات
+- ^^Abdomen^^ : ++ascites, caput medusae++ ~~(testicular atrophy)~~ || بالبطن: استسقاء (ascites)، وأوردة منتفخة حوالين السرّة (caput medusae)، وضمور الخصيتين (testicular atrophy). لأنو ضغط الوريد البابي بيعلى وتوازن الهرمونات بيختلّ
+- ^^Others^^ : ++foetor hepaticus, encephalopathy++ ~~(bruising, oedema)~~ || رائحة نفَس حلوة مميّزة (foetor hepaticus)، وتخريف أو تغيّر وعي (encephalopathy)، وكدمات وتورّم الأرجل. كلها علامات فشل الكبد
+- ^^Fever + pain + jaundice^^ ⟶ ++cholangitis++ || الثلاثة مع بعض بيدلّوا على التهاب القنوات
+# Chapter MCQs (Very Important)
+M Splenomegaly in jaundice suggests?|Hemolytic|Obstructive|NAFLD|DILI|الطحال بيكبر لأنو بيهدم الـ RBC
+M Murphy's sign indicates?|Cholecystitis|Hepatitis|Cirrhosis|Malaria|بالمعاينة عالـ RUQ بيوقف المريض شهيقو
+M Scratch marks point to?|Cholestasis|Hemolysis|Hepatitis A|G6PD|الحكة من أملاح الصفرا
+M Fatigue before yellowing, viral picture?|Hepatitis|PSC|Gallstone|Thalassemia|بالـ hepatitis بيتعب المريض قبل الاصفرار
+`,hl:''},
+{ar:'مقاربة المريض: القصة والفحص',en:'Approach: History & Examination',
+body:`
+# History (Very Important)
+- ^^Itch^^ : ++cholestasis++ || الحكة بتدلّ على cholestasis، يعني في احتباس صفرا
+- ^^Dark urine + pale stools^^ : ++obstruction++ || البول الغامق مع البراز الفاتح بيدلّوا على انسداد، لأنو الـ conjugated طلع بالبول وما وصل للأمعاء
+- ^^Abdominal pain^^ : ++gallstones++ || وجع البطن بيخلّينا نفكّر بالحصوات (gallstones)
+- ^^Fever + rigors^^ : ++cholangitis++ || الحرارة مع الرعشة (rigors) بتدلّ على التهاب القنوات الصفراوية (cholangitis)، يعني في جراثيم
+- ^^Weight loss^^ : ++chronic liver disease++ || النحول بيدلّ على مرض كبد مزمن، لأنو الجسم عم يخسر وزن مع الوقت
+- ^^Dry eyes + dry mouth^^ : ++Sjögren++ ~~(autoimmune ⟶ PBC)~~ || مرض مناعي ممكن يترافق مع أمراض كبد
+- ^^Recent drugs^^ : ++ask first++ ~~(OTC + herbal)~~ || أول شي بنسأل عن كل الأدوية، حتى اللي بتنباع بدون وصفة (OTC) والأعشاب. لأنو كتير أدوية بتضرّ الكبد
+# Other History (Very Important)
+T Ask|Why|الشرح
+T Alcohol|Alcoholic hepatitis|الكحول (alcohol) بيضرّ الكبد. فبنسأل عن الشرب لنحسب alcoholic hepatitis
+T IV drugs / transfusion|Viral hepatitis|الحقن الوريدية ونقل الدم بينقلوا فيروسات الكبد (viral hepatitis) بالدم
+T Travel + birth country|Hepatitis A / E|بعض البلاد فيها hepatitis A و E بنسبة أعلى. فبلد الولادة والسفر بيفرقوا بالتشخيص
+T Metabolic syndrome ± obesity|NAFLD|البدانة والسكري والضغط بيعملوا دهون بالكبد (NAFLD). فبنسأل عن metabolic syndrome
+T Autoimmune disease|Autoimmune liver disease|ممكن يترافق مع التهاب كبد مناعي
+T IBD|PSC|مرضى IBD عندن خطر أعلى لـ PSC. هي ارتباط مهم، فبنسأل عنو
+T Family history|Liver / autoimmune / metabolic|بعض أمراض الكبد وراثية أو مناعية أو أيضية. فبنسأل إذا حدا بالعيلة عندو
+- ^^Asymptomatic^^ : ++abnormal LFTs routine blood test++ || ممكن المريض ما يشتكي وطلعت LFTs عالية بفحص روتيني
+# Examination (Very Important)
+- ^^Vitals^^ : ++full++ || بنقيس كل العلامات الحيوية (full vitals): الحرارة والنبض والضغط
+- ^^Abdomen^^ : ++liver, spleen, gallbladder++ || بنفحص الكبد والطحال والمرارة بالجسّ. لنشوف إذا في تضخّم
+- ^^Skin^^ : ++spider naevi, bruises++ ~~(clotting factors made liver)~~ || الكدمات لأنو الكبد بتصنع عوامل التخثر
+- ^^Signs obstruction^^ : ++search++ || بنفتّش عن علامات الانسداد متل الحكّ والبول الغامق والبراز الفاتح
+# Chapter MCQs (Very Important)
+M Patient with dry eyes, dry mouth and cholestatic LFTs?|Sjögren-associated PBC|Gallstones|NAFLD|Hemolysis|مرض مناعي ممكن يترافق مع PBC
+M IBD patient with cholestasis. Link?|PSC|Hepatitis A|G6PD|DILI|في ارتباط مهم بين IBD و PSC
+M Why bruises in liver disease?|Liver makes clotting factors|Low RBC|High ALP|Albumin high|الكبد بتصنع عوامل التخثر
+M Fever + rigors + RUQ pain + jaundice?|Cholangitis|Hepatitis A|Pre-hepatic|NAFLD|التهاب القنوات
+`,hl:''},
+{ar:'الفحوصات',en:'Investigations',
+body:`
+# Baseline Labs (Very Important)
+- ^^CBC^^ : ++baseline++ || أول فحص دم عام (CBC). بيساعدنا نشوف إذا في فقر دم أو تكسّر
+- ^^LFTs^^ : ++ALT, AST, ALP, GGT++ || هيدي إنزيمات الكبد والقنوات. ALT و AST للخلايا، وALP و GGT للانسداد
+- ^^Bilirubin^^ : ++total + direct++ || بنطلب البيليروبين الكلي والمباشر. والفرق بينهن بيعطينا الـ indirect
+- ^^Direct^^ = ++conjugated++ || المباشر (direct) هو الـ conjugated. وغير المباشر (indirect) هو الـ unconjugated. الدكتورة كتبتها عالشريحة
+- ^^Indirect^^ = ++unconjugated++ || غير المباشر هو الـ unconjugated
+- ^^Coagulation profile^^ : ++liver damage ⟶ clotting slow++ || الكبد بتصنع عوامل التخثر، فإذا تأذّت الدم بيتأخر بالتخثر
+- ^^Viral markers^^ : ++HBV, HCV++ || فيروسات التهاب الكبد B و C (HBV, HCV). بنطلبها لنعرف إذا السبب فيروسي
+# Imaging (Very Important)
+- ^^Abdominal ultrasound^^ : ++first line++ || الإيكو هو أول تصوير لأنو بسيط وآمن وبدون إشعاع. بيشوف إذا القنوات متوسّعة
+- ^^CT, MRI / MRCP^^ : ++obstruction suspected++ ~~(Magnetic Resonance Cholangiopancreatography)~~ || إذا شكّينا بانسداد منعمل CT أو MRI / MRCP. الـ MRCP هو تصوير بالرنين للقنوات الصفراوية والبنكرياس
+# Special Tests (Very Important)
+T Test|Target|الشرح
+T Autoimmune markers|Immune attack liver, ducts|بنطلبها لما بنشك إنو الجهاز المناعي عم يهاجم الكبد أو القنوات الصفراوية
+T Serum ferritin|Hemochromatosis|تراكم زايد للحديد بالجسم، وبيرسب بالكبد
+T Ceruloplasmin|Wilson's disease|وراثي، النحاس بيتراكم بالكبد والدماغ
+T Liver biopsy|Selected cases|بنعمل خزعة (biopsy) بحالات مختارة بس، لما باقي الفحوصات ما بتعطي جواب
+# Approach Flow (Very Important)
+- ^^Start^^ : ++history + liver US + urinalysis++ ~~(bilirubin / urobilinogen)~~ || منبدأ بالقصة وإيكو الكبد وتحليل البول (للبيليروبين والـ urobilinogen). وبعدين منتبع المخطط حسب النتيجة
+- ^^Isolated bilirubin ↑, other LFTs normal^^ ⟶ ++pre-hepatic++ || إذا البيليروبين لحاله طالع والإنزيمات التانية طبيعية، فالنوع pre-hepatic. لأنو الكبد سليمة
+- ^^Unconjugated ↑^^ ⟶ ++haemolysis screen++ ~~(blood film, reticulocytes, haptoglobin, LDH)~~ || إذا الـ unconjugated هو اللي طالع، منفحص إذا في تكسّر: صورة دم (blood film)، وعدد reticulocytes، وhaptoglobin، وLDH
+- ^^Positive^^ ⟶ ++haemolysis++ ~~(Coombs test)~~ || إذا الفحوصات إيجابية يعني في hemolysis فعلاً، وبنعمل Coombs test لنعرف السبب
+- ^^Negative^^ ⟶ ++Gilbert syndrome++ || إذا سلبية، فالسبب Gilbert syndrome. وهي حالة بسيطة وشائعة
+- ^^Conjugated ↑ isolated^^ ⟶ ++Dubin–Johnson / Rotor++ ~~(very rare)~~ || إذا الـ conjugated لحالو طالع بدون باقي الإنزيمات، بتكون Dubin–Johnson أو Rotor. وهني نادرين كتير
+- ^^Conjugated ↑ + abnormal enzymes, no biliary disease^^ ⟶ ++hepatic++ || إذا الـ conjugated طالع مع إنزيمات غير طبيعية وما في مرض بالقنوات، فالنوع hepatic. لأنو الخلل بخلايا الكبد
+- ^^Hepatic work-up^^ : ++prothrombin time, viral serology, autoantibodies, ceruloplasmin, iron studies++ || بنكمّل فحوصات السبب: prothrombin time (شدّة المرض)، وviral serology، وautoantibodies، وceruloplasmin، وiron studies
+- ^^Also^^ : ++drugs, sepsis, congestion++ || ننتبه للأدوية والتسمّم والاحتقان
+- ^^Conjugated ↑ + dilated bile ducts^^ ⟶ ++post-hepatic++ ~~(MRCP / CT / EUS)~~ || إذا الـ conjugated طالع مع قنوات صفراوية متوسّعة، فالنوع post-hepatic. وبنكمّل بـ MRCP أو CT أو EUS
+- ^^Gilbert^^ : ++unconjugated > 20 μmol/L (1.2 mg/dL)++ ~~(conjugated < 20% total)~~ || Gilbert: الـ unconjugated فوق 20 μmol/L (1.2 mg/dL) والـ conjugated أقل من 20% من الكلي. يعني أغلب البيليروبين unconjugated
+# Chapter MCQs (Very Important)
+M First-line imaging in jaundice?|Abdominal ultrasound|MRCP|CT|Liver biopsy|هو الأول لأنو بسيط وآمن
+M Ceruloplasmin is requested for?|Wilson's disease|Hemochromatosis|PBC|Gilbert|بروتين بينقل النحاس
+M Isolated unconjugated rise, hemolysis screen negative?|Gilbert syndrome|Dubin–Johnson|PSC|Cirrhosis|بدون hemolysis وإنزيمات طبيعية
+M Direct bilirubin means?|Conjugated|Unconjugated|Biliverdin|Urobilin|المباشر هو conjugated
+`,hl:''},
+{ar:'العلاج',en:'Management',
+body:`
+# Treat Cause (Very Important)
+T Cause|Treatment|الشرح
+T Hemolysis|Treat underlying disorder + transfusion if needed|منعالج السبب، وإذا لزم منعطي دم
+T Hepatitis|Antiviral therapy + supportive care|التهاب الكبد الفيروسي بنعالجو بمضاد فيروسات (antiviral) وعناية داعمة (supportive care)
+T Alcoholic hepatitis|Stop alcohol + steroids severe cases|بنوقف الكحول، والستيرويد للشديدة بس
+T Obstruction stones|ERCP|Endoscopic Retrograde Cholangiopancreatography
+T Obstruction malignancy|Surgery|إذا السبب ورم، الجراحة (surgery) هي العلاج
+T Obstruction strictures|Stenting|stenting يعني نحطّ دعامة ليضل المجرى مفتوح لما يكون في تضيّق
+# Supportive Care (Very Important)
+- ^^Hydration + nutrition^^ : ++supportive++ || السوائل والتغذية بيدعموا المريض بغضّ النظر عن السبب
+- ^^Pruritus^^ : ++cholestyramine++ || دواء بيرتبط بالأحماض الصفراوية بالأمعاء وبيمنع إعادة امتصاصها، فبتخف الحكة
+- ^^Vitamins^^ : ++A, D, E, K++ ~~(cholestasis)~~ || فيتامينات ذايبة بالدهون، بتقلّ لأنو الدهون ما بتنمتص بالانسداد
+- ^^Evidence^^ : ++history + exam guide tests++ || بنبني اختيار الفحوصات عالقصة والفحص السريري، مش نطلب كلشي عشوائي
+- ^^Liver biochemistry^^ : ++hepatocellular / cholestatic++ || الـ liver biochemistry بيفرّق بين النمط hepatocellular (ALT / AST) والنمط cholestatic (ALP / GGT)
+- ^^Ultrasound^^ : ++first imaging biliary obstruction++ || إذا في شك بانسداد صفراوي، الإيكو هو أول تصوير
+# Chapter MCQs (Very Important)
+M Drug for cholestatic pruritus?|Cholestyramine|Steroid|Antiviral|Vitamin K|بيرتبط بالأحماض الصفراوية ويمنع امتصاصها
+M Treatment of stone obstruction?|ERCP|Surgery|Steroid|Transfusion|بنزيل الحصوة بالمنظار
+M Why vitamins A D E K needed in cholestasis?|Fat-soluble, poor fat absorption|Water soluble|Raised bilirubin|Hemolysis|الدهون ما بتنمتص بدون صفرا
+M Severe alcoholic hepatitis treatment?|Stop alcohol + steroids|Antiviral|Stenting|Transfusion|وقف الكحول والستيرويد للشديدة
+`,hl:''},
+{ar:'الوقاية والسلامة (قراءة)',en:'Prevention & Safety (Read Only)',
+body:`
+# Prevention (Read Only)
+- ^^Primary^^ : ++vaccination A + B++ ~~(safe injection, safe sex, no sharing needles)~~ || الوقاية الأولية قبل ما يصير المرض: لقاح A و B، وحقن آمنة، وجنس آمن، وما منشارك الإبر أو الأغراض الملوّثة بالدم
+- ^^Secondary^^ : ++early detection viral hepatitis++ ~~(screening high-risk, early investigation)~~ || الوقاية الثانوية بتكشف المرض بدري: بنكشف الـ viral hepatitis بكير، وبنفحص الفئات الخطرة، وبنحقّق باليرقان الغامض بسرعة
+- ^^Tertiary^^ : ++prevent complications chronic liver disease++ ~~(nutrition, follow-up, monitor liver failure)~~ || الوقاية الثالثية بعد ما صار المرض: منمنع مضاعفات مرض الكبد المزمن، ومنتابع التغذية، ومنراقب فشل الكبد
+- ^^Promotion^^ : ++safe food + water, responsible alcohol++ ~~(avoid hepatotoxic drugs)~~ || توعية الناس: أكل وماي آمنين، وشرب كحول بمسؤولية، وتجنّب الأدوية المؤذية للكبد، ووزن صحي
+# Patient Safety (Read Only)
+- ^^Red flags^^ : ++altered mental status, bleeding, severe abdominal pain++ ~~(fever + jaundice, hypotension, rapidly worsening)~~ || هيدي علامات خطر بتستدعي إحالة عاجلة: تغيّر وعي، نزف، وجع بطن شديد، حرارة مع يرقان، هبوط ضغط، يرقان بيزيد بسرعة
+- ^^Check^^ : ++drugs incl. OTC + herbal++ ~~(monitor coagulation)~~ || بنتأكد من كل الأدوية (OTC وأعشاب)، وبنراقب التخثر لأنو الكبد المريضة بتصنّع عوامل تخثر أقل
+# Ethics + Law + AI (Read Only)
+- ^^Ethics^^ : ++autonomy, beneficence, non-maleficence, confidentiality++ ~~(informed consent ERCP / biopsy)~~ || المبادئ الأخلاقية: احترام قرار المريض، وفعل الخير، وعدم الأذى، والسرّية، وموافقة المريض قبل ERCP أو الخزعة
+- ^^AI^^ : ++supports, not replaces++ ~~(clinical judgment)~~ || الذكاء الاصطناعي بيساعد بقراءة الفحوصات والصور، بس ما بيحلّ مكان الحكم السريري للدكتور
+`,hl:''},
+{ar:'أهم النقاط (HIGH YIELDS)',en:'HIGH YIELDS',
+body:`
+# Final Lines (Very Important)
+- ^^Jaundice^^ ⟶ ++bilirubin ↑++ || اليرقان يعني بيليروبين عالي بالدم. هيدا التعريف
+- ^^Classify^^ ⟶ ++pre-hepatic / hepatic / post-hepatic++ || بنصنّف اليرقان حسب المكان: قبل الكبد، أو بالكبد، أو بعد الكبد
+- ^^Conjugated^^ ⟶ ++dark urine, pale stool++ || لما يعلى الـ conjugated، بيطلع بالبول فبيغمّق، وما بيوصل للأمعاء فالبراز بيفتّح
+- ^^Obstructive^^ ⟶ ++↑ ALP, GGT++ || إذا انسداد، بيرتفعوا ALP و GGT لأنو هني إنزيمات القنوات الصفراوية
+- ^^Hepatitis^^ ⟶ ++↑ ALT / AST++ || إذا hepatitis، بيرتفعوا ALT و AST لأنو هني إنزيمات خلايا الكبد
+- ^^Hemolytic^^ ⟶ ++unconjugated ↑, LFTs normal, reticulocytes ↑++ || بالـ hemolytic: unconjugated عالي، والـ LFTs طبيعية، والـ reticulocytes عالية
+- ^^Always start^^ ⟶ ++history, LFTs, ultrasound++ || دايماً منبدأ بالقصة (history) وفحوصات الكبد (LFTs) والإيكو (ultrasound)
+- ^^Reticulocytes^^ ⟶ ++marrow stimulation++ || الـ reticulocytes بتعلى لأنو النخاع بيتحفّز يطلّع RBC جديدة
+- ^^Cholestyramine^^ ⟶ ++pruritus++ || الـ cholestyramine دوا للحكة لأنو بيرتبط بالأحماض الصفراوية
+- ^^Fat-soluble vitamins^^ ⟶ ++A, D, E, K++ || الفيتامينات A, D, E, K ذايبة بالدهون وبتنقص بالـ cholestasis
+`,hl:''},
+{ar:'ملاحظات الدكتورة (EXTRAs)',en:'EXTRAs',
+body:`
+# Extras (Very Important)
+- ^^Doctor^^ : ++case style question++ ~~(find jaundice cause)~~ || الدكتورة قالت السؤال بيعطي case
+- ^^Viral hepatitis^^ : ++A + B++ || الدكتورة قالت إنو اليرقان غالباً بيصير مع التهاب الكبد الفيروسي A و B. حفظيهم
+- ^^Stercobilin^^ : ++brown stool++ || الـ stercobilin هو المسؤول عن اللون البني الطبيعي للبراز. إذا غاب، البراز بيصير فاتح
+- ^^Know enzymes^^ : ++each type++ || لازم نحفظ أي إنزيم بيعلى بأي نوع: ALT / AST للـ hepatitis، وALP / GGT للانسداد
+- ^^Indirect question^^ : ++post-hepatic cause cases++ ~~(not just term)~~ || الدكتورة قالت ممكن السؤال ما يسأل المصطلح مباشرة، بس يعطي حالات مرضية بتسبّب النوع post-hepatic
+`,hl:''},
+{ar:'Cheat Code: أسئلة متوقعة',en:'Cheat Code',
+body:`
+# Cases (Very Important)
+Q Lecture Q1 : Dark urine in jaundice is caused by?|Urobilinogen (lecture quiz answer)|الكويز بالمحاضرة مظلّل Urobilinogen. وبشريحة الأعراض كتبت dark urine = conjugated bilirubin. فإذا الخيارات فيها conjugated bilirubin اختاريه، وإذا فيها urobilinogen بالـ quiz نفسو اختاريه
+Q Lecture Q2 : Jaundice defined elevated?|Bilirubin|اليرقان هو اصفرار بسبب ارتفاع البيليروبين بالدم، وهيك عرّفتو الدكتورة
+Q Lecture Q3 : High ALP, high GGT, pale stool, pruritus?|Post-hepatic cholestasis|ALP و GGT عاليين والبراز فاتح والحكة، كلها علامات انسداد الصفرا يعني post-hepatic
+Q Jaundice, normal LFTs, high reticulocytes?|Pre-hepatic hemolytic|الكبد سليمة والـ LFTs طبيعية، والـ RBC عم تنهدم فالنخاع بيطلّع reticulocytes. يعني pre-hepatic
+Q Fava beans + jaundice?|G6PD deficiency|إنزيم G6PD ناقص، والفول بيعمل oxidative stress فبتتكسّر الـ RBC
+Q Hepatitis: enzymes?|ALT / AST|الخلايا الملتهبة بتحرّر ALT و AST للدم
+Q Pancreatic head tumour + jaundice?|Post-hepatic|رأس البنكرياس جنب القناة، فالورم بيضغط عليها وبيسدّها
+Q Brown stool pigment?|Stercobilin|جراثيم الأمعاء بتحوّل urobilinogen لـ stercobilin وبيعطي البراز لونو البني
+Q Cholestasis itch Rx?|Cholestyramine|بيرتبط بالأحماض الصفراوية بالأمعاء وبيمنع إعادة امتصاصها، فبتخف الحكة
+`,hl:''}
+];
+
+const STORY={
+"Definition & Bilirubin Metabolism":`اليرقان (jaundice) يعني اصفرار الجلد وبياض العين (sclera) والأغشية المخاطية (mucous membranes).
+والسبب دايماً بيليروبين (bilirubin) عالي بالدم، فوق 40 μmol/L أو 2.5 mg/dL.
+يعني في خلل بالإنتاج (production) أو التمثيل (metabolism) أو الطرح (excretion).
+طيب كيف بيتكوّن البيليروبين؟ أول شي كريات الدم الحمرا (RBC) بتتكسّر.
+والـ hemoglobin (Hb) بينقسم لـ heme و globin.
+والـ heme بيتحوّل لـ biliverdin وبعدين لـ unconjugated bilirubin.
+هالنوع ما بيدوب بالماي، فبيركب عالـ albumin ليوصل للكبد.
+الكبد بتلقطو (hepatic uptake)، وبتربطو بإنزيم (UDP-glucuronyl transferase) مع glucuronic acid.
+فبيصير conjugated وبيدوب بالماي، وبيطلع مع الصفرا (bile) للأمعاء.
+جراثيم الأمعاء بتحوّلو لـ urobilinogen، ومعظمو بيصير stercobilin وهو اللي بيعطي البراز لونو البني.
+جزء صغير بيرجع امتصاص للدم، يا بيرجع عالكبد يا بيروح عالكلية وبيصير urobilin.
+عشان هيك أي خلل بأي خطوة بيعمل يرقان.`,
+"Pre-hepatic (Hemolytic)":`أول نوع هو قبل الكبد (pre-hepatic) أو الانحلالي (hemolytic).
+هون الكبد سليمة (normal liver)، بس الـ RBC عم تتكسّر أسرع من الطبيعي.
+فبيتكوّن بيليروبين كتير والكبد ما بتلحّق، فبيعلى الـ unconjugated bilirubin.
+والـ LFTs بتضل طبيعية (normal) لأنو الكبد مش مريضة.
+والنخاع (bone marrow) بيحسّ إنو الـ RBC عم تنقص، فبيطلّع RBC غير ناضجة اسمها reticulocytes، فبتعلى.
+الأسباب: hemolytic anemia، والملاريا (malaria) لأنو الطفيلي بيدخل الـ RBC وبيتكاثر وبيفرطها.
+ونقص إنزيم (G6PD deficiency)، هالإنزيم بيحمي الـ RBC من الضرر التأكسدي (oxidative stress)، وإذا ناقص أي trigger متل الأدوية أو الالتهاب أو الفول (fava beans) بيكسّرها.
+وكمان thalassemia.
+والدكتورة قالت السؤال بيعطي case مع LFTs طبيعية، ولازم نعرف السبب.`,
+"Hepatocellular (Intra-hepatic)":`النوع التاني داخل الكبد (hepatocellular).
+هون خلايا الكبد نفسها ملتهبة أو متضرّرة، فما بتلقط ولا بتربط ولا بتطرح البيليروبين منيح.
+الأسباب: التهاب الكبد الفيروسي (viral hepatitis)، والدكتورة ذكرت A و B.
+والكحول (alcoholic hepatitis)، والأدوية السامّة للكبد (DILI) متل acetaminophen.
+والالتهاب المناعي (autoimmune hepatitis)، والتشمّع (cirrhosis) لأنو الـ fibrosis بيخرّب البنية.
+والكبد الدهني (NAFLD) وهو دهون مش من الكحول.
+وبالتحاليل: ALT و AST بيعلوا، والبيليروبين بيعلى النوعين (mixed elevation).
+والدكتورة قالت لازم نحفظ أي إنزيم لأي نوع.`,
+"Post-hepatic (Obstructive)":`النوع التالت بعد الكبد (post-hepatic) أو الانسدادي (obstructive / cholestatic).
+هون الصفرا ما عم تقدر تمشي للأمعاء لأنو في سدّ.
+الأسباب: حصوات (gallstones)، وورم القنوات (cholangiocarcinoma)، وسرطان رأس البنكرياس (pancreatic head cancer).
+والتهاب مزمن بالقنوات (PSC) بيعمل fibrosis وتضيّق بأماكن كتيرة.
+فالـ conjugated bilirubin بيرجع للدم، وبما إنو بيدوب بالماي الكلية بتطلّعو بالبول فبيصير متل الشاي.
+والبراز بيصير فاتح (pale stool) لأنو ما في stercobilin.
+والحكة (pruritus) من أملاح الصفرا.
+وبالتحاليل: conjugated bilirubin عالي، وكمان ALP و GGT (Gamma glutamyl transferase).`,
+"Clinical Features":`الأعراض (symptoms): اصفرار الجلد، بول داكن (dark urine)، براز فاتح (pale stool)، حكة (itching)، تعب وغثيان (fatigue, nausea) خصوصاً بالـ viral hepatitis قبل الاصفرار، ووجع RUQ بالحصوات أو الـ hepatitis.
+والعلامات (signs): كبر الكبد (hepatomegaly)، وكبر الطحال (splenomegaly) بالـ hemolytic.
+وخدوش الحكّ (scratch marks) بالـ cholestasis.
+وعلامات المرض المزمن (stigmata) متل spider naevi و palmar erythema و clubbing.
+وعلامة (Murphy's sign) بالتهاب المرارة (cholecystitis).
+وحجم الكبد الطبيعي 12 لـ 14 سم.
+وإذا اجتمع حرارة ووجع بطن ويرقان منفكّر بالتهاب القنوات (cholangitis).`,
+"Approach: History & Examination":`بالقصة (history) منسأل عن الحكة والبول الداكن والبراز الفاتح ووجع البطن (gallstones).
+وحرارة مع رعشة (fever + rigors) بتدلّ على cholangitis.
+ونحول (weight loss) بالمرض المزمن، وجفاف العين والفم (Sjögren) المرتبط بـ PBC.
+وبنسأل عن الأدوية الأخيرة، والكحول، والحقن الوريدية ونقل الدم، والسفر وبلد الولادة (hepatitis A و E).
+ومتلازمة الأيض (metabolic syndrome) بتفكّرنا بالـ NAFLD.
+والأمراض المناعية، والـ IBD بيرتبط بـ PSC، وتاريخ العيلة.
+وممكن المريض ما يشتكي وطلعت LFTs عالية بفحص روتيني.
+وبالفحص (examination): العلامات الحيوية، وبطن (كبد، طحال، مرارة)، وجلد (spider naevi وكدمات لأنو الكبد بتصنع عوامل التخثر)، وعلامات انسداد.`,
+"Investigations":`الفحوصات الأساسية: CBC، وLFTs (ALT, AST, ALP, GGT)، وبيليروبين كلي ومباشر.
+المباشر (direct) هو conjugated وغير المباشر (indirect) هو unconjugated.
+وفحص التخثر (coagulation profile) لأنو الكبد بتصنع عوامل التخثر.
+وفحص فيروسات (HBV, HCV).
+والتصوير: أول فحص هو الإيكو (abdominal ultrasound)، وإذا في شك بانسداد منعمل CT أو MRI / MRCP.
+وفحوصات خاصة: autoimmune markers للسبب المناعي، وferritin للـ hemochromatosis، وceruloplasmin للـ Wilson's disease، وخزعة (liver biopsy) لحالات مختارة.
+والمخطط: منبدأ بالقصة والإيكو وتحليل البول.
+إذا البيليروبين لوحدو عالي فهو pre-hepatic وبنفحص الـ hemolysis، وإذا سلبي فـ Gilbert.
+وإذا conjugated عالي مع إنزيمات مرتفعة فهو hepatic.
+وإذا conjugated عالي مع قنوات متوسّعة فهو post-hepatic.`,
+"Management":`منعالج السبب أولاً (treat the underlying cause).
+بالـ hemolysis منعالج المرض وبنعطي دم إذا لزم (transfusion).
+وبالـ hepatitis مضاد فيروسات (antiviral) ودعم.
+وبالـ alcoholic hepatitis منوقف الكحول وبنعطي ستيرويد (steroids) للحالات الشديدة.
+وبالانسداد: ERCP للحصوات، وجراحة (surgery) للأورام، ودعامة (stenting) للتضيّق.
+وبالدعم (supportive care): سوائل وتغذية.
+وللحكة cholestyramine لأنو بيرتبط بالأحماض الصفراوية بالأمعاء وبيمنع إعادة امتصاصها.
+وفيتامينات A, D, E, K بالـ cholestasis لأنها ذايبة بالدهون وامتصاصها بيقلّ.`,
+"Prevention & Safety (Read Only)":`الدكتورة ما ركّزت عليها، بس بنقراها.
+الوقاية الأولية (primary): لقاح A و B، وحقن آمنة، وجنس آمن، وما منشارك الإبر.
+والثانوية (secondary): كشف مبكّر للـ viral hepatitis وفحص الفئات الخطرة.
+والثالثية (tertiary): منع مضاعفات المرض المزمن ومتابعة.
+والعلامات الخطرة (red flags): تغيّر وعي، نزف، ألم بطن شديد، حرارة مع يرقان، هبوط ضغط، يرقان بيزيد بسرعة.
+والذكاء الاصطناعي (AI) بيساعد بس ما بيحلّ مكان الحكم السريري.`,
+"HIGH YIELDS":`أهم شي بالمحاضرة: اليرقان يعني بيليروبين عالي.
+بنصنّفو pre-hepatic أو hepatic أو post-hepatic.
+الـ conjugated بيعمل بول داكن وبراز فاتح.
+الانسداد بيرفع ALP و GGT، والـ hepatitis بيرفع ALT و AST.
+وبنبدأ دايماً بالقصة والـ LFTs والإيكو.`,
+"EXTRAs":`الدكتورة قالت السؤال بيجي case وبنسأل عن السبب.
+وذكرت A و B بالـ viral hepatitis.
+والـ stercobilin هو لون البراز.
+ولازم نحفظ الإنزيمات لكل نوع.`,
+"Cheat Code":`هيدي أسئلة متوقعة. حلّيها وبعدين راجعي الفصول اللي غلطتي فيها.`
+};
+CHAPS.forEach(c=>{c.st=STORY[c.en]||''});
+const TRAP={
+"Definition & Bilirubin Metabolism":"⚠️ الغلط: كل بيليروبين بيدوب بالماي. لا. الـ unconjugated ما بيدوب وبيركب عالـ albumin. الـ conjugated هو اللي بيدوب.",
+"Pre-hepatic (Hemolytic)":"⚠️ الغلط: الكبد مريضة. لا. الكبد سليمة وLFTs طبيعية، والمشكلة بتكسّر RBC.",
+"Hepatocellular (Intra-hepatic)":"⚠️ الغلط: ALP و GGT هني إنزيمات الـ hepatitis. لا. الـ hepatitis بيرفع ALT و AST، وALP و GGT للانسداد.",
+"Post-hepatic (Obstructive)":"⚠️ الغلط: البول الداكن من unconjugated. لا. من الـ conjugated لأنو بيدوب بالماي.",
+"Clinical Features":"⚠️ الغلط: splenomegaly بالانسداد. لا. بالـ hemolytic.",
+"Approach: History & Examination":"⚠️ الغلط: ننسى نسأل عن الأدوية والكحول. لازم نسأل عن الأدوية OTC والـ herbal.",
+"Investigations":"⚠️ الغلط: منبدأ بـ MRCP أو CT. لا. أول تصوير هو الإيكو (ultrasound).",
+"Management":"⚠️ الغلط: نعالج الأعراض بس. لا. أول شي treat the underlying cause.",
+"Prevention & Safety (Read Only)":"⚠️ للقراءة بس، ما ركّزت عليها الدكتورة.",
+"HIGH YIELDS":"⚠️ ALP / GGT = انسداد. ALT / AST = hepatitis.",
+"EXTRAs":"⚠️ الدكتورة بتعطي case وبتسأل عن السبب.",
+"Cheat Code":"⚠️ حلّي بلا ما تقلبي الصفحة."
+};
+CHAPS.forEach(c=>{c.tr=TRAP[c.en]||''});
+const FLASH=[
+["Jaundice","bilirubin ↑ > 40 μmol/L (> 2.5 mg/dL)"],
+["Unconjugated bilirubin","water insoluble, bound albumin"],
+["Conjugation enzyme","UDP-glucuronyl transferase"],
+["Stercobilin","brown stool"],
+["Urobilin","kidney, urine"],
+["Pre-hepatic","RBC breakdown, LFTs normal"],
+["Pre-hepatic labs","unconjugated ↑, reticulocytes ↑"],
+["Why reticulocytes ↑","marrow stimulation"],
+["G6PD triggers","drugs, infection, fava beans"],
+["Malaria","parasite inside RBC ⟶ destroys"],
+["Hepatocellular","impaired uptake, conjugation, excretion"],
+["Hepatocellular labs","ALT / AST ↑, mixed bilirubin"],
+["Hepatocellular causes","viral hepatitis A & B, alcoholic, DILI, autoimmune, cirrhosis, NAFLD"],
+["Post-hepatic","blocked bile flow"],
+["Post-hepatic labs","conjugated ↑, ALP + GGT ↑"],
+["Post-hepatic causes","gallstones, cholangiocarcinoma, pancreatic head cancer, PSC"],
+["Post-hepatic symptoms","pale stool, dark urine, pruritus"],
+["Pruritus cause","bile salts"],
+["Splenomegaly","hemolytic"],
+["Murphy's sign","cholecystitis"],
+["First-line imaging","abdominal ultrasound"],
+["Ceruloplasmin","Wilson's disease"],
+["Ferritin","hemochromatosis"],
+["Cholestyramine","pruritus"],
+["Vitamins cholestasis","A, D, E, K"]
+];
+const QZ=[
+["A 25-year-old man has jaundice, normal LFTs and raised reticulocytes. Most likely type?","Pre-hepatic (hemolytic)","Hepatocellular","Post-hepatic","Cirrhosis"],
+["Patient has high ALP, high GGT, pale stool and pruritus. Most likely type?","Post-hepatic cholestasis","Pre-hepatic","Hepatocellular","Hemolytic anemia"],
+["Jaundice is defined as yellow discoloration due to elevated?","Bilirubin","Creatinine","Albumin","Hemoglobin"],
+["Which enzyme conjugates bilirubin?","UDP-glucuronyl transferase","Lipase","Amylase","Heme oxygenase only"],
+["Bilirubin form carried bound to albumin?","Unconjugated","Conjugated","Urobilin","Stercobilin"],
+["Which pigment gives stool brown color?","Stercobilin","Urobilin","Biliverdin","Heme"],
+["Which lab pattern fits hepatitis?","ALT / AST raised, mixed bilirubin","ALP / GGT raised only","Reticulocytes raised, LFTs normal","Conjugated only"],
+["Why does dark urine occur in obstruction?","Conjugated bilirubin is water soluble","Unconjugated is filtered","Hemoglobin in urine","Albumin leak"],
+["Why reticulocytes ↑ in hemolysis?","Marrow stimulation","Liver damage","Bile blockage","Albumin loss"],
+["Fava beans precipitate hemolysis in?","G6PD deficiency","Thalassemia","Malaria","Cirrhosis"],
+["Which causes pre-hepatic jaundice?","Malaria","Gallstones","Hepatitis A","PSC"],
+["Which causes hepatocellular jaundice?","Viral hepatitis","Gallstones","Pancreatic head cancer","Malaria"],
+["Which causes post-hepatic jaundice?","Pancreatic head cancer","NAFLD","G6PD deficiency","Alcoholic hepatitis"],
+["Multiple bile duct strictures + fibrosis?","PSC","NAFLD","Cirrhosis","Gallstones"],
+["Itching in cholestasis is due to?","Bile salts","Bilirubin only","Reticulocytes","Albumin"],
+["Splenomegaly most suggests?","Hemolytic jaundice","Obstructive","NAFLD","DILI"],
+["Murphy's sign suggests?","Cholecystitis","Hepatitis","Cirrhosis","Hemolysis"],
+["Fever + RUQ pain + jaundice suggests?","Cholangitis","Hepatitis A","Thalassemia","NAFLD"],
+["Normal liver size?","12–14 cm","5–8 cm","20–25 cm","30 cm"],
+["Fatigue before yellowing suggests?","Viral hepatitis","Gallstones","PSC","Pancreatic cancer"],
+["Dry eyes + dry mouth + cholestasis?","Sjögren-associated PBC","Gallstones","G6PD","NAFLD"],
+["IBD patient with cholestasis?","PSC","Hepatitis A","DILI","Thalassemia"],
+["Why bruising in liver disease?","Reduced clotting factors synthesis","Low RBC","High ALP","High albumin"],
+["Metabolic syndrome with raised ALT?","NAFLD","Gallstones","Malaria","PSC"],
+["Direct bilirubin equals?","Conjugated","Unconjugated","Biliverdin","Urobilin"],
+["Why coagulation profile is ordered?","Liver makes clotting factors","Marrow stimulation","Bile reabsorption","Iron overload"],
+["First-line imaging?","Abdominal ultrasound","MRCP","CT","Liver biopsy"],
+["MRCP stands for?","Magnetic Resonance Cholangiopancreatography","Magnetic Retrograde Cholangiography","MRI Renal CP","Mesenteric Resonance CP"],
+["Ceruloplasmin tests for?","Wilson's disease","Hemochromatosis","Gilbert","PBC"],
+["Serum ferritin tests for?","Hemochromatosis","Wilson's disease","PSC","NAFLD"],
+["Isolated unconjugated rise with negative hemolysis screen?","Gilbert syndrome","Rotor","PSC","Cirrhosis"],
+["Very rare isolated conjugated rise?","Dubin–Johnson / Rotor","Gilbert","G6PD","PSC"],
+["Positive hemolysis screen next test?","Coombs test","MRCP","Biopsy","Ceruloplasmin"],
+["Conjugated ↑ + dilated bile ducts?","Post-hepatic","Hepatic","Pre-hepatic","Gilbert"],
+["Gilbert: unconjugated above?","20 μmol/L (1.2 mg/dL)","5 μmol/L","100 μmol/L","2.5 μmol/L"],
+["Treatment of stones obstruction?","ERCP","Surgery","Steroids","Transfusion"],
+["Treatment of malignant obstruction?","Surgery","ERCP","Antivirals","Steroids"],
+["Treatment of strictures?","Stenting","Transfusion","Antivirals","Steroids"],
+["Severe alcoholic hepatitis?","Stop alcohol + steroids","Antiviral","Stenting","Cholestyramine"],
+["Hemolysis treatment?","Treat disorder + transfusion if needed","ERCP","Cholestyramine","Steroids"],
+["Pruritus drug?","Cholestyramine","Vitamin K","Antiviral","Steroid"],
+["Why cholestyramine works?","Binds bile acids, blocks reabsorption","Kills bacteria","Raises albumin","Lowers ALT"],
+["Fat-soluble vitamins?","A, D, E, K","B, C","B12","C only"],
+["Why vitamins low in cholestasis?","Fat malabsorption","Raised albumin","RBC loss","Renal loss"],
+["Which red flag needs urgent referral?","Altered mental status","Mild itch","Normal LFTs","Brown stool"],
+["Which vaccine prevents hepatitis primary?","A and B","C and D","E only","None"],
+["Which test pattern differentiates hepatocellular from cholestatic?","Liver biochemistry","Reticulocytes","CBC","Ferritin"],
+["Small part urobilinogen reabsorbed goes to?","Liver or kidney","Stomach","Spleen","Bone"],
+["Where does heme go first?","Biliverdin","Stercobilin","Urobilin","Albumin"],
+["Which is a DILI example?","Acetaminophen","Fava beans","Alcohol","Gallstone"]
+];
+const EXP=[
+"Hemolysis raises unconjugated bilirubin while the liver is normal.||الكبد سليمة والـ RBC عم تتكسّر، فالنخاع بيطلّع reticulocytes",
+"Obstruction raises ALP, GGT and conjugated bilirubin.||كلها علامات انسداد الصفرا",
+"Jaundice reflects high bilirubin.||هيدا تعريفو",
+"The enzyme attaches glucuronic acid.||بيربط البيليروبين مع glucuronic acid",
+"Unconjugated is water insoluble.||ما بيدوب فبيركب على albumin",
+"Bacteria convert urobilinogen to stercobilin.||منتج جراثيم الأمعاء وبيطلع بالبراز",
+"Hepatitis raises ALT / AST.||الخلايا الملتهبة بتحرّر الإنزيمات",
+"Conjugated is water soluble and excreted by the kidney.||بيدوب بالماي فبيطلع بالبول",
+"Fewer RBCs stimulate marrow.||النخاع بيحسّ بنقص الـ RBC",
+"Enzyme protects RBC from oxidative stress.||الإنزيم بيحمي الـ RBC",
+"Parasite destroys RBC.||الطفيلي بيدخل ويفرط الـ RBC",
+"Liver cells are inflamed.||الخلايا ملتهبة",
+"Mass blocks the bile duct.||الورم بيسدّ القناة",
+"Chronic inflammation causes strictures.||التهاب مزمن بيعمل fibrosis",
+"Bile salts accumulate in skin.||أملاح الصفرا بالجلد",
+"Spleen destroys RBCs.||الطحال بيهدم الـ RBC",
+"Pain on inspiration during RUQ palpation.||بيوقف المريض شهيقو",
+"Triad suggests cholangitis.||الحرارة والألم واليرقان",
+"Normal liver span is 12–14 cm.||الحجم الطبيعي",
+"Hepatitis causes prodromal fatigue.||تعب قبل الاصفرار",
+"Autoimmune link.||مرض مناعي",
+"IBD links with PSC.||ارتباط معروف",
+"Liver makes clotting factors.||الكبد بتصنع عوامل التخثر",
+"Fat accumulation in liver.||دهون بالكبد",
+"Direct means conjugated.||المباشر هو conjugated",
+"Liver makes clotting factors.||الكبد بتصنع عوامل التخثر",
+"Ultrasound is first imaging.||أول تصوير",
+"Magnetic Resonance Cholangiopancreatography.||تصوير الصفراوية",
+"Ceruloplasmin carries copper.||بروتين بينقل النحاس",
+"Iron overload.||تراكم الحديد",
+"No hemolysis, normal enzymes.||بدون hemolysis",
+"Very rare.||نادرة جداً",
+"Coombs test follows positive screen.||فحص تالي",
+"Biliary dilation suggests obstruction.||قنوات متوسّعة",
+"Predominantly unconjugated.||أغلبو unconjugated",
+"ERCP removes stones.||بيزيل الحصوة",
+"Surgery for malignancy.||للورم",
+"Stent keeps lumen open.||دعامة",
+"Stop alcohol and give steroids.||وقف الكحول وستيرويد",
+"Treat disorder, transfuse if needed.||علاج السبب",
+"Cholestyramine binds bile acids.||بيرتبط بالأحماض الصفراوية",
+"Prevents reabsorption.||بيمنع إعادة الامتصاص",
+"Vitamins A D E K are fat soluble.||ذايبة بالدهون",
+"Fat is poorly absorbed without bile.||الدهون ما بتنمتص بدون صفرا",
+"Red flag requires urgent referral.||علامة خطرة",
+"Vaccination prevents hepatitis A and B.||لقاح",
+"Biochemistry differentiates patterns.||نمط الإنزيمات",
+"Small part reabsorbed.||جزء صغير",
+"Heme becomes biliverdin first.||الخطوة الأولى",
+"Acetaminophen is hepatotoxic.||سامّ للكبد"
+];
+
+function storyHTML(s){return esc(s).split('\n').map(l=>'<div class="sl">'+l.replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')+'</div>').join('')}
+const $=s=>document.querySelector(s);
+const SECCOL=['#6b6fb0','#5d86b5','#5c9a82','#a8607a'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(t){
+  return t.replace(/\*\*(.+?)\*\*/g,'<b class="k">$1</b>').replace(/\^\^(.+?)\^\^/g,'<span class="rd">$1</span>').replace(/~~(.+?)~~/g,'<span class="bl">$1</span>').replace(/\+\+(.+?)\+\+/g,'<span class="gr">$1</span>').replace(/⟶/g,'<span class="arrow">⟶</span>');
+}
+function mixed(txt){
+  const parts=esc(txt).split(/([؀-ۿ]+(?:[  ]+[؀-ۿ]+)*)/);
+  return parts.map((p,i)=>{
+    if(i%2) return '<span class="ar">'+p+'</span>';
+    if(!p.trim()) return p;
+    const m=p.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1]+'<bdi dir="ltr">'+colorize(m[2])+'</bdi>'+m[3];
+  }).join('');
+}
+function liHTML(txt){
+  let vi='';
+  if(txt.startsWith('!')){vi='<span class="vi">Very Important</span>';txt=txt.slice(1)}
+  return vi+mixed(txt);
+}
+function fixPre(t){return t.replace(/(^|[\s،.:(])([وبلفك])(?=[A-Za-z0-9])/g,'$1$2 ')}
+function arHTML(t){return esc(fixPre(t)).replace(/[A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*(?: [A-Za-z0-9][A-Za-z0-9\.\-\+\/%≥≤]*)*/g,m=>'<bdi dir="ltr">'+m+'</bdi>')}
+function cellHTML(c){return mixed(c)}
+function titleHTML(h){
+  let vi='';
+  const k=' (Very Important)';
+  if(h.endsWith(k)){h=h.slice(0,-k.length);vi='<span class="vi">Very Important</span>'}
+  return mixed(h)+vi;
+}
+function bodyHTML(body){
+  const lines=body.trim().split('\n');let out='',tc=false,ul=false,tb=false,bx=false,si=0,arCol=false,ncols=0;
+  const closeTc=()=>{if(tc){out+='</div>';tc=false}};
+  const closeUl=()=>{if(ul){out+='</ul>';ul=false}};
+  const closeTb=()=>{if(tb){out+='</tbody></table></div>';tb=false}};
+  const closeBx=()=>{if(bx){out+='</div>';bx=false}};
+  for(const raw of lines){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('IMG ')){closeUl();closeTb();out+='<div class="fig">'+IMGS[l.slice(4).trim()]+'</div>';}
+    else if(l.startsWith('# ')){closeUl();closeTb();closeBx();closeTc();
+      out+='<div class="tc"><div class="sec" style="color:'+SECCOL[si++%4]+'"><span class="tick">✔</span><span>'+titleHTML(l.slice(2))+'</span></div>';tc=true;}
+    else if(l.startsWith('T ')){closeUl();let cells=l.slice(2).split('|');
+      if(!tb){arCol=/[؀-ۿ]/.test(cells[cells.length-1]);ncols=arCol?cells.length-1:cells.length;
+        const hc=arCol?cells.slice(0,-1):cells;
+        out+='<div class="tw"><table><thead><tr>'+hc.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';tb=true}
+      else{const ex=arCol?cells[cells.length-1]:'';const ec=arCol?cells.slice(0,-1):cells;
+        const cs=ec.map((c,i)=>'<td>'+cellHTML(c)+'</td>').join('');
+        out+='<tr>'+cs+'</tr>';
+        if(arCol&&ex) out+='<tr class="exr"><td colspan="'+ec.length+'" class="arc"><b>الشرح:</b> '+arHTML(ex)+'</td></tr>';}}
+    else if(l.startsWith('K ')){closeUl();closeTb();const p=l.slice(2).split('|');out+='<div class="mc"><div class="mb">✔ '+esc(p[0])+'</div><div class="mt">'+arHTML(p[1])+'</div></div>';}
+    else if(l.startsWith('Q ')){closeUl();closeTb();const p=l.slice(2).split('|');out+='<div class="mq" onclick="this.classList.toggle(\'open\')"><div class="qw">❓ '+esc(p[0])+'</div><div class="qh">🤔 جاوبي من راسك وبعدين كبّسي</div><div class="qa">✔ '+esc(p[1])+'</div><div class="qe">'+arHTML(p[2])+'</div></div>';}
+    else if(l.startsWith('M ')){closeUl();closeTb();const p=l.slice(2).split('|');const opts=[p[1],p[2],p[3],p[4]].map((t,i)=>({t,ok:i===0})).sort(()=>Math.random()-.5);out+='<div class="mm"><div class="mqq">'+esc(p[0])+'</div>'+opts.map(o=>'<button class="mo" '+(o.ok?'data-ok="1" ':'')+'onclick="(function(b){var w=b.closest(\'.mm\');if(w.dataset.d)return;w.dataset.d=1;w.querySelectorAll(\'button\').forEach(function(x){if(x.dataset.ok)x.classList.add(\'ok\')});if(!b.dataset.ok)b.classList.add(\'no\');w.querySelector(\'.mex\').style.display=\'block\'})(this)">'+esc(o.t)+'</button>').join('')+'<div class="mex" style="display:none">'+arHTML(p[5])+'</div></div>';}
+    else if(l.startsWith('- ')){closeTb();if(!ul){out+='<ul class="l">';ul=true}
+      const parts=l.slice(2).split(' || ');
+      out+='<li class="row"><span class="en">'+liHTML(parts[0])+'</span>'+(parts[1]?'<span class="ar">'+arHTML(parts[1].replace(/(\^\^|~~|\+\+|\*\*)/g,''))+'</span>':'')+'</li>';}
+  }
+  closeUl();closeTb();closeBx();closeTc();return out;
+}
+const grid=$('#grid'),main=$('#main');
+CHAPS.forEach((c,i)=>{
+  grid.insertAdjacentHTML('beforeend',`<button class="cc c${i%6}" data-t="ch${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c.en}</h3><small>${c.ar}</small></button>`);
+  main.insertAdjacentHTML('beforeend',`<section class="chap" id="ch${i}">
+    <div class="chead"><span class="dot" style="background:${SECCOL[i%4]}"></span><div><h2 style="color:${SECCOL[i%4]}">${c.en}</h2><small>${c.ar}</small></div></div>
+    ${bodyHTML(c.body)}${c.tr?`<div class="tr"><span>⚠️ Trap</span>${storyHTML(c.tr)}</div>`:''}${c.st?`<div class="st"><span>🗣 احكيها كقصة</span>${storyHTML(c.st)}</div>`:''}</section>`);
+});
+grid.insertAdjacentHTML('beforeend',`<button class="cc c4" data-t="flash"><span class="n">${CHAPS.length+1}</span><h3>بطاقات الاسترجاع</h3><small>Recall flashcards</small></button>`);
+grid.insertAdjacentHTML('beforeend',`<button class="cc c5" data-t="quiz"><span class="n">${CHAPS.length+2}</span><h3>اختبار 50 MCQ</h3><small>Hard MCQs</small></button>`);
+main.insertAdjacentHTML('beforeend',`<section class="chap" id="flash">
+  <div class="chead"><div class="num">${CHAPS.length+1}</div><div><h2>بطاقات الاسترجاع</h2><small>Recall flashcards</small></div></div>
+  <div class="fhint">كبّسي على البطاقة لتقلبيها، وجاوبي من راسك قبل ما تقلبي. <span class="fcount" id="fcount">0 / ${FLASH.length}</span></div>
+  <div class="fgrid" id="fg"></div></section>
+<section class="chap" id="quiz">
+  <div class="chead"><div class="num">${CHAPS.length+2}</div><div><h2>اختبار 50 MCQ</h2><small>Comprehensive and hard</small></div></div>
+  <div class="quiz" id="qz"></div></section>`);
+const fg=$('#fg');let flipped=new Set();
+FLASH.forEach((f,i)=>{fg.insertAdjacentHTML('beforeend',`<div class="fc" data-i="${i}"><div class="fci"><div class="fcf">${esc(f[0])}</div><div class="fcb">${esc(f[1])}</div></div></div>`)});
+fg.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c)return;c.classList.toggle('flip');
+  const i=+c.dataset.i;c.classList.contains('flip')?flipped.add(i):flipped.delete(i);$('#fcount').textContent=flipped.size+' / '+FLASH.length});
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let order,qi,score,wrongs;
+function startQuiz(){order=shuffle(QZ.map((_,i)=>i));qi=0;score=0;wrongs=[];showQ()}
+function showQ(){
+  const box=$('#qz');
+  if(qi>=order.length){
+    const pct=Math.round(score/order.length*100);
+    box.innerHTML=`<div class="res"><div class="big">${score}/${order.length}</div><p>${pct>=85?'ممتاز! جاهزة':pct>=65?'منيح، راجعي الغلط وعيدي':'لسا بدك مراجعة، ارجعي على الفصول وبعدين جربي'}</p>
+    <button class="nxt" id="again">إعادة الاختبار</button>
+    ${wrongs.length?'<div class="wrong">'+wrongs.map(w=>`<div><span class="en">${esc(w.q)}</span><span class="en">✔ ${esc(w.a)}</span></div>`).join('')+'</div>':''}</div>`;
+    $('#again').onclick=startQuiz;return;}
+  const q=QZ[order[qi]];const opts=shuffle(q.slice(1).map((t,i)=>({t,ok:i===0})));
+  box.innerHTML=`<div class="qtop"><span>سؤال ${qi+1} / ${order.length}</span><span>النتيجة: ${score}</span></div>
+  <div class="qbar"><i style="width:${qi/order.length*100}%"></i></div>
+  <div class="qq en" style="display:block;text-align:left">${esc(q[0])}</div>
+  <div id="ops">${opts.map(o=>`<button class="opt en" style="display:block;text-align:left" data-ok="${o.ok}">${esc(o.t)}</button>`).join('')}</div>
+  <button class="nxt" id="nx" hidden>${qi===order.length-1?'النتيجة':'التالي'}</button>`;
+  $('#ops').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const ok=b.dataset.ok==='true';
+    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(ok)score++;else{b.classList.add('no');wrongs.push({q:q[0],a:q[1]})}
+    const ex=(typeof EXP!=='undefined')&&EXP[order[qi]];
+    if(ex)$('#ops').insertAdjacentHTML('afterend','<div class="exp en"><b>Correct:</b> '+esc(q[1])+'<br>'+esc(ex.split('||')[0])+'</div>'+(ex.includes('||')?'<div class="exp" dir="rtl" style="text-align:right;line-height:1.9">'+esc(ex.split('||')[1])+'</div>':''));
+    $('#nx').hidden=false};
+  $('#nx').onclick=()=>{qi++;showQ()};
+}
+startQuiz();
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.cc');if(b)document.getElementById(b.dataset.t).scrollIntoView({behavior:'smooth'})});
+const pb=$('#pb');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const items=[...e.target.querySelectorAll('li')];
+  items.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),Math.min(i*35,500)));io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('ul.l').forEach(u=>io.observe(u));
+const cv=$('#cv');
+cv.onclick=()=>{const on=document.body.classList.toggle('cover');cv.classList.toggle('on',on);cv.textContent=on?'إظهار العربي':'وضع الاختبار';
+  if(!on)document.querySelectorAll('.ar.shown').forEach(a=>a.classList.remove('shown'))};
+document.addEventListener('click',e=>{const a=e.target.closest('.ar');if(a&&document.body.classList.contains('cover'))a.classList.toggle('shown')});
+</script>
+</body>
+</html>
